@@ -1,0 +1,119 @@
+[
+  {
+    "model": "random_forest",
+    "report": {
+      "No Stress": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 168.0
+      },
+      "Low Stress": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 168.0
+      },
+      "High Stress": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 168.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 504.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 504.0
+      }
+    },
+    "mean_training_seconds": 0.2334178749999296,
+    "mean_inference_seconds_per_sample": 0.0004101178571431774,
+    "model_size_bytes": 175213
+  },
+  {
+    "model": "svm_rbf",
+    "report": {
+      "No Stress": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 168.0
+      },
+      "Low Stress": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 168.0
+      },
+      "High Stress": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 168.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 504.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 504.0
+      }
+    },
+    "mean_training_seconds": 0.02807897499997125,
+    "mean_inference_seconds_per_sample": 2.3023412698616346e-05,
+    "model_size_bytes": 277861
+  },
+  {
+    "model": "mlp",
+    "report": {
+      "No Stress": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 168.0
+      },
+      "Low Stress": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 168.0
+      },
+      "High Stress": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 168.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 504.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 504.0
+      }
+    },
+    "mean_training_seconds": 0.05118163750006488,
+    "mean_inference_seconds_per_sample": 1.0692857142116519e-05,
+    "model_size_bytes": 212850
+  }
+]

@@ -1,0 +1,46 @@
+project:
+  name: multimodal-stress-detection
+  random_seed: 42
+  output_dir: results
+
+data:
+  deap_dir: data/raw/DEAP/data_preprocessed_python
+  deap_pattern: "s{subject:02d}.dat"
+  expected_subjects: 32
+  expected_trials: 40
+  eeg_channels: 32
+  sampling_rate: 128
+  baseline_seconds: 3.0
+  use_baseline_correction: true
+  cache_dir: data/processed/cache
+
+labels:
+  # These are configurable proxy labels, NOT native or clinical stress labels.
+  high_stress_valence_lt: 4.0
+  high_stress_arousal_gt: 5.0
+  no_stress_valence_gte: 5.0
+  # Everything not assigned to High or No Stress becomes Low Stress.
+
+eeg:
+  filter_low_hz: 4.0
+  filter_high_hz: 45.0
+  filter_order: 4
+  window_seconds: 2.0
+  overlap: 0.5
+  bands:
+    delta: [0.5, 4.0]
+    theta: [4.0, 8.0]
+    alpha: [8.0, 13.0]
+    beta: [13.0, 30.0]
+    gamma: [30.0, 45.0]
+  frontal_asymmetry_channels: [2, 19]  # F3, F4 in DEAP's channel order
+
+experiments:
+  n_splits: 5
+  class_weight: balanced
+  test_size: 0.2
+  models: [random_forest, svm_rbf, mlp]
+  n_estimators: 200
+  max_iter: 1000
+  mlp_hidden_layers: [64, 32]
+  mlp_max_iter: 500

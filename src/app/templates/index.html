@@ -1,0 +1,1209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stress AI | Monitoring Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>Stress AI</h2>
+                <span>Multimodal Detection</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        
+<nav>
+    <a href="#" class="nav-item active" data-view="overview">▦ Overview</a>
+    <a href="#" class="nav-item" data-view="live">◉ Live Stress Monitoring</a>
+    <a href="#" class="nav-item" data-view="facial">◉ Facial Analysis</a>
+    <a href="#" class="nav-item" data-view="voice">◖ Voice Analysis</a>
+    <a href="#" class="nav-item" data-view="eeg">⌁ EEG Analysis</a>
+    <a href="#" class="nav-item" data-view="mas">◈ MAS Audiovisual Demo</a>
+</nav>
+
+
+        <div class="nav-label">MANAGEMENT</div>
+
+        
+<nav>
+    <a href="#" class="nav-item" data-view="history">◷ History</a>
+    <a href="#" class="nav-item" data-view="reports">▤ Reports</a>
+</nav>
+
+
+        <div class="sidebar-bottom">
+            <div class="system-indicator"></div>
+            <div>
+                <strong>System Online</strong>
+                <span>Local environment</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+        <section class="page-view" id="overviewView">
+
+        <header class="topbar">
+            <div>
+                <h1>Overview</h1>
+                <p>Multimodal stress monitoring dashboard</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-pill">
+                    <span class="green-dot"></span>
+                    Backend Connected
+                </span>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <h2>Stress Monitoring</h2>
+                <p>
+                    Monitor facial expressions and vocal characteristics
+                    through an integrated AI system.
+                </p>
+            </div>
+
+            <button id="startButton" class="primary-button">
+                Start Monitoring
+            </button>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-label">Overall Stress Level</span>
+                <h2 id="overallStress">--</h2>
+                <span class="stat-description">Awaiting classifier</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">Facial Analysis</span>
+                <h2 id="overviewFacialStatus">Not Connected</h2>
+                <span class="stat-description">Webcam module</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">Voice Analysis</span>
+                <h2 id="voiceStatus">Not Connected</h2>
+                <span class="stat-description">Microphone module</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">EEG Model</span>
+                <h2>Trained</h2>
+                <span class="stat-description">Separate demonstration</span>
+            </div>
+
+        </section>
+
+        <section class="analysis-grid">
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Facial Monitoring</h3>
+                        <p>Real-time facial feature analysis</p>
+                    </div>
+                    <span class="module-tag">Not Connected</span>
+                </div>
+
+                <div class="placeholder">
+                    <div class="placeholder-icon">◉</div>
+                    <h3>Camera Preview</h3>
+                    <p>Facial monitoring will appear here.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Voice Monitoring</h3>
+                        <p>Speech and vocal characteristics</p>
+                    </div>
+                    <span class="module-tag">Not Connected</span>
+                </div>
+
+                <div class="voice-placeholder">
+                    <div class="wave-icon">〰</div>
+                    <h3>Audio Analysis</h3>
+                    <p>Voice monitoring will appear here.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel lower-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>System Activity</h3>
+                    <p>Current application status</p>
+                </div>
+            </div>
+
+            <div class="activity-row">
+                <span class="activity-dot"></span>
+                <span>Flask backend initialized</span>
+                <span class="activity-time">Connected</span>
+            </div>
+
+            <div class="activity-row">
+                <span class="activity-dot"></span>
+                <span>EEG CNN checkpoint available</span>
+                <span class="activity-time">Trained</span>
+            </div>
+
+            <div class="activity-row">
+                <span class="activity-dot pending"></span>
+                <span>Facial stress classifier</span>
+                <span class="activity-time">Pending</span>
+            </div>
+
+            <div class="activity-row">
+                <span class="activity-dot pending"></span>
+                <span>Multimodal fusion classifier</span>
+                <span class="activity-time">Pending</span>
+            </div>
+
+        </section>
+
+        <footer>
+            Multimodal AI-Based Stress Detection System
+            <span>Academic Project</span>
+        </footer>
+</section>
+
+<section class="page-view hidden" id="liveView">
+
+    <header class="topbar">
+        <div>
+            <h1>Live Stress Monitoring</h1>
+            <p>Three-class prediction using synchronized facial and voice features</p>
+        </div>
+        <div class="live-monitoring-controls">
+    <span class="status-indicator" id="liveModelStatus">
+        WAITING FOR INPUT
+    </span>
+
+    <button id="stopMonitoringBtn"
+            class="stop-monitoring-btn"
+            type="button">
+        ■ STOP MONITORING
+    </button>
+</div>
+    </header>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-label">PREDICTED STRESS LEVEL</span>
+            <h2 id="liveStressLabel">--</h2>
+            <span class="stat-description">Multimodal CNN output</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">CONFIDENCE</span>
+            <h2 id="liveStressConfidence">--</h2>
+            <span class="stat-description">Model prediction confidence</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">PREDICTIONS</span>
+            <h2 id="livePredictionCount">0</h2>
+            <span class="stat-description">Completed synchronized windows</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">ANALYSIS WINDOW</span>
+            <h2 id="liveWindowStatus">10 seconds</h2>
+            <span class="stat-description">Required synchronized input</span>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h3>CLASS PROBABILITIES</h3>
+            <span>LIVE CNN OUTPUT</span>
+        </div>
+
+        <p>No Stress: <strong id="liveNoStress">--</strong></p>
+        <p>Low Stress: <strong id="liveLowStress">--</strong></p>
+        <p>High Stress: <strong id="liveHighStress">--</strong></p>
+    </div>
+
+    <div class="panel" style="margin-top:20px;">
+        <div class="panel-heading">
+            <h3>INPUT AND MODEL STATUS</h3>
+            <span id="liveInputStatus">CHECKING</span>
+        </div>
+
+        <p id="liveFacialStatus">Facial input: Not connected</p>
+        <p id="liveVoiceStatus">Voice input: Not connected</p>
+        <p id="liveSyncStatus">Synchronization: Waiting for both inputs</p>
+        <p id="liveAnalysisMessage">
+            Waiting for synchronized facial and voice data.
+        </p>
+    </div>
+
+    <p class="eeg-disclaimer">
+        Experimental academic demonstration. The live CNN was trained using
+        a small pilot dataset and has not undergone independent testing.
+        Predictions are not clinical diagnoses. EEG is evaluated separately
+        using prerecorded data.
+    </p>
+
+</section>
+
+<section class="page-view hidden" id="facialView">
+
+    <header class="topbar">
+        <div>
+            <h1>Facial Analysis</h1>
+            <p>Real-time facial feature monitoring</p>
+        </div>
+        <span class="status-indicator" id="facialStatus">
+            CAMERA STOPPED
+        </span>
+    </header>
+
+    <div class="facial-layout">
+
+        <!-- CAMERA PANEL -->
+        <div class="panel facial-camera-panel">
+            <div class="panel-heading">
+                <h3>LIVE CAMERA FEED</h3>
+                <span id="faceStatus">NO FACE DETECTED</span>
+            </div>
+
+            <div class="camera-container" id="cameraOverlay">
+                <img
+                    id="facialVideo"
+                    alt="Live facial monitoring feed"
+                >
+
+                <div id="cameraPlaceholder">
+                    <p>Camera is currently inactive</p>
+                    <span>Start monitoring to activate webcam</span>
+                </div>
+            </div>
+
+            <div class="camera-controls">
+                <button id="startFacialBtn" type="button">
+                    START MONITORING
+                </button>
+
+                <button id="stopFacialBtn" type="button" disabled>
+                    STOP MONITORING
+                </button>
+            </div>
+        </div>
+
+        <!-- FEATURE PANEL -->
+        <div class="panel">
+            <div class="panel-heading">
+                <h3>FACIAL FEATURES</h3>
+                <span>LIVE MEASUREMENTS</span>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <span>Mean Eye Aspect Ratio</span>
+                    <strong id="meanEar">--</strong>
+                </div>
+
+                <div class="feature-card">
+                    <span>Mouth Aspect Ratio</span>
+                    <strong id="mouthRatio">--</strong>
+                </div>
+
+                <div class="feature-card">
+                    <span>Head Movement</span>
+                    <strong id="headMovement">--</strong>
+                </div>
+
+                <div class="feature-card">
+                    <span>Facial Symmetry Error</span>
+                    <strong id="symmetryError">--</strong>
+                </div>
+
+                <div class="feature-card">
+                    <span>Left Eyebrow Distance</span>
+                    <strong id="leftBrow">--</strong>
+                </div>
+
+                <div class="feature-card">
+                    <span>Right Eyebrow Distance</span>
+                    <strong id="rightBrow">--</strong>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="panel facial-note">
+        <h3>ANALYSIS STATUS</h3>
+        <p id="facialAnalysisMessage">
+            Start monitoring to begin extracting facial features.
+        </p>
+        <p>
+            Feature extraction is active. Stress classification
+            will be integrated after facial model training.
+        </p>
+    </div>
+
+</section>
+
+
+<section class="page-view hidden" id="voiceView">
+
+    <header class="topbar">
+        <div>
+            <h1>Voice Analysis</h1>
+            <p>Real-time vocal characteristic monitoring</p>
+        </div>
+
+        <span class="status-indicator" id="voiceStatus">
+            MICROPHONE STOPPED
+        </span>
+    </header>
+
+    <div class="voice-layout">
+
+        <!-- MICROPHONE CONTROL -->
+
+        <div class="panel">
+
+            <div class="panel-heading">
+                <h3>MICROPHONE MONITORING</h3>
+                <span id="voiceInputStatus">INACTIVE</span>
+            </div>
+
+            <p style="font-size:12px; line-height:1.7;">
+                Capture live audio and extract vocal characteristics
+                using signal processing and voice activity detection.
+            </p>
+
+            <div class="voice-controls">
+
+                <button id="startVoiceBtn" type="button">
+                    START MONITORING
+                </button>
+
+                <button id="stopVoiceBtn" type="button" disabled>
+                    STOP MONITORING
+                </button>
+
+            </div>
+
+            <div style="margin-top:22px; border-top:1px solid #deddd6; padding-top:15px;">
+
+                <span style="font-size:10px; color:#77766f;">
+                    PROCESSED AUDIO SEGMENTS
+                </span>
+
+                <strong id="processedSegments"
+                        style="display:block; font-size:25px; margin-top:7px;">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+        <!-- PRIMARY FEATURES -->
+
+        <div class="panel">
+
+            <div class="panel-heading">
+                <h3>LIVE VOICE FEATURES</h3>
+                <span>1-SECOND SEGMENTS</span>
+            </div>
+
+            <div class="voice-feature-grid">
+
+                <div class="voice-feature-card">
+                    <span>Mean Pitch (Hz)</span>
+                    <strong id="voicePitch">--</strong>
+                </div>
+
+                <div class="voice-feature-card">
+                    <span>Pitch Variation (Hz)</span>
+                    <strong id="voicePitchStd">--</strong>
+                </div>
+
+                <div class="voice-feature-card">
+                    <span>RMS Energy</span>
+                    <strong id="voiceRms">--</strong>
+                </div>
+
+                <div class="voice-feature-card">
+                    <span>RMS Variation</span>
+                    <strong id="voiceRmsStd">--</strong>
+                </div>
+
+                <div class="voice-feature-card">
+                    <span>Zero Crossing Rate</span>
+                    <strong id="voiceZcr">--</strong>
+                </div>
+
+                <div class="voice-feature-card">
+                    <span>Voiced Speech</span>
+                    <strong id="voiceRatio">--</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TEMPORAL ANALYSIS -->
+
+    <div class="panel" style="margin-bottom:20px;">
+
+        <div class="panel-heading">
+            <h3>TEMPORAL VOICE ANALYSIS</h3>
+            <span>10-SEGMENT WINDOW</span>
+        </div>
+
+        <div class="voice-feature-grid">
+
+            <div class="voice-feature-card">
+                <span>Average Pitch</span>
+                <strong id="temporalPitch">--</strong>
+            </div>
+
+            <div class="voice-feature-card">
+                <span>Pitch Variation</span>
+                <strong id="temporalPitchVariation">--</strong>
+            </div>
+
+            <div class="voice-feature-card">
+                <span>Average RMS Energy</span>
+                <strong id="temporalRms">--</strong>
+            </div>
+
+            <div class="voice-feature-card">
+                <span>Average ZCR</span>
+                <strong id="temporalZcr">--</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MFCC ANALYSIS -->
+
+    <div class="panel" style="margin-bottom:20px;">
+
+        <div class="panel-heading">
+            <h3>MFCC FEATURE ANALYSIS</h3>
+            <span>13 COEFFICIENTS</span>
+        </div>
+
+        <p style="font-size:11px; color:#77766f;">
+            Mean Mel-Frequency Cepstral Coefficients extracted
+            from the latest audio segment.
+        </p>
+
+        <div class="voice-mfcc-grid" id="mfccGrid">
+
+            <div class="mfcc-value">C1: --</div>
+            <div class="mfcc-value">C2: --</div>
+            <div class="mfcc-value">C3: --</div>
+            <div class="mfcc-value">C4: --</div>
+            <div class="mfcc-value">C5: --</div>
+            <div class="mfcc-value">C6: --</div>
+            <div class="mfcc-value">C7: --</div>
+            <div class="mfcc-value">C8: --</div>
+            <div class="mfcc-value">C9: --</div>
+            <div class="mfcc-value">C10: --</div>
+            <div class="mfcc-value">C11: --</div>
+            <div class="mfcc-value">C12: --</div>
+            <div class="mfcc-value">C13: --</div>
+
+        </div>
+
+    </div>
+
+    <div class="panel voice-note">
+
+        <h3>ANALYSIS STATUS</h3>
+
+        <p id="voiceAnalysisMessage">
+            Start microphone monitoring to begin audio feature extraction.
+        </p>
+
+        <p>
+            These measurements represent acoustic characteristics.
+            Stress classification will be added after model training.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<section class="page-view hidden" id="eegView">
+
+    <header class="topbar">
+        <div>
+            <h1>EEG Analysis</h1>
+            <p>Offline EEG model evaluation using the SAM40 dataset</p>
+        </div>
+
+        <span class="status-indicator">
+            TRAINED MODEL
+        </span>
+    </header>
+
+    <!-- MODEL INFORMATION -->
+
+    <div class="panel eeg-info-panel">
+        <div class="panel-heading">
+            <h3>EEG CNN MODEL</h3>
+            <span class="module-tag">OFFLINE ANALYSIS</span>
+        </div>
+
+        <div class="eeg-info-grid">
+            <div>
+                <span>DATASET</span>
+                <strong>SAM40</strong>
+            </div>
+
+            <div>
+                <span>ARCHITECTURE</span>
+                <strong>EEGNet-inspired CNN</strong>
+            </div>
+
+            <div>
+                <span>SAMPLING RATE</span>
+                <strong>128 Hz</strong>
+            </div>
+
+            <div>
+                <span>WINDOW SIZE</span>
+                <strong>4 Seconds</strong>
+            </div>
+
+            <div>
+                <span>CLASSES</span>
+                <strong>3 Stress Levels</strong>
+            </div>
+
+            <div>
+                <span>BEST EPOCH</span>
+                <strong>4</strong>
+            </div>
+        </div>
+
+        <p class="eeg-disclaimer">
+            This module evaluates a CNN trained on prerecorded EEG data.
+            It does not receive live EEG signals from the current user.
+        </p>
+    </div>
+
+    <!-- MODEL PERFORMANCE -->
+
+    <div class="panel-heading eeg-section-heading">
+        <h3>HELD-OUT TEST PERFORMANCE</h3>
+        <span class="module-tag">6 TEST PARTICIPANTS</span>
+    </div>
+
+    <div class="stats-grid eeg-stats-grid">
+
+        <div class="stat-card">
+            <span class="stat-label">TEST ACCURACY</span>
+            <h2>50.51%</h2>
+            <span class="stat-description">792 test windows</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">BALANCED ACCURACY</span>
+            <h2>42.92%</h2>
+            <span class="stat-description">Class-balanced performance</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">MACRO F1-SCORE</span>
+            <h2>42.84%</h2>
+            <span class="stat-description">Average across three classes</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">TRAINING EPOCHS</span>
+            <h2>16</h2>
+            <span class="stat-description">Early stopping checkpoint</span>
+        </div>
+
+    </div>
+
+    <!-- CLASS PERFORMANCE -->
+
+    <div class="panel eeg-panel">
+
+        <div class="panel-heading">
+            <h3>CLASS-WISE PERFORMANCE</h3>
+            <span>HELD-OUT TEST SET</span>
+        </div>
+
+        <div class="eeg-table-wrapper">
+            <table class="eeg-table">
+                <thead>
+                    <tr>
+                        <th>STRESS CLASS</th>
+                        <th>PRECISION</th>
+                        <th>RECALL</th>
+                        <th>F1-SCORE</th>
+                        <th>SUPPORT</th>
+                    </tr>
+                </thead>
+
+                <tbody id="eegClassTable">
+                    <tr>
+                        <td>No Stress</td>
+                        <td>50.26%</td>
+                        <td>49.49%</td>
+                        <td>49.87%</td>
+                        <td>198</td>
+                    </tr>
+
+                    <tr>
+                        <td>Low Stress</td>
+                        <td>70.56%</td>
+                        <td>57.44%</td>
+                        <td>63.33%</td>
+                        <td>484</td>
+                    </tr>
+
+                    <tr>
+                        <td>High Stress</td>
+                        <td>11.82%</td>
+                        <td>21.82%</td>
+                        <td>15.34%</td>
+                        <td>110</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- TRAINING HISTORY -->
+
+    <div class="panel eeg-panel">
+
+        <div class="panel-heading">
+            <h3>TRAINING HISTORY</h3>
+            <span>16 EPOCHS</span>
+        </div>
+
+        <p class="eeg-chart-description">
+            Validation macro F1-score and validation accuracy across training epochs.
+        </p>
+
+        <div class="eeg-chart-container">
+            <svg id="eegTrainingChart"
+                 viewBox="0 0 760 300"
+                 role="img"
+                 aria-label="EEG CNN training history chart">
+            </svg>
+        </div>
+
+        <div class="eeg-chart-legend">
+            <span><i class="legend-accuracy"></i> Validation Accuracy</span>
+            <span><i class="legend-f1"></i> Validation Macro F1</span>
+        </div>
+
+        <p class="eeg-disclaimer">
+            Best validation macro F1: 50.94% at epoch 4.
+            The selected checkpoint was saved during training.
+        </p>
+
+    </div>
+
+    <!-- PARTICIPANT PERFORMANCE -->
+
+    <div class="panel eeg-panel">
+
+        <div class="panel-heading">
+            <h3>PARTICIPANT-WISE PERFORMANCE</h3>
+            <span>HELD-OUT SUBJECTS</span>
+        </div>
+
+        <div class="eeg-table-wrapper">
+            <table class="eeg-table">
+                <thead>
+                    <tr>
+                        <th>SUBJECT</th>
+                        <th>RECORDINGS</th>
+                        <th>ACCURACY</th>
+                        <th>MACRO F1</th>
+                    </tr>
+                </thead>
+
+                <tbody id="eegParticipantTable">
+                    <tr>
+                        <td>2</td>
+                        <td>12</td>
+                        <td>66.67%</td>
+                        <td>39.26%</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>12</td>
+                        <td>50.00%</td>
+                        <td>35.71%</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>12</td>
+                        <td>50.00%</td>
+                        <td>38.89%</td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td>12</td>
+                        <td>25.00%</td>
+                        <td>25.71%</td>
+                    </tr>
+                    <tr>
+                        <td>34</td>
+                        <td>12</td>
+                        <td>58.33%</td>
+                        <td>50.48%</td>
+                    </tr>
+                    <tr>
+                        <td>39</td>
+                        <td>12</td>
+                        <td>50.00%</td>
+                        <td>33.97%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- INTERPRETATION -->
+
+    <div class="panel eeg-panel">
+        <div class="panel-heading">
+            <h3>MODEL OBSERVATIONS</h3>
+        </div>
+
+        <ul class="eeg-observations">
+            <li>Low Stress has the highest class-wise F1-score at 63.33%.</li>
+            <li>High Stress recognition remains a major limitation, with an F1-score of 15.34%.</li>
+            <li>Performance varies across held-out participants.</li>
+            <li>The results indicate scope for further model improvement and more robust stress labelling.</li>
+        </ul>
+    </div>
+
+</section>
+
+
+
+<section class="page-view hidden" id="historyView">
+
+    <header class="topbar">
+        <div>
+            <h1>Monitoring History</h1>
+            <p>Previous monitoring sessions and recorded results</p>
+        </div>
+
+        <button id="refreshHistoryBtn" class="primary-button" type="button">
+            REFRESH HISTORY
+        </button>
+    </header>
+
+    <!-- SESSION SUMMARY -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span class="stat-label">TOTAL SESSIONS</span>
+            <h2 id="historyTotal">0</h2>
+            <span class="stat-description">Recorded sessions</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">COMPLETED</span>
+            <h2 id="historyCompleted">0</h2>
+            <span class="stat-description">Finished sessions</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">ACTIVE</span>
+            <h2 id="historyActive">0</h2>
+            <span class="stat-description">Ongoing sessions</span>
+        </div>
+
+    </div>
+
+    <!-- SESSION TABLE -->
+
+    <div class="panel eeg-panel">
+
+        <div class="panel-heading">
+            <h3>SESSION RECORDS</h3>
+            <span id="historyRecordCount">0 RECORDS</span>
+        </div>
+
+        <p id="historyMessage" class="eeg-chart-description">
+            Loading monitoring history...
+        </p>
+
+        <div class="eeg-table-wrapper">
+
+            <table class="eeg-table">
+
+                <thead>
+                    <tr>
+                        <th>SESSION ID</th>
+                        <th>DATE</th>
+                        <th>START TIME</th>
+                        <th>DURATION</th>
+                        <th>STRESS LEVEL</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTableBody">
+                    <tr>
+                        <td colspan="6">Loading records...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="panel eeg-panel">
+        <div class="panel-heading">
+            <h3>RECORDING INFORMATION</h3>
+        </div>
+
+        <p class="eeg-chart-description">
+            Session records are stored locally in the SQLite database.
+            Stress predictions and facial and voice summaries will appear
+            when the corresponding classification modules are integrated.
+        </p>
+    </div>
+
+</section>
+
+
+<section class="page-view hidden" id="reportsView">
+
+    <header class="topbar">
+        <div>
+            <h1>Reports</h1>
+            <p>Model evaluation and monitoring summaries</p>
+        </div>
+
+        <button
+            id="printReportBtn"
+            class="primary-button"
+            type="button">
+            PRINT REPORT
+        </button>
+    </header>
+
+    <!-- OVERALL REPORT SUMMARY -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span class="stat-label">TOTAL SESSIONS</span>
+            <h2 id="reportTotalSessions">0</h2>
+            <span class="stat-description">Recorded monitoring sessions</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">COMPLETED SESSIONS</span>
+            <h2 id="reportCompletedSessions">0</h2>
+            <span class="stat-description">Successfully completed</span>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">ACTIVE SESSIONS</span>
+            <h2 id="reportActiveSessions">0</h2>
+            <span class="stat-description">Currently ongoing</span>
+        </div>
+
+    </div>
+
+    <!-- STRESS DISTRIBUTION -->
+
+    <div class="panel eeg-panel">
+
+        <div class="panel-heading">
+            <h3>STRESS LEVEL DISTRIBUTION</h3>
+        </div>
+
+        <p class="eeg-chart-description" id="reportStressMessage">
+            Stress classification results will appear here after model integration.
+        </p>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-label">NO STRESS</span>
+                <h2 id="reportNoStress">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">LOW STRESS</span>
+                <h2 id="reportLowStress">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">HIGH STRESS</span>
+                <h2 id="reportHighStress">0</h2>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- EEG MODEL EVALUATION -->
+
+    <div class="panel eeg-panel">
+
+        <div class="panel-heading">
+            <h3>EEG CNN MODEL EVALUATION</h3>
+            <span>HELD-OUT TEST DATA</span>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-label">TEST ACCURACY</span>
+                <h2 id="reportEegAccuracy">--</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">BALANCED ACCURACY</span>
+                <h2 id="reportEegBalanced">--</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">MACRO F1 SCORE</span>
+                <h2 id="reportEegF1">--</h2>
+            </div>
+
+        </div>
+
+        <p class="eeg-chart-description">
+            Evaluation is based on held-out SAM40 participants.
+            EEG results represent offline model evaluation, not live EEG monitoring.
+        </p>
+
+    </div>
+
+    <!-- MODALITY STATUS -->
+
+    <div class="panel eeg-panel">
+
+        <div class="panel-heading">
+            <h3>MODALITY REPORT</h3>
+        </div>
+
+        <table class="eeg-table">
+
+            <thead>
+                <tr>
+                    <th>MODALITY</th>
+                    <th>IMPLEMENTATION</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Facial Analysis</td>
+                    <td>MediaPipe facial landmark feature extraction</td>
+                    <td>Feature extraction available</td>
+                </tr>
+
+                <tr>
+                    <td>Voice Analysis</td>
+                    <td>Acoustic and temporal feature extraction</td>
+                    <td>Feature extraction available</td>
+                </tr>
+
+                <tr>
+                    <td>EEG Analysis</td>
+                    <td>EEG CNN trained and evaluated using SAM40</td>
+                    <td>Offline evaluation available</td>
+                </tr>
+
+                <tr>
+                    <td>Multimodal Fusion</td>
+                    <td>Facial and voice feature synchronization</td>
+                    <td>Classification integration pending</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- REPORT INFORMATION -->
+
+    <div class="panel eeg-panel">
+
+        <div class="panel-heading">
+            <h3>REPORT INFORMATION</h3>
+        </div>
+
+        <p class="eeg-chart-description" id="reportGeneratedMessage">
+            Reports are generated from locally stored monitoring records
+            and model evaluation results.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="page-view hidden" id="masView">
+
+    <div class="topbar">
+        <div>
+            <h1>MAS Audiovisual Analysis</h1>
+            <p>Pre-recorded facial and prosodic stress cue demonstration</p>
+        </div>
+        <span class="status-indicator">TRAINED CNN MODEL</span>
+    </div>
+
+    <div class="panel mas-intro">
+        <h3>ABOUT THIS MODEL</h3>
+        <p>
+            This separate AudioVisualCNN analyzes pre-recorded video and audio
+            samples from the MAS dataset. It predicts No Stress or Joint Facial
+            + Prosodic Stress Cue. It does not replace live three-class monitoring.
+        </p>
+    </div>
+
+    <div class="panel mas-controls">
+        <div class="panel-heading">
+            <div>
+                <h3>RUN SAMPLE PREDICTION</h3>
+                <p>Select a processed dataset sample.</p>
+            </div>
+            <span class="module-tag">CUDA / GPU</span>
+        </div>
+
+        <label for="masSampleSelect">DATASET SAMPLE</label>
+        <select id="masSampleSelect">
+            <option value="mas_0001">mas_0001</option>
+            <option value="mas_0020">mas_0020</option>
+            <option value="mas_0056">mas_0056</option>
+        </select>
+
+        <button id="masPredictBtn" class="primary-button" type="button">
+            ANALYZE SAMPLE
+        </button>
+
+        <p id="masMessage" role="status">Ready to analyze a sample.</p>
+    </div>
+
+    <div class="panel mas-result">
+        <div class="panel-heading">
+            <div>
+                <h3>PREDICTION RESULT</h3>
+                <p>Output from the trained audiovisual CNN.</p>
+            </div>
+            <span class="module-tag" id="masModelStatus">NOT RUN</span>
+        </div>
+
+        <div class="mas-result-grid">
+            <div>
+                <span>PREDICTED CLASS</span>
+                <strong id="masPredictedLabel">--</strong>
+            </div>
+            <div>
+                <span>CONFIDENCE</span>
+                <strong id="masConfidence">--</strong>
+            </div>
+            <div>
+                <span>REFERENCE LABEL</span>
+                <strong id="masReferenceLabel">--</strong>
+            </div>
+            <div>
+                <span>DEVICE</span>
+                <strong id="masDevice">--</strong>
+            </div>
+        </div>
+
+        <h3 class="mas-subheading">CLASS PROBABILITIES</h3>
+
+        <div class="mas-probability">
+            <div>
+                <span>No Stress</span>
+                <strong id="masNoStress">--</strong>
+            </div>
+            <div class="mas-progress"><div id="masNoStressBar"></div></div>
+        </div>
+
+        <div class="mas-probability">
+            <div>
+                <span>Joint Facial + Prosodic Stress Cue</span>
+                <strong id="masStress">--</strong>
+            </div>
+            <div class="mas-progress"><div id="masStressBar"></div></div>
+        </div>
+
+        <p id="masComparison" class="mas-comparison"></p>
+        <p class="mas-disclaimer">
+            Dataset cue prediction only. This is not a clinical diagnosis or
+            an independent test result. Reference labels are weak annotations.
+        </p>
+    </div>
+
+</section>
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<div id="monitorCameraOverlay">
+    <div class="camera-overlay-header">
+        <span>Live Camera</span>
+        <span class="camera-live-indicator">● LIVE</span>
+    </div>
+    <img id="monitorCameraVideo" alt="Live webcam feed">
+</div>
+</body>
+</html>
+
+
+
+
