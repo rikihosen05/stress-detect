@@ -1,0 +1,2868 @@
+
+===========================================================================
+CHECKPOINT: models\eeg\eeg_cnn_best.pth
+===========================================================================
+{
+  "file": "models\\eeg\\eeg_cnn_best.pth",
+  "bytes": 462597
+}
+
+===========================================================================
+CHECKPOINT: models\eeg\eeg_cnn_v2_best.pth
+===========================================================================
+{
+  "file": "models\\eeg\\eeg_cnn_v2_best.pth",
+  "bytes": 117277
+}
+
+===========================================================================
+CHECKPOINT: models\facial\stressnet_isti_cnn.pth
+===========================================================================
+{
+  "file": "models\\facial\\stressnet_isti_cnn.pth",
+  "bytes": 52421
+}
+
+===========================================================================
+CHECKPOINT: models\mas\mas_audiovisual_cnn_five_clip_pilot.pth
+===========================================================================
+{
+  "file": "models\\mas\\mas_audiovisual_cnn_five_clip_pilot.pth",
+  "bytes": 95351
+}
+
+===========================================================================
+CHECKPOINT: models\mas\mas_audiovisual_cnn_full_local_training.pth
+===========================================================================
+{
+  "file": "models\\mas\\mas_audiovisual_cnn_full_local_training.pth",
+  "bytes": 446489
+}
+
+===========================================================================
+CHECKPOINT: models\mas\mas_joint_av_cnn_intended_54.pth
+===========================================================================
+{
+  "file": "models\\mas\\mas_joint_av_cnn_intended_54.pth",
+  "bytes": 430813
+}
+
+===========================================================================
+CHECKPOINT: models\multimodal\multimodal_cnn_demo.pth
+===========================================================================
+{
+  "file": "models\\multimodal\\multimodal_cnn_demo.pth",
+  "bytes": 38319
+}
+
+===========================================================================
+CHECKPOINT: models\voice\colive_voice_mlp.pth
+===========================================================================
+{
+  "file": "models\\voice\\colive_voice_mlp.pth",
+  "bytes": 55591
+}
+
+===========================================================================
+CHECKPOINT: models\voice\voice_cnn.pth
+===========================================================================
+{
+  "file": "models\\voice\\voice_cnn.pth",
+  "bytes": 187350
+}
+
+===========================================================================
+CHECKPOINT: models\eeg\baseline\eeg_cnn_original.pth
+===========================================================================
+{
+  "file": "models\\eeg\\baseline\\eeg_cnn_original.pth",
+  "bytes": 462597
+}
+
+===========================================================================
+DATASET: data\processed\dataset_inventory_raw.txt
+===========================================================================
+{
+  "file": "data\\processed\\dataset_inventory_raw.txt",
+  "bytes": 4353
+}
+
+===========================================================================
+DATASET: data\processed\dataset_inventory_step2.txt
+===========================================================================
+{
+  "file": "data\\processed\\dataset_inventory_step2.txt",
+  "bytes": 2721
+}
+
+===========================================================================
+DATASET: data\processed\dataset_inventory_step3.txt
+===========================================================================
+{
+  "file": "data\\processed\\dataset_inventory_step3.txt",
+  "bytes": 17906
+}
+
+===========================================================================
+DATASET: data\processed\mas_download_full.txt
+===========================================================================
+{
+  "file": "data\\processed\\mas_download_full.txt",
+  "bytes": 65
+}
+
+===========================================================================
+DATASET: data\processed\mas_download_test.txt
+===========================================================================
+{
+  "file": "data\\processed\\mas_download_test.txt",
+  "bytes": 5093
+}
+
+===========================================================================
+DATASET: data\processed\sam40_manifest.csv
+===========================================================================
+{
+  "file": "data\\processed\\sam40_manifest.csv",
+  "bytes": 22757
+}
+
+===========================================================================
+DATASET: data\processed\stressnet_manifest.csv
+===========================================================================
+{
+  "file": "data\\processed\\stressnet_manifest.csv",
+  "bytes": 42147
+}
+
+===========================================================================
+DATASET: data\processed\colive_voice\colive_voice_merged.csv
+===========================================================================
+{
+  "file": "data\\processed\\colive_voice\\colive_voice_merged.csv",
+  "bytes": 4339729
+}
+
+===========================================================================
+DATASET: data\processed\mas\mas_binary_clip_manifest.csv
+===========================================================================
+{
+  "file": "data\\processed\\mas\\mas_binary_clip_manifest.csv",
+  "bytes": 50163
+}
+
+===========================================================================
+DATASET: data\processed\mas\mas_facial_binary_manifest.csv
+===========================================================================
+{
+  "file": "data\\processed\\mas\\mas_facial_binary_manifest.csv",
+  "bytes": 44721
+}
+
+===========================================================================
+DATASET: data\processed\mas\mas_joint_av_manifest.csv
+===========================================================================
+{
+  "file": "data\\processed\\mas\\mas_joint_av_manifest.csv",
+  "bytes": 10682
+}
+
+===========================================================================
+DATASET: data\processed\mas\mas_joint_av_sources.csv
+===========================================================================
+{
+  "file": "data\\processed\\mas\\mas_joint_av_sources.csv",
+  "bytes": 3020
+}
+
+===========================================================================
+DATASET: data\processed\mas\mas_selected_source_videos.csv
+===========================================================================
+{
+  "file": "data\\processed\\mas\\mas_selected_source_videos.csv",
+  "bytes": 18700
+}
+
+===========================================================================
+DATASET: data\processed\mas\mas_voice_binary_manifest.csv
+===========================================================================
+{
+  "file": "data\\processed\\mas\\mas_voice_binary_manifest.csv",
+  "bytes": 51161
+}
+
+===========================================================================
+DATASET: data\processed\mas\joint_av_dataset\mas_download_failures.csv
+===========================================================================
+{
+  "file": "data\\processed\\mas\\joint_av_dataset\\mas_download_failures.csv",
+  "bytes": 278
+}
+
+===========================================================================
+DATASET: data\processed\mas\joint_av_dataset\mas_joint_av_dataset.csv
+===========================================================================
+{
+  "file": "data\\processed\\mas\\joint_av_dataset\\mas_joint_av_dataset.csv",
+  "bytes": 20348
+}
+
+===========================================================================
+TRAINING SCRIPT: src\models\evaluate_eeg_cnn.py
+===========================================================================
+
+from pathlib import Path
+
+import csv
+import numpy as np
+import torch
+import torch.nn as nn
+from torch.utils.data import DataLoader, TensorDataset
+
+from src.models.eeg_cnn import EEGStressCNN
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+DATA_FILE = ROOT / "data" / "processed" / "sam40_windows.npz"
+MODEL_FILE = ROOT / "models" / "eeg" / "eeg_cnn_best.pth"
+OUTPUT_DIR = ROOT / "models" / "eeg"
+
+DEVICE = torch.device(
+    "cuda" if torch.cuda.is_available() else "cpu"
+)
+
+CLASS_NAMES = [
+    "No Stress",
+    "Low Stress",
+    "High Stress"
+]
+
+BATCH_SIZE = 16
+
+
+def calculate_metrics(y_true, y_pred):
+
+    confusion = np.zeros((3, 3), dtype=np.int64)
+
+    for actual, predicted in zip(y_true, y_pred):
+        confusion[actual, predicted] += 1
+
+    results = []
+
+    for class_id, name in enumerate(CLASS_NAMES):
+
+        tp = confusion[class_id, class_id]
+        fp = confusion[:, class_id].sum() - tp
+        fn = confusion[class_id, :].sum() - tp
+
+        precision = (
+            tp / (tp + fp) if tp + fp else 0.0
+        )
+
+        recall = (
+            tp / (tp + fn) if tp + fn else 0.0
+        )
+
+        f1 = (
+            2 * precision * recall / (precision + recall)
+            if precision + recall else 0.0
+        )
+
+        results.append({
+            "class": name,
+            "precision": precision,
+            "recall": recall,
+            "f1": f1,
+            "support": int(confusion[class_id].sum())
+        })
+
+    accuracy = np.trace(confusion) / confusion.sum()
+    macro_f1 = np.mean([r["f1"] for r in results])
+    balanced_accuracy = np.mean([r["recall"] for r in results])
+
+    return confusion, accuracy, balanced_accuracy, macro_f1, results
+
+
+def main():
+
+    if not DATA_FILE.exists() or not MODEL_FILE.exists():
+        raise FileNotFoundError(
+            "Processed data or trained model is missing."
+        )
+
+    print("Loading held-out test data...")
+
+    data = np.load(DATA_FILE)
+
+    X_test = data["X_test"].astype(np.float32)
+    y_test = data["y_test"].astype(np.int64)
+
+    # Confirm that test participants were excluded from training.
+    train_subjects = set(data["subjects_train"].tolist())
+    val_subjects = set(data["subjects_val"].tolist())
+    test_subjects = set(data["subjects_test"].tolist())
+
+    assert not train_subjects & test_subjects
+    assert not val_subjects & test_subjects
+    assert len(test_subjects) == 6
+
+    dataset = TensorDataset(
+        torch.from_numpy(X_test),
+        torch.from_numpy(y_test)
+    )
+
+    loader = DataLoader(
+        dataset,
+        batch_size=BATCH_SIZE,
+        shuffle=False,
+        num_workers=0
+    )
+
+    print("Loading best checkpoint...")
+
+    checkpoint = torch.load(
+        MODEL_FILE,
+        map_location=DEVICE,
+        weights_only=False
+    )
+
+    model = EEGStressCNN(num_classes=3).to(DEVICE)
+
+    model.load_state_dict(
+        checkpoint["model_state_dict"]
+    )
+
+    model.eval()
+
+    all_predictions = []
+    all_labels = []
+
+    print("\nEvaluating test set...")
+
+    with torch.no_grad():
+
+        for inputs, labels in loader:
+
+            inputs = inputs.to(DEVICE)
+
+            outputs = model(inputs)
+
+            predictions = outputs.argmax(dim=1)
+
+            all_predictions.extend(
+                predictions.cpu().numpy()
+            )
+
+            all_labels.extend(
+                labels.numpy()
+            )
+
+    y_true = np.asarray(all_labels)
+    y_pred = np.asarray(all_predictions)
+
+    confusion, accuracy, balanced_acc, macro_f1, results = (
+        calculate_metrics(y_true, y_pred)
+    )
+
+    print("\nEEG CNN TEST RESULTS")
+    print("--------------------")
+    print("Test windows:", len(y_true))
+    print("Test participants:", len(test_subjects))
+    print(f"Accuracy: {accuracy:.4f}")
+    print(f"Balanced accuracy: {balanced_acc:.4f}")
+    print(f"Macro F1: {macro_f1:.4f}")
+
+    print("\nCLASSIFICATION REPORT")
+    print("---------------------")
+
+    for result in results:
+
+        print(f"\n{result['class']}")
+        print(f"Precision: {result['precision']:.4f}")
+        print(f"Recall:    {result['recall']:.4f}")
+        print(f"F1-score:  {result['f1']:.4f}")
+        print(f"Support:   {result['support']}")
+
+    print("\nCONFUSION MATRIX")
+    print("----------------")
+    print("Rows = Actual, Columns = Predicted")
+    print("Class order: No Stress, Low Stress, High Stress")
+    print(confusion)
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    with open(
+        OUTPUT_DIR / "test_metrics.csv",
+        "w",
+        newline=""
+    ) as file:
+
+        writer = csv.DictWriter(
+            file,
+            fieldnames=results[0].keys()
+        )
+
+        writer.writeheader()
+        writer.writerows(results)
+
+    np.savez_compressed(
+        OUTPUT_DIR / "test_predictions.npz",
+        y_true=y_true,
+        y_pred=y_pred,
+        confusion_matrix=confusion
+    )
+
+    print("\nEvaluation files saved:")
+    print(OUTPUT_DIR / "test_metrics.csv")
+    print(OUTPUT_DIR / "test_predictions.npz")
+
+
+if __name__ == "__main__":
+    main()
+
+
+===========================================================================
+TRAINING SCRIPT: src\models\train_colive_voice.py
+===========================================================================
+import copy
+import json
+import random
+
+import numpy as np
+import pandas as pd
+import torch
+import torch.nn as nn
+
+from pathlib import Path
+from torch.utils.data import TensorDataset, DataLoader
+
+from sklearn.impute import SimpleImputer
+from sklearn.feature_selection import VarianceThreshold, SelectKBest, f_classif
+from sklearn.preprocessing import StandardScaler
+
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import (
+    accuracy_score,
+    balanced_accuracy_score,
+    precision_recall_fscore_support,
+    confusion_matrix,
+    classification_report,
+    f1_score
+)
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+DATA_FILE = (
+    ROOT / "data" / "processed" /
+    "colive_voice" / "colive_voice_merged.csv"
+)
+
+OUTPUT_DIR = ROOT / "models" / "voice"
+
+EPOCHS = 250
+BATCH_SIZE = 32
+LEARNING_RATE = 0.0005
+PATIENCE = 30
+SELECTED_FEATURE_COUNT = 100
+SEED = 42
+
+CLASS_NAMES = [
+    "No Stress",
+    "Low Stress",
+    "High Stress"
+]
+
+
+class ColiveVoiceMLP(nn.Module):
+
+    def __init__(self, input_size):
+        super().__init__()
+
+        self.network = nn.Sequential(
+            nn.Linear(input_size, 64),
+            nn.LayerNorm(64),
+            nn.ReLU(),
+            nn.Dropout(0.40),
+
+            nn.Linear(64, 32),
+            nn.ReLU(),
+            nn.Dropout(0.25),
+
+            nn.Linear(32, 3)
+        )
+
+    def forward(self, x):
+        return self.network(x)
+
+
+def set_seed():
+
+    random.seed(SEED)
+    np.random.seed(SEED)
+    torch.manual_seed(SEED)
+
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(SEED)
+
+
+def load_data():
+
+    if not DATA_FILE.exists():
+        raise FileNotFoundError(DATA_FILE)
+
+    df = pd.read_csv(DATA_FILE)
+
+    feature_columns = [
+        col for col in df.columns
+        if col.startswith((
+            "prosody_",
+            "phonation_",
+            "articulation_",
+            "phonological_"
+        ))
+    ]
+
+    if len(feature_columns) != 337:
+        raise ValueError(
+            f"Expected 337 features, found {len(feature_columns)}"
+        )
+
+    if df["participant_key"].duplicated().any():
+        raise ValueError("Duplicate participant IDs found.")
+
+    X = df[feature_columns].apply(
+        pd.to_numeric,
+        errors="coerce"
+    ).to_numpy(dtype=np.float64, copy=True)
+
+    X[~np.isfinite(X)] = np.nan
+
+    y = df["stress_class"].to_numpy(dtype=np.int64)
+
+    participant_ids = (
+        df["participant_key"].astype(str).to_numpy()
+    )
+
+    if set(np.unique(y)) != {0, 1, 2}:
+        raise ValueError("Expected all three stress classes.")
+
+    print("\nDATASET")
+    print("-------")
+    print("Samples:", len(y))
+    print("Participants:", len(np.unique(participant_ids)))
+    print("Acoustic features:", len(feature_columns))
+
+    print("\nCLASS DISTRIBUTION")
+
+    for label, name in enumerate(CLASS_NAMES):
+        print(name, ":", int(np.sum(y == label)))
+
+    return X, y, participant_ids, feature_columns
+
+
+def create_splits(X, y, participant_ids):
+
+    all_indices = np.arange(len(y))
+
+    train_val_idx, test_idx = train_test_split(
+        all_indices,
+        test_size=0.15,
+        random_state=SEED,
+        stratify=y
+    )
+
+    train_idx, val_idx = train_test_split(
+        train_val_idx,
+        test_size=0.15 / 0.85,
+        random_state=SEED,
+        stratify=y[train_val_idx]
+    )
+
+    train_ids = set(participant_ids[train_idx])
+    val_ids = set(participant_ids[val_idx])
+    test_ids = set(participant_ids[test_idx])
+
+    assert train_ids.isdisjoint(val_ids)
+    assert train_ids.isdisjoint(test_ids)
+    assert val_ids.isdisjoint(test_ids)
+
+    print("\nPARTICIPANT-INDEPENDENT SPLIT")
+    print("-----------------------------")
+    print("Training:", len(train_idx))
+    print("Validation:", len(val_idx))
+    print("Testing:", len(test_idx))
+    print("Participant overlap: NONE")
+
+    return train_idx, val_idx, test_idx
+
+
+def prepare_features(X_train, X_val, X_test):
+
+    # Fit every preprocessing operation using training data only.
+
+    imputer = SimpleImputer(strategy="median")
+
+    X_train = imputer.fit_transform(X_train)
+    X_val = imputer.transform(X_val)
+    X_test = imputer.transform(X_test)
+
+    variance_filter = VarianceThreshold(threshold=1e-12)
+
+    X_train = variance_filter.fit_transform(X_train)
+    X_val = variance_filter.transform(X_val)
+    X_test = variance_filter.transform(X_test)
+
+    selector = SelectKBest(
+        score_func=f_classif,
+        k=min(SELECTED_FEATURE_COUNT, X_train.shape[1])
+    )
+
+    X_train = selector.fit_transform(
+        X_train,
+        current_y_train
+    )
+
+    X_val = selector.transform(X_val)
+    X_test = selector.transform(X_test)
+
+    scaler = StandardScaler()
+
+    X_train = scaler.fit_transform(X_train)
+    X_val = scaler.transform(X_val)
+    X_test = scaler.transform(X_test)
+
+    preprocessing = {
+        "imputer": imputer,
+        "variance_filter": variance_filter,
+        "selector": selector,
+        "scaler": scaler
+    }
+
+    return (
+        X_train.astype(np.float32),
+        X_val.astype(np.float32),
+        X_test.astype(np.float32),
+        preprocessing
+    )
+
+
+def evaluate(model, X, y, criterion, device):
+
+    model.eval()
+
+    with torch.no_grad():
+
+        logits = model(X)
+        loss = criterion(logits, y).item()
+
+        predictions = logits.argmax(dim=1)
+
+    predictions = predictions.cpu().numpy()
+    targets = y.cpu().numpy()
+
+    return (
+        loss,
+        f1_score(
+            targets,
+            predictions,
+            average="macro",
+            zero_division=0
+        ),
+        accuracy_score(targets, predictions),
+        predictions
+    )
+
+
+def main():
+
+    global current_y_train
+
+    set_seed()
+
+    device = torch.device(
+        "cuda" if torch.cuda.is_available() else "cpu"
+    )
+
+    print("\nCOLIVE VOICE MODEL TRAINING")
+    print("===========================")
+    print("Device:", device)
+
+    X, y, participant_ids, feature_columns = load_data()
+
+    train_idx, val_idx, test_idx = create_splits(
+        X, y, participant_ids
+    )
+
+    current_y_train = y[train_idx]
+
+    X_train, X_val, X_test, preprocessing = prepare_features(
+        X[train_idx],
+        X[val_idx],
+        X[test_idx]
+    )
+
+    y_train = y[train_idx]
+    y_val = y[val_idx]
+    y_test = y[test_idx]
+
+    print("\nPREPROCESSING")
+    print("-------------")
+    print("Original features:", len(feature_columns))
+    print("Selected features:", X_train.shape[1])
+
+    def make_tensor(values):
+        return torch.tensor(
+            val
+
+===========================================================================
+TRAINING SCRIPT: src\models\train_eeg_cnn.py
+===========================================================================
+
+from pathlib import Path
+import csv
+import random
+
+import numpy as np
+import torch
+import torch.nn as nn
+
+from torch.utils.data import DataLoader, TensorDataset
+
+from src.models.eeg_cnn import EEGStressCNN
+
+
+# --------------------------------------------------
+# PATHS AND CONFIGURATION
+# --------------------------------------------------
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+DATA_FILE = PROJECT_ROOT / "data" / "processed" / "sam40_windows.npz"
+
+MODEL_DIR = PROJECT_ROOT / "models" / "eeg"
+MODEL_FILE = MODEL_DIR / "eeg_cnn_best.pth"
+HISTORY_FILE = MODEL_DIR / "training_history.csv"
+
+DEVICE = torch.device(
+    "cuda" if torch.cuda.is_available() else "cpu"
+)
+
+BATCH_SIZE = 16
+EPOCHS = 60
+LEARNING_RATE = 0.001
+
+EARLY_STOPPING_PATIENCE = 12
+NUM_CLASSES = 3
+
+CLASS_NAMES = [
+    "No Stress",
+    "Low Stress",
+    "High Stress"
+]
+
+SEED = 42
+
+
+# --------------------------------------------------
+# REPRODUCIBILITY
+# --------------------------------------------------
+
+def set_seed(seed=42):
+
+    random.seed(seed)
+    np.random.seed(seed)
+
+    torch.manual_seed(seed)
+
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+
+# --------------------------------------------------
+# LOAD DATA
+# --------------------------------------------------
+
+def load_datasets():
+
+    if not DATA_FILE.exists():
+        raise FileNotFoundError(
+            f"Processed EEG data not found: {DATA_FILE}"
+        )
+
+    print("Loading processed EEG windows...")
+
+    data = np.load(DATA_FILE)
+
+    X_train = data["X_train"].astype(np.float32)
+    y_train = data["y_train"].astype(np.int64)
+
+    X_val = data["X_val"].astype(np.float32)
+    y_val = data["y_val"].astype(np.int64)
+
+    expected_shape = (1, 32, 512)
+
+    for name, X, y in [
+        ("Training", X_train, y_train),
+        ("Validation", X_val, y_val)
+    ]:
+
+        if X.ndim != 4 or X.shape[1:] != expected_shape:
+            raise ValueError(
+                f"{name} input has unexpected shape: {X.shape}"
+            )
+
+        if len(X) != len(y):
+            raise ValueError(
+                f"{name} input and labels have different lengths"
+            )
+
+        if not np.isfinite(X).all():
+            raise ValueError(
+                f"{name} data contains NaN or infinite values"
+            )
+
+        if not np.isin(y, [0, 1, 2]).all():
+            raise ValueError(
+                f"{name} contains invalid class labels"
+            )
+
+    train_dataset = TensorDataset(
+        torch.from_numpy(X_train),
+        torch.from_numpy(y_train)
+    )
+
+    val_dataset = TensorDataset(
+        torch.from_numpy(X_val),
+        torch.from_numpy(y_val)
+    )
+
+    train_loader = DataLoader(
+        train_dataset,
+        batch_size=BATCH_SIZE,
+        shuffle=True,
+        num_workers=0,
+        pin_memory=(DEVICE.type == "cuda")
+    )
+
+    val_loader = DataLoader(
+        val_dataset,
+        batch_size=BATCH_SIZE,
+        shuffle=False,
+        num_workers=0,
+        pin_memory=(DEVICE.type == "cuda")
+    )
+
+    return train_loader, val_loader, y_train
+
+
+# --------------------------------------------------
+# CLASS WEIGHTS
+# --------------------------------------------------
+
+def calculate_class_weights(y_train):
+
+    counts = np.bincount(
+        y_train,
+        minlength=NUM_CLASSES
+    )
+
+    if np.any(counts == 0):
+        raise ValueError(
+            f"Training data is missing a class: {counts}"
+        )
+
+    weights = len(y_train) / (
+        NUM_CLASSES * counts
+    )
+
+    print("\nTRAINING CLASS COUNTS")
+    print("---------------------")
+
+    for class_id, count in enumerate(counts):
+        print(
+            f"{CLASS_NAMES[class_id]}: "
+            f"{count} | Weight: {weights[class_id]:.4f}"
+        )
+
+    return torch.tensor(
+        weights,
+        dtype=torch.float32,
+        device=DEVICE
+    )
+
+
+# --------------------------------------------------
+# METRICS
+# --------------------------------------------------
+
+def calculate_metrics(all_labels, all_predictions):
+
+    confusion = torch.zeros(
+        NUM_CLASSES,
+        NUM_CLASSES,
+        dtype=torch.int64
+    )
+
+    for actual, predicted in zip(
+        all_labels,
+        all_predictions
+    ):
+        confusion[actual, predicted] += 1
+
+    accuracy = (
+        confusion.diag().sum().item()
+        / confusion.sum().item()
+    )
+
+    recalls = []
+
+    for class_id in range(NUM_CLASSES):
+
+        total_actual = confusion[class_id].sum().item()
+
+        recall = (
+            confusion[class_id, class_id].item()
+            / total_actual
+            if total_actual > 0 else 0.0
+        )
+
+        recalls.append(recall)
+
+    macro_f1 = []
+
+    for class_id in range(NUM_CLASSES):
+
+        true_positive = confusion[class_id, class_id].item()
+
+        false_positive = (
+            confusion[:, class_id].sum().item()
+            - true_positive
+        )
+
+        false_negative = (
+            confusion[class_id, :].sum().item()
+            - true_positive
+        )
+
+        precision = (
+            true_positive / (true_positive + false_positive)
+            if true_positive + false_positive > 0 else 0.0
+        )
+
+        recall = recalls[class_id]
+
+        f1 = (
+            2 * precision * recall / (precision + recall)
+            if precision + recall > 0 else 0.0
+        )
+
+        macro_f1.append(f1)
+
+    return {
+        "accuracy": accuracy,
+        "macro_f1": float(np.mean(macro_f1)),
+        "recalls": recalls
+    }
+
+
+# --------------------------------------------------
+# TRAINING
+# --------------------------------------------------
+
+def train_one_epoch(
+    model,
+    loader,
+    criterion,
+    optimizer
+):
+
+    model.train()
+
+    total_loss = 0.0
+    total_samples = 0
+
+    for inputs, labels in loader:
+
+        inputs = inputs.to(
+            DEVICE,
+            non_blocking=True
+        )
+
+        labels = labels.to(
+            DEVICE,
+            non_blocking=True
+        )
+
+        optimizer.zero_grad(set_to_none=True)
+
+        outputs = model(inputs)
+
+        loss = criterion(outputs, labels)
+
+        loss.backward()
+
+        optimizer.step()
+
+        batch_size = labels.size(0)
+
+        total_loss += loss.item() * batch_size
+        total_samples += batch_size
+
+    return total_loss / total_samples
+
+
+# --------------------------------------------------
+# VALIDATION
+# --------------------------------------------------
+
+def validate(model, loader, criterion):
+
+    model.eval()
+
+    total_loss = 0.0
+    total_samples = 0
+
+    all_labels = [
+
+===========================================================================
+TRAINING SCRIPT: src\models\train_eeg_cnn_v2.py
+===========================================================================
+from pathlib import Path
+import csv
+import random
+
+import numpy as np
+import torch
+import torch.nn as nn
+
+from torch.utils.data import DataLoader, TensorDataset
+
+from src.models.eeg_cnn_v2 import EEGStressCNNv2
+
+
+# Configuration
+ROOT = Path(__file__).resolve().parents[2]
+
+DATA_FILE = ROOT / "data" / "processed" / "sam40_windows.npz"
+
+MODEL_DIR = ROOT / "models" / "eeg"
+MODEL_FILE = MODEL_DIR / "eeg_cnn_v2_best.pth"
+HISTORY_FILE = MODEL_DIR / "training_history_v2.csv"
+
+DEVICE = torch.device(
+    "cuda" if torch.cuda.is_available() else "cpu"
+)
+
+BATCH_SIZE = 16
+EPOCHS = 100
+LEARNING_RATE = 0.0005
+WEIGHT_DECAY = 0.0005
+
+EARLY_STOPPING_PATIENCE = 18
+NUM_CLASSES = 3
+SEED = 42
+
+CLASS_NAMES = [
+    "No Stress",
+    "Low Stress",
+    "High Stress"
+]
+
+
+# Reproducibility
+def set_seed():
+
+    random.seed(SEED)
+    np.random.seed(SEED)
+    torch.manual_seed(SEED)
+
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(SEED)
+
+
+# Load training and validation data only
+def load_datasets():
+
+    if not DATA_FILE.exists():
+        raise FileNotFoundError(DATA_FILE)
+
+    data = np.load(DATA_FILE)
+
+    X_train = data["X_train"].astype(np.float32)
+    y_train = data["y_train"].astype(np.int64)
+
+    X_val = data["X_val"].astype(np.float32)
+    y_val = data["y_val"].astype(np.int64)
+
+    expected_shape = (1, 32, 512)
+
+    for name, X, y in [
+        ("Training", X_train, y_train),
+        ("Validation", X_val, y_val)
+    ]:
+
+        if X.ndim != 4 or X.shape[1:] != expected_shape:
+            raise ValueError(
+                f"{name} shape is invalid: {X.shape}"
+            )
+
+        if len(X) != len(y):
+            raise ValueError("Input and label counts differ.")
+
+        if not np.isfinite(X).all():
+            raise ValueError(f"{name} data contains invalid values.")
+
+    train_dataset = TensorDataset(
+        torch.from_numpy(X_train),
+        torch.from_numpy(y_train)
+    )
+
+    val_dataset = TensorDataset(
+        torch.from_numpy(X_val),
+        torch.from_numpy(y_val)
+    )
+
+    train_loader = DataLoader(
+        train_dataset,
+        batch_size=BATCH_SIZE,
+        shuffle=True,
+        num_workers=0,
+        pin_memory=(DEVICE.type == "cuda")
+    )
+
+    val_loader = DataLoader(
+        val_dataset,
+        batch_size=BATCH_SIZE,
+        shuffle=False,
+        num_workers=0
+    )
+
+    return train_loader, val_loader, y_train
+
+
+# Mild training-only EEG augmentation
+def augment_eeg(inputs):
+
+    # Small amplitude variation per recording
+    scale = torch.empty(
+        inputs.size(0), 1, 1, 1,
+        device=inputs.device
+    ).uniform_(0.9, 1.1)
+
+    inputs = inputs * scale
+
+    # Small additive noise
+    noise = torch.randn_like(inputs) * 0.02
+
+    return inputs + noise
+
+
+# Calculate classification metrics
+def calculate_metrics(y_true, y_pred):
+
+    confusion = np.zeros(
+        (NUM_CLASSES, NUM_CLASSES),
+        dtype=np.int64
+    )
+
+    for actual, predicted in zip(y_true, y_pred):
+        confusion[actual, predicted] += 1
+
+    recalls = []
+    f1_scores = []
+
+    for class_id in range(NUM_CLASSES):
+
+        tp = confusion[class_id, class_id]
+        fp = confusion[:, class_id].sum() - tp
+        fn = confusion[class_id, :].sum() - tp
+
+        precision = (
+            tp / (tp + fp)
+            if tp + fp else 0.0
+        )
+
+        recall = (
+            tp / (tp + fn)
+            if tp + fn else 0.0
+        )
+
+        f1 = (
+            2 * precision * recall / (precision + recall)
+            if precision + recall else 0.0
+        )
+
+        recalls.append(recall)
+        f1_scores.append(f1)
+
+    accuracy = np.trace(confusion) / confusion.sum()
+
+    return {
+        "accuracy": accuracy,
+        "macro_f1": float(np.mean(f1_scores)),
+        "balanced_accuracy": float(np.mean(recalls)),
+        "class_f1": f1_scores
+    }
+
+
+# Train one epoch
+def train_one_epoch(model, loader, criterion, optimizer):
+
+    model.train()
+
+    total_loss = 0.0
+    total_samples = 0
+
+    for inputs, labels in loader:
+
+        inputs = inputs.to(DEVICE)
+        labels = labels.to(DEVICE)
+
+        inputs = augment_eeg(inputs)
+
+        optimizer.zero_grad(set_to_none=True)
+
+        outputs = model(inputs)
+        loss = criterion(outputs, labels)
+
+        loss.backward()
+
+        torch.nn.utils.clip_grad_norm_(
+            model.parameters(),
+            max_norm=1.0
+        )
+
+        optimizer.step()
+
+        total_loss += loss.item() * len(labels)
+        total_samples += len(labels)
+
+    return total_loss / total_samples
+
+
+# Validation without augmentation
+def validate(model, loader):
+
+    model.eval()
+
+    all_labels = []
+    all_predictions = []
+
+    total_loss = 0.0
+    total_samples = 0
+
+    criterion = nn.CrossEntropyLoss()
+
+    with torch.no_grad():
+
+        for inputs, labels in loader:
+
+            inputs = inputs.to(DEVICE)
+            labels = labels.to(DEVICE)
+
+            outputs = model(inputs)
+
+            loss = criterion(outputs, labels)
+
+            predictions = outputs.argmax(dim=1)
+
+            total_loss += loss.item() * len(labels)
+            total_samples += len(labels)
+
+            all_labels.extend(labels.cpu().tolist())
+            all_predictions.extend(predictions.cpu().tolist())
+
+    metrics = calculate_metrics(
+        all_labels,
+        all_predictions
+    )
+
+    average_loss = total_loss / total_samples
+
+    return average_loss, metrics
+
+
+# Main
+def main():
+
+    set_seed()
+
+    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+
+    print("EEG CNN V2 TRAINING")
+    print("-------------------")
+    print("Device:", DEVICE)
+
+    if DEVICE.type == "cuda":
+        print("GPU:", torch.cuda.get_device_name(0))
+
+    train_loader, val_loader, y_train = load_datasets()
+
+    counts = np.bincount(
+        y_train,
+        minlength=NUM_CLASSES
+    )
+
+    if np.any(counts == 0):
+        raise ValueError("Training data is missing a class.")
+
+    weights = len(y_train) / (
+        NUM_CLASSES * counts
+    )
+
+    class_weights = torch.tensor(
+        weights,
+        dtype=torch.float32,
+        device=DEVICE
+    )
+
+    print("\nTraining class distribution:")
+
+    for i, name in enumerate(CLASS_NAMES):
+        print(
+            f"{name}: {counts[i]} "
+            f"(weight={weights[i]:.4f})"
+        )
+
+    model = EEGStressCNNv2().to(DEVICE)
+
+    criterion = nn.CrossEntropyLoss(
+        weight=class_weights
+    )
+
+    optimizer = torch.optim.AdamW(
+        model.parameters(),
+        lr=LEARNING_RATE,
+        weight_decay=WEIGHT_DECAY
+    )
+
+    scheduler = torch.optim.lr_
+
+===========================================================================
+TRAINING SCRIPT: src\models\train_multimodal_cnn.py
+===========================================================================
+import csv
+import numpy as np
+import torch
+
+from pathlib import Path
+from collections import Counter
+
+from src.models.multimodal_cnn import MultimodalStressCNN
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+DATA_DIR = ROOT / "data" / "processed" / "multimodal_samples"
+
+OUTPUT_DIR = ROOT / "models" / "multimodal"
+
+CHECKPOINT = OUTPUT_DIR / "multimodal_cnn_demo.pth"
+
+CLASS_NAMES = {
+    0: "No Stress",
+    1: "Low Stress",
+    2: "High Stress"
+}
+
+EPOCHS = 100
+BATCH_SIZE = 4
+LEARNING_RATE = 0.001
+SEED = 42
+
+
+def load_dataset():
+
+    files = sorted(DATA_DIR.rglob("sample_*.npz"))
+
+    if not files:
+        raise RuntimeError("No training samples found.")
+
+    facial_data = []
+    voice_data = []
+    labels = []
+    participants = []
+
+    for file in files:
+
+        with np.load(file, allow_pickle=False) as data:
+
+            facial = np.asarray(
+                data["facial"],
+                dtype=np.float32
+            )
+
+            voice = np.asarray(
+                data["voice"],
+                dtype=np.float32
+            )
+
+            label = int(data["label"])
+
+            participant = str(
+                data["participant_id"].item()
+            )
+
+            if facial.shape != (10, 30):
+                raise ValueError(
+                    f"Invalid facial shape in {file}"
+                )
+
+            if voice.shape != (7, 10):
+                raise ValueError(
+                    f"Invalid voice shape in {file}"
+                )
+
+            if label not in CLASS_NAMES:
+                raise ValueError(
+                    f"Invalid label in {file}"
+                )
+
+            if not (
+                np.isfinite(facial).all()
+                and np.isfinite(voice).all()
+            ):
+                raise ValueError(
+                    f"Non-finite values in {file}"
+                )
+
+            facial_data.append(facial)
+            voice_data.append(voice)
+            labels.append(label)
+            participants.append(participant)
+
+    return (
+        np.stack(facial_data),
+        np.stack(voice_data),
+        np.asarray(labels, dtype=np.int64),
+        participants
+    )
+
+
+def main():
+
+    torch.manual_seed(SEED)
+    np.random.seed(SEED)
+
+    device = torch.device(
+        "cuda" if torch.cuda.is_available() else "cpu"
+    )
+
+    print("\nMULTIMODAL CNN TRAINING")
+    print("=======================")
+
+    print("Device:", device)
+
+    if device.type == "cuda":
+        print("GPU:", torch.cuda.get_device_name(0))
+
+    # Load samples
+    facial, voice, labels, participants = load_dataset()
+
+    total = len(labels)
+
+    counts = Counter(labels.tolist())
+
+    print("\nDATASET SUMMARY")
+    print("----------------")
+    print("Total samples:", total)
+    print("Participants:", sorted(set(participants)))
+
+    for label, name in CLASS_NAMES.items():
+        print(f"{name}: {counts[label]}")
+
+    # Ensure every class is represented.
+    if any(counts[label] == 0 for label in CLASS_NAMES):
+        raise RuntimeError("At least one class has no samples.")
+
+    # Calculate normalization using collected samples.
+    # This is a demo training setup, not an independent evaluation.
+    facial_mean = facial.mean(
+        axis=(0, 2), keepdims=True
+    )
+
+    facial_std = facial.std(
+        axis=(0, 2), keepdims=True
+    )
+
+    voice_mean = voice.mean(
+        axis=(0, 2), keepdims=True
+    )
+
+    voice_std = voice.std(
+        axis=(0, 2), keepdims=True
+    )
+
+    facial_std = np.where(
+        facial_std < 1e-6, 1.0, facial_std
+    )
+
+    voice_std = np.where(
+        voice_std < 1e-6, 1.0, voice_std
+    )
+
+    facial = (facial - facial_mean) / facial_std
+    voice = (voice - voice_mean) / voice_std
+
+    # Move data to selected device.
+    facial_tensor = torch.tensor(
+        facial, dtype=torch.float32, device=device
+    )
+
+    voice_tensor = torch.tensor(
+        voice, dtype=torch.float32, device=device
+    )
+
+    labels_tensor = torch.tensor(
+        labels, dtype=torch.long, device=device
+    )
+
+    # Initialize model.
+    model = MultimodalStressCNN().to(device)
+
+    criterion = torch.nn.CrossEntropyLoss()
+
+    optimizer = torch.optim.AdamW(
+        model.parameters(),
+        lr=LEARNING_RATE,
+        weight_decay=0.01
+    )
+
+    print("\nMODEL TRAINING")
+    print("---------------")
+    print("Epochs:", EPOCHS)
+    print("Batch size:", BATCH_SIZE)
+
+    history = []
+
+    # Train on all collected pilot samples.
+    for epoch in range(EPOCHS):
+
+        model.train()
+
+        permutation = torch.randperm(
+            total, device=device
+        )
+
+        total_loss = 0.0
+
+        for start in range(0, total, BATCH_SIZE):
+
+            indices = permutation[
+                start:start + BATCH_SIZE
+            ]
+
+            batch_facial = facial_tensor[indices]
+            batch_voice = voice_tensor[indices]
+            batch_labels = labels_tensor[indices]
+
+            optimizer.zero_grad(set_to_none=True)
+
+            outputs = model(
+                batch_facial,
+                batch_voice
+            )
+
+            loss = criterion(
+                outputs,
+                batch_labels
+            )
+
+            loss.backward()
+            optimizer.step()
+
+            total_loss += loss.item() * len(indices)
+
+        epoch_loss = total_loss / total
+
+        # Training-set fit only.
+        model.eval()
+
+        with torch.no_grad():
+
+            predictions = model(
+                facial_tensor,
+                voice_tensor
+            ).argmax(dim=1)
+
+            train_accuracy = (
+                predictions == labels_tensor
+            ).float().mean().item()
+
+        history.append({
+            "epoch": epoch + 1,
+            "loss": epoch_loss,
+            "training_accuracy": train_accuracy
+        })
+
+        if (epoch + 1) % 10 == 0:
+
+            print(
+                f"Epoch {epoch+1:03d}/{EPOCHS} | "
+                f"Loss: {epoch_loss:.4f} | "
+                f"Training accuracy: "
+                f"{train_accuracy * 100:.2f}%"
+            )
+
+    # Save model and preprocessing information.
+    OUTPUT_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    checkpoint = {
+
+        "model_state_dict": {
+            key: value.detach().cpu()
+            for key, value in model.state_dict().items()
+        },
+
+        "facial_mean": torch.tensor(facial_mean),
+        "facial_std": torch.tensor(facial_std),
+
+        "voice_mean": torch.tensor(voice_mean),
+        "voice_std": torch.tensor(voice_std),
+
+        "classes": CLASS_NAMES,
+
+
+
+===========================================================================
+TRAINING SCRIPT: src\facial\train_stressnet_cnn.py
+===========================================================================
+import os
+import sys
+import numpy as np
+import torch
+import torch.nn as nn
+from torch.utils.data import DataLoader, TensorDataset
+from sklearn.model_selection import train_test_split
+
+REPO = os.path.join(
+    os.path.expanduser("~"),
+    "Downloads",
+    "StressNet-Detecting-stress-from-thermal-videos"
+)
+
+DATA_PATH = os.path.join(REPO, "data", "isti_labels", "sample_isti.npy")
+OUTPUT_DIR = "models/facial"
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "stressnet_isti_cnn.pth")
+
+WINDOW = 64
+EPOCHS = 30
+BATCH_SIZE = 32
+LEARNING_RATE = 0.001
+
+class ISTICNN(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.features = nn.Sequential(
+            nn.Conv1d(1, 16, kernel_size=5, padding=2),
+            nn.BatchNorm1d(16),
+            nn.ReLU(),
+            nn.MaxPool1d(2),
+
+            nn.Conv1d(16, 32, kernel_size=5, padding=2),
+            nn.BatchNorm1d(32),
+            nn.ReLU(),
+            nn.MaxPool1d(2),
+
+            nn.Conv1d(32, 64, kernel_size=3, padding=1),
+            nn.ReLU(),
+            nn.AdaptiveAvgPool1d(1)
+        )
+
+        self.regressor = nn.Sequential(
+            nn.Flatten(),
+            nn.Linear(64, 32),
+            nn.ReLU(),
+            nn.Linear(32, 1)
+        )
+
+    def forward(self, x):
+        return self.regressor(self.features(x))
+
+
+def create_windows(signal):
+    windows = []
+    targets = []
+
+    for i in range(len(signal) - WINDOW):
+        windows.append(signal[i:i + WINDOW])
+        targets.append(signal[i + WINDOW])
+
+    x = np.asarray(windows, dtype=np.float32)
+    y = np.asarray(targets, dtype=np.float32)
+
+    return x, y
+
+
+def main():
+    if not os.path.isfile(DATA_PATH):
+        raise FileNotFoundError(f"ISTI file not found: {DATA_PATH}")
+
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+    signal = np.load(DATA_PATH).astype(np.float32)
+
+    if signal.ndim != 1 or len(signal) <= WINDOW + 10:
+        raise ValueError("ISTI signal is too short or has an unexpected shape.")
+
+    mean = float(signal.mean())
+    std = float(signal.std())
+
+    if std == 0:
+        raise ValueError("ISTI signal has zero variance.")
+
+    normalized = (signal - mean) / std
+    x, y = create_windows(normalized)
+
+    x_train, x_test, y_train, y_test = train_test_split(
+        x, y, test_size=0.2, random_state=42, shuffle=False
+    )
+
+    train_dataset = TensorDataset(
+        torch.tensor(x_train).unsqueeze(1),
+        torch.tensor(y_train).unsqueeze(1)
+    )
+
+    test_x = torch.tensor(x_test).unsqueeze(1)
+    test_y = torch.tensor(y_test).unsqueeze(1)
+
+    loader = DataLoader(
+        train_dataset,
+        batch_size=BATCH_SIZE,
+        shuffle=True,
+        num_workers=0
+    )
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = ISTICNN().to(device)
+
+    optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+    criterion = nn.MSELoss()
+
+    print("Device:", device)
+    print("Signal samples:", len(signal))
+    print("Training windows:", len(x_train))
+    print("Testing windows:", len(x_test))
+
+    for epoch in range(EPOCHS):
+        model.train()
+        total_loss = 0.0
+
+        for batch_x, batch_y in loader:
+            batch_x = batch_x.to(device)
+            batch_y = batch_y.to(device)
+
+            optimizer.zero_grad()
+            predictions = model(batch_x)
+            loss = criterion(predictions, batch_y)
+            loss.backward()
+            optimizer.step()
+
+            total_loss += loss.item()
+
+        model.eval()
+        with torch.no_grad():
+            predictions = model(test_x.to(device))
+            test_loss = criterion(
+                predictions, test_y.to(device)
+            ).item()
+
+        print(
+            f"Epoch {epoch + 1:02d}/{EPOCHS} | "
+            f"Train Loss: {total_loss / len(loader):.6f} | "
+            f"Test Loss: {test_loss:.6f}"
+        )
+
+    torch.save({
+        "model_state_dict": model.cpu().state_dict(),
+        "window_size": WINDOW,
+        "signal_mean": mean,
+        "signal_std": std,
+        "task": "ISTI next-sample regression",
+        "architecture": "1D CNN"
+    }, OUTPUT_PATH)
+
+    print("\nTraining completed.")
+    print("Saved model:", OUTPUT_PATH)
+    print("NOTE: This is ISTI regression, NOT a facial stress classifier.")
+
+
+if __name__ == "__main__":
+    main()
+
+
+===========================================================================
+TRAINING SCRIPT: src\facial\train_test_cnn.py
+===========================================================================
+from pathlib import Path
+import torch
+import torch.nn as nn
+from torch.utils.data import DataLoader
+from torchvision import datasets, transforms
+
+ROOT = Path("data/facial")
+MODEL_PATH = Path("models/facial/facial_cnn.pth")
+MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+EPOCHS = 15
+BATCH_SIZE = 32
+IMAGE_SIZE = 128
+
+
+class FacialCNN(nn.Module):
+    def __init__(self, num_classes=3):
+        super().__init__()
+
+        self.features = nn.Sequential(
+            nn.Conv2d(3, 32, 3, padding=1),
+            nn.ReLU(),
+            nn.MaxPool2d(2),
+
+            nn.Conv2d(32, 64, 3, padding=1),
+            nn.ReLU(),
+            nn.MaxPool2d(2),
+
+            nn.Conv2d(64, 128, 3, padding=1),
+            nn.ReLU(),
+            nn.MaxPool2d(2),
+
+            nn.AdaptiveAvgPool2d((4, 4))
+        )
+
+        self.classifier = nn.Sequential(
+            nn.Flatten(),
+            nn.Linear(128 * 4 * 4, 128),
+            nn.ReLU(),
+            nn.Dropout(0.4),
+            nn.Linear(128, num_classes)
+        )
+
+    def forward(self, x):
+        return self.classifier(self.features(x))
+
+
+def evaluate(model, loader, classes):
+    model.eval()
+    correct = 0
+    total = 0
+    class_correct = [0] * len(classes)
+    class_total = [0] * len(classes)
+
+    with torch.no_grad():
+        for images, labels in loader:
+            images = images.to(DEVICE)
+            labels = labels.to(DEVICE)
+
+            predictions = model(images).argmax(1)
+
+            correct += (predictions == labels).sum().item()
+            total += labels.size(0)
+
+            for i in range(labels.size(0)):
+                label = labels[i].item()
+                class_total[label] += 1
+                class_correct[label] += (
+                    predictions[i].item() == label
+                )
+
+    print(f"\nTest accuracy: {100 * correct / max(total, 1):.2f}%")
+
+    for i, name in enumerate(classes):
+        accuracy = 100 * class_correct[i] / max(class_total[i], 1)
+        print(f"{name}: {accuracy:.2f}%")
+
+
+def main():
+    train_transform = transforms.Compose([
+        transforms.Resize((IMAGE_SIZE, IMAGE_SIZE)),
+        transforms.RandomHorizontalFlip(),
+        transforms.ColorJitter(brightness=0.15, contrast=0.15),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            [0.485, 0.456, 0.406],
+            [0.229, 0.224, 0.225]
+        )
+    ])
+
+    test_transform = transforms.Compose([
+        transforms.Resize((IMAGE_SIZE, IMAGE_SIZE)),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            [0.485, 0.456, 0.406],
+            [0.229, 0.224, 0.225]
+        )
+    ])
+
+    train_data = datasets.ImageFolder(
+        ROOT / "train", transform=train_transform
+    )
+
+    test_data = datasets.ImageFolder(
+        ROOT / "test", transform=test_transform
+    )
+
+    if train_data.classes != test_data.classes:
+        raise ValueError("Training and testing classes do not match.")
+
+    if len(train_data) == 0 or len(test_data) == 0:
+        raise ValueError("Training or testing dataset is empty.")
+
+    print("Classes:", train_data.classes)
+    print("Training images:", len(train_data))
+    print("Testing images:", len(test_data))
+    print("Device:", DEVICE)
+
+    train_loader = DataLoader(
+        train_data, batch_size=BATCH_SIZE,
+        shuffle=True, num_workers=0
+    )
+
+    test_loader = DataLoader(
+        test_data, batch_size=BATCH_SIZE,
+        shuffle=False, num_workers=0
+    )
+
+    model = FacialCNN(len(train_data.classes)).to(DEVICE)
+
+    criterion = nn.CrossEntropyLoss()
+    optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
+
+    # TRAINING
+    for epoch in range(EPOCHS):
+        model.train()
+        running_loss = 0
+
+        for images, labels in train_loader:
+            images = images.to(DEVICE)
+            labels = labels.to(DEVICE)
+
+            optimizer.zero_grad()
+            outputs = model(images)
+            loss = criterion(outputs, labels)
+            loss.backward()
+            optimizer.step()
+
+            running_loss += loss.item()
+
+        print(
+            f"Epoch {epoch + 1}/{EPOCHS} "
+            f"- Loss: {running_loss / len(train_loader):.4f}"
+        )
+
+    torch.save({
+        "model_state_dict": model.state_dict(),
+        "classes": train_data.classes
+    }, MODEL_PATH)
+
+    print("\nFacial CNN saved:", MODEL_PATH)
+
+    # TESTING
+    evaluate(model, test_loader, train_data.classes)
+
+
+if __name__ == "__main__":
+    main()
+
+
+===========================================================================
+TRAINING SCRIPT: src\voice\train_test_cnn.py
+===========================================================================
+from pathlib import Path
+import copy
+import random
+
+import numpy as np
+import pandas as pd
+import torch
+import torch.nn as nn
+from torch.utils.data import Dataset, DataLoader
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+
+# --------------------------------------------------
+# CONFIGURATION
+# --------------------------------------------------
+DATA_ROOT = Path.home() / "Downloads" / "VoiceStressDistress"
+MODEL_PATH = Path("models/voice/voice_cnn.pth")
+
+RANDOM_STATE = 42
+BATCH_SIZE = 32
+EPOCHS = 30
+LEARNING_RATE = 0.001
+
+CLASS_NAMES = ["No Stress", "Low Stress", "High Stress"]
+
+# Original ordinal stress values:
+# 0,1 -> No Stress | 2,3 -> Low Stress | 4 -> High Stress
+STRESS_MAPPING = {
+    0: 0, 1: 0,
+    2: 1, 3: 1,
+    4: 2
+}
+
+random.seed(RANDOM_STATE)
+np.random.seed(RANDOM_STATE)
+torch.manual_seed(RANDOM_STATE)
+
+DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print("Training device:", DEVICE)
+
+
+# --------------------------------------------------
+# LOAD AND MERGE DATASET
+# --------------------------------------------------
+def load_voice_data():
+    all_data = []
+
+    feature_types = [
+        "prosody",
+        "phonation",
+        "articulation",
+        "phonological"
+    ]
+
+    for gender in ["female", "male"]:
+        metadata_path = DATA_ROOT / f"metadata_{gender}.pkl"
+
+        if not metadata_path.exists():
+            raise FileNotFoundError(metadata_path)
+
+        metadata = pd.read_pickle(metadata_path)
+
+        if not {"participant_id", "stress"}.issubset(metadata.columns):
+            raise ValueError(f"Required columns missing in {metadata_path.name}")
+
+        metadata = metadata[["participant_id", "stress"]].copy()
+
+        merged = metadata
+
+        for feature_type in feature_types:
+            filename = f"{feature_type}_1_{gender}.pkl"
+            path = DATA_ROOT / filename
+
+            if not path.exists():
+                raise FileNotFoundError(path)
+
+            features = pd.read_pickle(path)
+
+            if "participant_id" not in features.columns:
+                raise ValueError(f"participant_id missing in {filename}")
+
+            merged = merged.merge(
+                features,
+                on="participant_id",
+                how="inner",
+                validate="one_to_one"
+            )
+
+        merged["gender_code"] = 0 if gender == "female" else 1
+        all_data.append(merged)
+
+        print(f"{gender}: {len(merged)} matched participants")
+
+    data = pd.concat(all_data, ignore_index=True)
+
+    data["stress"] = pd.to_numeric(data["stress"], errors="coerce")
+    data = data.dropna(subset=["stress"]).copy()
+
+    data["stress"] = data["stress"].astype(int)
+    data = data[data["stress"].isin(STRESS_MAPPING)].copy()
+    data["label"] = data["stress"].map(STRESS_MAPPING)
+
+    # Keep numerical voice features and gender.
+    excluded = {"participant_id", "stress", "label"}
+    feature_columns = [
+        column for column in data.columns
+        if column not in excluded
+        and pd.api.types.is_numeric_dtype(data[column])
+    ]
+
+    data[feature_columns] = data[feature_columns].replace(
+        [np.inf, -np.inf], np.nan
+    )
+
+    # Remove columns that contain no usable values.
+    feature_columns = [
+        column for column in feature_columns
+        if data[column].notna().any()
+    ]
+
+    if not feature_columns:
+        raise ValueError("No usable numerical voice features found.")
+
+    X = data[feature_columns].to_numpy(dtype=np.float32)
+    y = data["label"].to_numpy(dtype=np.int64)
+
+    print("\nTotal participants:", len(data))
+    print("Number of voice features:", len(feature_columns))
+    print("\nThree-class distribution:")
+
+    for index, name in enumerate(CLASS_NAMES):
+        print(f"{name}: {int(np.sum(y == index))}")
+
+    return X, y, feature_columns
+
+
+# --------------------------------------------------
+# CNN MODEL
+# --------------------------------------------------
+class VoiceCNN(nn.Module):
+    def __init__(self, input_features, num_classes=3):
+        super().__init__()
+
+        self.features = nn.Sequential(
+            nn.Conv1d(1, 32, kernel_size=5, padding=2),
+            nn.BatchNorm1d(32),
+            nn.ReLU(),
+            nn.MaxPool1d(2),
+
+            nn.Conv1d(32, 64, kernel_size=3, padding=1),
+            nn.BatchNorm1d(64),
+            nn.ReLU(),
+            nn.MaxPool1d(2),
+
+            nn.Conv1d(64, 128, kernel_size=3, padding=1),
+            nn.BatchNorm1d(128),
+            nn.ReLU(),
+
+            nn.AdaptiveAvgPool1d(1)
+        )
+
+        self.classifier = nn.Sequential(
+            nn.Flatten(),
+            nn.Dropout(0.35),
+            nn.Linear(128, 64),
+            nn.ReLU(),
+            nn.Dropout(0.25),
+            nn.Linear(64, num_classes)
+        )
+
+    def forward(self, x):
+        return self.classifier(self.features(x))
+
+
+class VoiceTensorDataset(Dataset):
+    def __init__(self, X, y):
+        self.X = torch.tensor(X, dtype=torch.float32).unsqueeze(1)
+        self.y = torch.tensor(y, dtype=torch.long)
+
+    def __len__(self):
+        return len(self.y)
+
+    def __getitem__(self, index):
+        return self.X[index], self.y[index]
+
+
+# --------------------------------------------------
+# TRAIN AND TEST
+# --------------------------------------------------
+def main():
+    X, y, feature_columns = load_voice_data()
+
+    # Split before fitting preprocessing to avoid test-data leakage.
+    X_train, X_test, y_train, y_test = train_test_split(
+        X,
+        y,
+        test_size=0.20,
+        random_state=RANDOM_STATE,
+        stratify=y
+    )
+
+    # Median imputation using training data only.
+    medians = np.nanmedian(X_train, axis=0)
+    medians = np.where(np.isfinite(medians), medians, 0.0)
+
+    X_train = np.where(np.isnan(X_train), medians, X_train)
+    X_test = np.where(np.isnan(X_test), medians, X_test)
+
+    scaler = StandardScaler()
+    X_train = scaler.fit_transform(X_train).astype(np.float32)
+    X_test = scaler.transform(X_test).astype(np.float32)
+
+    train_loader = DataLoader(
+        VoiceTensorDataset(X_train, y_train),
+        batch_size=BATCH_SIZE,
+        shuffle=True,
+        num_workers=0
+    )
+
+    test_loader = DataLoader(
+        VoiceTensorDataset(X_test, y_test),
+        batch_size=BATCH_SIZE,
+        shuffle=False,
+        num_workers=0
+    )
+
+    model = VoiceCNN(X_train.shape[1]).to(DEVICE)
+
+    counts = np.binco
+
+===========================================================================
+ACTUAL CHECKPOINT: models\eeg\eeg_cnn_best.pth
+===========================================================================
+{
+  "epoch": 4,
+  "class_weights": "tensor([1.3333, 0.7320, 1.1313])",
+  "best_val_loss": 1.1713481051753265,
+  "best_val_macro_f1": 0.5094404942173064,
+  "class_names": [
+    "No Stress",
+    "Low Stress",
+    "High Stress"
+  ],
+  "input_shape": [
+    1,
+    32,
+    512
+  ]
+}
+
+===========================================================================
+ACTUAL CHECKPOINT: models\eeg\eeg_cnn_v2_best.pth
+===========================================================================
+{
+  "epoch": 2,
+  "class_weights": "tensor([1.3333, 0.7320, 1.1313])",
+  "best_val_macro_f1": 0.4553162613248305,
+  "best_val_loss": 1.0920144126872824,
+  "class_names": [
+    "No Stress",
+    "Low Stress",
+    "High Stress"
+  ],
+  "input_shape": [
+    1,
+    32,
+    512
+  ]
+}
+
+===========================================================================
+ACTUAL CHECKPOINT: models\facial\stressnet_isti_cnn.pth
+===========================================================================
+{
+  "window_size": 64,
+  "signal_mean": 0.42847537994384766,
+  "signal_std": 0.09016095101833344,
+  "task": "ISTI next-sample regression",
+  "architecture": "1D CNN"
+}
+
+===========================================================================
+ACTUAL CHECKPOINT: models\voice\colive_voice_mlp.pth
+===========================================================================
+{
+  "input_size": 100,
+  "feature_columns": [
+    "prosody_F0avg",
+    "prosody_F0std",
+    "prosody_F0tiltavg",
+    "prosody_F0mseavg",
+    "prosody_F0tiltstd",
+    "prosody_F0msestd",
+    "prosody_1F0mean",
+    "prosody_1F0std",
+    "prosody_lastF0avg",
+    "prosody_lastF0std",
+    "prosody_avgEvoiced",
+    "prosody_stdEvoiced",
+    "prosody_avgtiltEvoiced",
+    "prosody_stdtiltEvoiced",
+    "prosody_avgmseEvoiced",
+    "prosody_stdmseEvoiced",
+    "prosody_avg1Evoiced",
+    "prosody_std1Evoiced",
+    "prosody_avglastEvoiced",
+    "prosody_stdlastEvoiced",
+    "prosody_avgEunvoiced",
+    "prosody_stdEunvoiced",
+    "prosody_avgtiltEunvoiced",
+    "prosody_stdtiltEunvoiced",
+    "prosody_avgmseEunvoiced",
+    "prosody_stdmseEunvoiced",
+    "prosody_avg1Eunvoiced",
+    "prosody_std1Eunvoiced",
+    "prosody_avglastEunvoiced",
+    "prosody_stdlastEunvoiced",
+    "prosody_avgdurvoiced",
+    "prosody_stddurvoiced",
+    "prosody_avgdurunvoiced",
+    "prosody_stddurunvoiced",
+    "prosody_avgdurpause",
+    "prosody_stddurpause",
+    "prosody_Vrate",
+    "prosody_PVU",
+    "prosody_PU",
+    "prosody_UVU",
+    "prosody_VVU",
+    "prosody_VP",
+    "prosody_UP",
+    "phonation_avg DF0",
+    "phonation_avg DDF0",
+    "phonation_avg Jitter",
+    "phonation_avg Shimmer",
+    "phonation_avg apq",
+    "phonation_avg ppq",
+    "phonation_avg logE",
+    "phonation_std DF0",
+    "phonation_std DDF0",
+    "phonation_std Jitter",
+    "phonation_std Shimmer",
+    "phonation_std apq",
+    "phonation_std ppq",
+    "phonation_std logE",
+    "articulation_avg BBEon_1",
+    "articulation_avg BBEon_2",
+    "articulation_avg BBEon_3",
+    "articulation_avg BBEon_4",
+    "articulation_avg BBEon_5",
+    "articulation_avg BBEon_6",
+    "articulation_avg BBEon_7",
+    "articulation_avg BBEon_8",
+    "articulation_avg BBEon_9",
+    "articulation_avg BBEon_10",
+    "articulation_avg BBEon_11",
+    "articulation_avg BBEon_12",
+    "articulation_avg BBEon_13",
+    "articulation_avg BBEon_14",
+    "articulation_avg BBEon_15",
+    "articulation_avg BBEon_16",
+    "articulation_avg BBEon_17",
+    "articulation_avg BBEon_18",
+    "articulation_avg BBEon_19",
+    "articulation_avg BBEon_20",
+    "articulation_avg BBEon_21",
+    "articulation_avg BBEon_22",
+    "articulation_avg MFCCon_1",
+    "articulation_avg MFCCon_2",
+    "articulation_avg MFCCon_3",
+    "articulation_avg MFCCon_4",
+    "articulation_avg MFCCon_5",
+    "articulation_avg MFCCon_6",
+    "articulation_avg MFCCon_7",
+    "articulation_avg MFCCon_8",
+    "articulation_avg MFCCon_9",
+    "articulation_avg MFCCon_10",
+    "articulation_avg MFCCon_11",
+    "articulation_avg MFCCon_12",
+    "articulation_avg DMFCCon_1",
+    "articulation_avg DMFCCon_2",
+    "articulation_avg DMFCCon_3",
+    "articulation_avg DMFCCon_4",
+    "articulation_avg DMFCCon_5",
+    "articulation_avg DMFCCon_6",
+    "articulation_avg DMFCCon_7",
+    "articulation_avg DMFCCon_8",
+    "articulation_avg DMFCCon_9",
+    "articulation_avg DMFCCon_10",
+    "articulation_avg DMFCCon_11",
+    "articulation_avg DMFCCon_12",
+    "articulation_avg DDMFCCon_1",
+    "articulation_avg DDMFCCon_2",
+    "articulation_avg DDMFCCon_3",
+    "articulation_avg DDMFCCon_4",
+    "articulation_avg DDMFCCon_5",
+    "articulation_avg DDMFCCon_6",
+    "articulation_avg DDMFCCon_7",
+    "articulation_avg DDMFCCon_8",
+    "articulation_avg DDMFCCon_9",
+    "articulation_avg DDMFCCon_10",
+    "articulation_avg DDMFCCon_11",
+    "articulation_avg DDMFCCon_12",
+    "articulation_avg BBEoff_1",
+    "articulation_avg BBEoff_2",
+    "articulation_avg BBEoff_3",
+    "articulation_avg BBEoff_4",
+    "articulation_avg BBEoff_5",
+    "articulation_avg BBEoff_6",
+    "articulation_avg BBEoff_7",
+    "articulation_avg BBEoff_8",
+    "articulation_avg BBEoff_9",
+    "articulation_avg BBEoff_10",
+    "articulation_avg BBEoff_11",
+    "articulation_avg BBEoff_12",
+    "articulation_avg BBEoff_13",
+    "articulation_avg BBEoff_14",
+    "articulation_avg BBEoff_15",
+    "articulation_avg BBEoff_16",
+    "articulation_avg BBEoff_17",
+    "articulation_avg BBEoff_18",
+    "articulation_avg BBEoff_19",
+    "articulation_avg BBEoff_20",
+    "articulation_avg BBEoff_21",
+    "articulation_avg BBEoff_22",
+    "articulation_avg MFCCoff_1",
+    "articulation_avg MFCCoff_2",
+    "articulation_avg MFCCoff_3",
+    "articulation_avg MFCCoff_4",
+    "articulation_avg MFCCoff_5",
+    "articulation_avg MFCCoff_6",
+    "articulation_avg MFCCoff_7",
+    "articulation_avg MFCCoff_8",
+    "articulation_avg MFCCoff_9",
+    "articulation_avg MFCCoff_10",
+    "articulation_avg MFCCoff_11",
+    "articulation_avg MFCCoff_12",
+    "articulation_avg DMFCCoff_1",
+    "articulation_avg DMFCCoff_2",
+    "articulation_avg DMFCCoff_3",
+    "articulation_avg DMFCCoff_4",
+    "articulation_avg DMFCCoff_5",
+    "articulation_avg DMFCCoff_6",
+    "articulation_avg DMFCCoff_7",
+    "articulation_avg DMFCCoff_8",
+    "articulation_avg DMFCCoff_9",
+    "articulation_avg DMFCCoff_10",
+    "artic
+
+===========================================================================
+ACTUAL CHECKPOINT: models\voice\voice_cnn.pth
+===========================================================================
+{
+  "input_features": 338,
+  "feature_columns": [
+    "F0avg",
+    "F0std",
+    "F0tiltavg",
+    "F0mseavg",
+    "F0tiltstd",
+    "F0msestd",
+    "1F0mean",
+    "1F0std",
+    "lastF0avg",
+    "lastF0std",
+    "avgEvoiced",
+    "stdEvoiced",
+    "avgtiltEvoiced",
+    "stdtiltEvoiced",
+    "avgmseEvoiced",
+    "stdmseEvoiced",
+    "avg1Evoiced",
+    "std1Evoiced",
+    "avglastEvoiced",
+    "stdlastEvoiced",
+    "avgEunvoiced",
+    "stdEunvoiced",
+    "avgtiltEunvoiced",
+    "stdtiltEunvoiced",
+    "avgmseEunvoiced",
+    "stdmseEunvoiced",
+    "avg1Eunvoiced",
+    "std1Eunvoiced",
+    "avglastEunvoiced",
+    "stdlastEunvoiced",
+    "avgdurvoiced",
+    "stddurvoiced",
+    "avgdurunvoiced",
+    "stddurunvoiced",
+    "avgdurpause",
+    "stddurpause",
+    "Vrate",
+    "PVU",
+    "PU",
+    "UVU",
+    "VVU",
+    "VP",
+    "UP",
+    "avg DF0",
+    "avg DDF0",
+    "avg Jitter",
+    "avg Shimmer",
+    "avg apq",
+    "avg ppq",
+    "avg logE",
+    "std DF0",
+    "std DDF0",
+    "std Jitter",
+    "std Shimmer",
+    "std apq",
+    "std ppq",
+    "std logE",
+    "avg BBEon_1",
+    "avg BBEon_2",
+    "avg BBEon_3",
+    "avg BBEon_4",
+    "avg BBEon_5",
+    "avg BBEon_6",
+    "avg BBEon_7",
+    "avg BBEon_8",
+    "avg BBEon_9",
+    "avg BBEon_10",
+    "avg BBEon_11",
+    "avg BBEon_12",
+    "avg BBEon_13",
+    "avg BBEon_14",
+    "avg BBEon_15",
+    "avg BBEon_16",
+    "avg BBEon_17",
+    "avg BBEon_18",
+    "avg BBEon_19",
+    "avg BBEon_20",
+    "avg BBEon_21",
+    "avg BBEon_22",
+    "avg MFCCon_1",
+    "avg MFCCon_2",
+    "avg MFCCon_3",
+    "avg MFCCon_4",
+    "avg MFCCon_5",
+    "avg MFCCon_6",
+    "avg MFCCon_7",
+    "avg MFCCon_8",
+    "avg MFCCon_9",
+    "avg MFCCon_10",
+    "avg MFCCon_11",
+    "avg MFCCon_12",
+    "avg DMFCCon_1",
+    "avg DMFCCon_2",
+    "avg DMFCCon_3",
+    "avg DMFCCon_4",
+    "avg DMFCCon_5",
+    "avg DMFCCon_6",
+    "avg DMFCCon_7",
+    "avg DMFCCon_8",
+    "avg DMFCCon_9",
+    "avg DMFCCon_10",
+    "avg DMFCCon_11",
+    "avg DMFCCon_12",
+    "avg DDMFCCon_1",
+    "avg DDMFCCon_2",
+    "avg DDMFCCon_3",
+    "avg DDMFCCon_4",
+    "avg DDMFCCon_5",
+    "avg DDMFCCon_6",
+    "avg DDMFCCon_7",
+    "avg DDMFCCon_8",
+    "avg DDMFCCon_9",
+    "avg DDMFCCon_10",
+    "avg DDMFCCon_11",
+    "avg DDMFCCon_12",
+    "avg BBEoff_1",
+    "avg BBEoff_2",
+    "avg BBEoff_3",
+    "avg BBEoff_4",
+    "avg BBEoff_5",
+    "avg BBEoff_6",
+    "avg BBEoff_7",
+    "avg BBEoff_8",
+    "avg BBEoff_9",
+    "avg BBEoff_10",
+    "avg BBEoff_11",
+    "avg BBEoff_12",
+    "avg BBEoff_13",
+    "avg BBEoff_14",
+    "avg BBEoff_15",
+    "avg BBEoff_16",
+    "avg BBEoff_17",
+    "avg BBEoff_18",
+    "avg BBEoff_19",
+    "avg BBEoff_20",
+    "avg BBEoff_21",
+    "avg BBEoff_22",
+    "avg MFCCoff_1",
+    "avg MFCCoff_2",
+    "avg MFCCoff_3",
+    "avg MFCCoff_4",
+    "avg MFCCoff_5",
+    "avg MFCCoff_6",
+    "avg MFCCoff_7",
+    "avg MFCCoff_8",
+    "avg MFCCoff_9",
+    "avg MFCCoff_10",
+    "avg MFCCoff_11",
+    "avg MFCCoff_12",
+    "avg DMFCCoff_1",
+    "avg DMFCCoff_2",
+    "avg DMFCCoff_3",
+    "avg DMFCCoff_4",
+    "avg DMFCCoff_5",
+    "avg DMFCCoff_6",
+    "avg DMFCCoff_7",
+    "avg DMFCCoff_8",
+    "avg DMFCCoff_9",
+    "avg DMFCCoff_10",
+    "avg DMFCCoff_11",
+    "avg DMFCCoff_12",
+    "avg DDMFCCoff_1",
+    "avg DDMFCCoff_2",
+    "avg DDMFCCoff_3",
+    "avg DDMFCCoff_4",
+    "avg DDMFCCoff_5",
+    "avg DDMFCCoff_6",
+    "avg DDMFCCoff_7",
+    "avg DDMFCCoff_8",
+    "avg DDMFCCoff_9",
+    "avg DDMFCCoff_10",
+    "avg DDMFCCoff_11",
+    "avg DDMFCCoff_12",
+    "avg F1",
+    "avg DF1",
+    "avg DDF1",
+    "avg F2",
+    "avg DF2",
+    "avg DDF2",
+    "std BBEon_1",
+    "std BBEon_2",
+    "std BBEon_3",
+    "std BBEon_4",
+    "std BBEon_5",
+    "std BBEon_6",
+    "std BBEon_7",
+    "std BBEon_8",
+    "std BBEon_9",
+    "std BBEon_10",
+    "std BBEon_11",
+    "std BBEon_12",
+    "std BBEon_13",
+    "std BBEon_14",
+    "std BBEon_15",
+    "std BBEon_16",
+    "std BBEon_17",
+    "std BBEon_18",
+    "std BBEon_19",
+    "std BBEon_20",
+    "std BBEon_21",
+    "std BBEon_22",
+    "std MFCCon_1",
+    "std MFCCon_2",
+    "std MFCCon_3",
+    "std MFCCon_4",
+    "std MFCCon_5",
+    "std MFCCon_6",
+    "std MFCCon_7",
+    "std MFCCon_8",
+    "std MFCCon_9",
+    "std MFCCon_10",
+    "std MFCCon_11",
+    "std MFCCon_12",
+    "std DMFCCon_1",
+    "std DMFCCon_2",
+    "std DMFCCon_3",
+    "std DMFCCon_4",
+    "std DMFCCon_5",
+    "std DMFCCon_6",
+    "std DMFCCon_7",
+    "std DMFCCon_8",
+    "std DMFCCon_9",
+    "std DMFCCon_10",
+    "std DMFCCon_11",
+    "std DMFCCon_12",
+    "std DDMFCCon_1",
+    "std DDMFCCon_2",
+    "std DDMFCCon_3",
+    "std DDMFCCon_4",
+    "std DDMFCCon_5",
+    "std DDMFCCon_6",
+    "std DDMFCCon_7",
+    "std DDMFCCon_8",
+    "std DDMFCCon_9",
+    "std DDMFCCon_10",
+    "std DDMFCCon_11",
+    "std DDMFCCon_12",
+    "std BBEoff_1",
+    "std BBEoff_2",
+    "std BBEoff_3",
+    "std BBEoff_4",
+    "std BBEoff_5",
+    "std BBEoff_6",
+    "std BBEoff_7",
+    "std BBEoff_8",
+    "std BBEoff_9",
+    "std BBEoff_10",
+    
+
+===========================================================================
+ACTUAL CHECKPOINT: models\multimodal\multimodal_cnn_demo.pth
+===========================================================================
+{
+  "facial_mean": "tensor([[[0.3084],\n         [0.3108],\n         [0.3096],\n         [0.0884],\n         [0.1342],\n         [0.1349],\n         [0.0182],\n         [0.4461],\n         [0.5969],\n         [0.0064]]])",
+  "facial_std": "tensor([[[0.0602],\n         [0.0681],\n         [0.0623],\n         [0.0838],\n         [0.0142],\n         [0.0149],\n         [0.0142],\n         [0.0816],\n         [0.0502],\n         [0.0099]]])",
+  "voice_mean": "tensor([[[7.1986e+01],\n         [1.9840e+01],\n         [3.8144e-03],\n         [1.8664e-03],\n         [1.0506e-01],\n         [4.2848e-02],\n         [4.6641e-01]]])",
+  "voice_std": "tensor([[[6.5692e+01],\n         [2.9265e+01],\n         [4.8688e-03],\n         [3.8147e-03],\n         [7.8432e-02],\n         [3.0929e-02],\n         [3.8740e-01]]])",
+  "classes": {
+    "0": "No Stress",
+    "1": "Low Stress",
+    "2": "High Stress"
+  },
+  "num_samples": 12,
+  "participants": [
+    "P001",
+    "P002"
+  ],
+  "training_only_accuracy": 1.0,
+  "independent_test_performed": false
+}
+
+===========================================================================
+ACTUAL CHECKPOINT: models\mas\mas_audiovisual_cnn_five_clip_pilot.pth
+===========================================================================
+{
+  "class_names": {
+    "0": "No Stress",
+    "1": "Joint Facial + Prosodic Stress"
+  },
+  "input_frames": 8,
+  "frame_size": 64,
+  "audio_spectrogram_size": 64,
+  "selected_clips": [
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Tell_Us_If_Theyve_Ever_Seen_A_Ghost_Keep_it_100_Cut\\273.25448882687016_279.60167039006546.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\An_Honest_Man-Raymond\\934.0885002774507_952.0619713723923.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\357.1132160051628_366.08807491985186.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\A_Talk_On_Suicdal_Ideation-Tiffany\\2480.557972392808_2488.473145701759.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\Alcoholic-Adrian\\481.30820678176934_487.1193575381013.mp4"
+  ],
+  "labels": [
+    0,
+    1,
+    0,
+    1,
+    1
+  ],
+  "training_samples": 5,
+  "warning": "Five-clip pilot only; training accuracy is not a generalization estimate."
+}
+
+===========================================================================
+ACTUAL CHECKPOINT: models\mas\mas_audiovisual_cnn_full_local_training.pth
+===========================================================================
+{
+  "architecture": "AVStressCNN",
+  "class_names": [
+    "no_stress",
+    "audiovisual_stress_cues"
+  ],
+  "input": {
+    "video": [
+      3,
+      8,
+      64,
+      64
+    ],
+    "audio": [
+      1,
+      64,
+      64
+    ]
+  },
+  "epochs_trained": 12,
+  "best_validation_loss": 12.512121624416775,
+  "validation_accuracy": 38.888888888888886,
+  "training_clip_count": 65,
+  "validation_clip_count": 18,
+  "training_paths": [
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\0_10.721437032415066.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\100.22008408620565_106.11588378741632.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\106.15135141687198_116.40015018806331.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\130.198739_135.45444492469986.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\135.4766414681245_140.91910872390056.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\141.04256201606745_145.40027474331112.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\154.1183552580175_162.49887107612597.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\176.61936339734194_189.19369012988315.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\197.22172297373479_204.56616593856307.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\204.69870383367402_215.43179787777996.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\215.5683102977523_228.73841497984938.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\228.81766864950987_240.72915916046824.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\245.60513933851692_253.3886813546877.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\253.44683031397332_262.4174890322785.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\283.32773319217466_290.4998694514862.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\290.58583712179234_301.018000504524.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\313.5365968693839_318.75592069873534.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\320.01089120601904_332.349830770639.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\332.4320230149553_349.71873899641935.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\357.1132160051628_366.08807491985186.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\373.0906466391124_390.3068022661161.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\398.4352737663051_410.7089231809606.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\raw\\mas\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut\\41.50355093211582_49.333333.mp4",
+    "C:\\Users\\RIKI HOSEN\\Downloads\\stress-
+
+===========================================================================
+ACTUAL CHECKPOINT: models\mas\mas_joint_av_cnn_intended_54.pth
+===========================================================================
+{
+  "model_name": "AudioVisualCNN",
+  "classes": [
+    "No Stress",
+    "Joint Facial + Prosodic Stress Cue"
+  ],
+  "input_video_shape": [
+    3,
+    8,
+    64,
+    64
+  ],
+  "input_audio_shape": [
+    1,
+    64,
+    64
+  ],
+  "training_samples": 40,
+  "validation_samples": 14,
+  "source_video_split": true,
+  "best_validation_loss": 0.5269689049039569,
+  "manifest": "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detect-phase0-phase1\\stress-detect\\data\\processed\\mas\\joint_av_dataset\\mas_joint_av_dataset.csv",
+  "training_sample_ids": [
+    "mas_0001",
+    "mas_0002",
+    "mas_0003",
+    "mas_0004",
+    "mas_0005",
+    "mas_0006",
+    "mas_0007",
+    "mas_0008",
+    "mas_0009",
+    "mas_0010",
+    "mas_0011",
+    "mas_0012",
+    "mas_0013",
+    "mas_0014",
+    "mas_0019",
+    "mas_0020",
+    "mas_0021",
+    "mas_0022",
+    "mas_0023",
+    "mas_0024",
+    "mas_0025",
+    "mas_0026",
+    "mas_0028",
+    "mas_0029",
+    "mas_0032",
+    "mas_0033",
+    "mas_0034",
+    "mas_0035",
+    "mas_0036",
+    "mas_0037",
+    "mas_0038",
+    "mas_0039",
+    "mas_0044",
+    "mas_0045",
+    "mas_0046",
+    "mas_0047",
+    "mas_0050",
+    "mas_0051",
+    "mas_0055",
+    "mas_0056"
+  ],
+  "validation_sample_ids": [
+    "mas_0015",
+    "mas_0016",
+    "mas_0017",
+    "mas_0018",
+    "mas_0027",
+    "mas_0030",
+    "mas_0031",
+    "mas_0040",
+    "mas_0041",
+    "mas_0042",
+    "mas_0043",
+    "mas_0048",
+    "mas_0049",
+    "mas_0054"
+  ],
+  "state_dict": {
+    "video_net.0.weight": "tensor([[[[[ 8.1021e-02,  8.4923e-02, -4.0443e-02],\n           [ 9.6950e-02, -3.0252e-02,  1.6689e-02],\n           [-6.4098e-02,  6.4146e-02,  9.6785e-02]],\n\n          [[-8.1997e-02,  7.7446e-02,  1.6483e-03],\n           [ 8.0774e-02, -4.4234e-05,  3.8599e-02],\n           [-1.7996e-02,  7.5679e-02,  1.1114e-02]],\n\n          [[-5.8808e-02,  1.7358e-02, -6.5020e-02],\n           [-1.5552e-02, -5.1900e-02,  6.3283e-02],\n           [-9.0585e-02, -5.4406e-02, -3.7770e-02]]],\n\n\n         [[[-6.5288e-02,  1.0531e-02, -1.1812e-01],\n           [ 1.0020e-01, -9.4640e-02,  8.4279e-02],\n           [ 1.3111e-02, -3.3900e-02,  7.1998e-02]],\n\n          [[ 2.4574e-02,  8.1052e-02, -1.4160e-03],\n           [-2.8368e-02,  2.4401e-02, -4.0432e-02],\n           [ 5.1001e-02,  9.9130e-02,  6.4464e-02]],\n\n          [[-4.8805e-02,  5.7879e-02,  9.3558e-03],\n           [ 5.9904e-02, -7.0364e-02, -1.1764e-01],\n           [-4.0150e-02, -8.4175e-02,  8.7489e-02]]],\n\n\n         [[[ 3.4937e-02,  4.9039e-02,  3.2483e-02],\n           [-2.6803e-04,  8.9915e-02, -7.7010e-02],\n           [ 5.5570e-03, -7.1442e-02,  3.8586e-02]],\n\n          [[-3.1396e-02,  3.1950e-02, -2.9197e-02],\n           [ 9.8201e-02, -6.5497e-02, -6.9621e-02],\n           [-6.1461e-02,  1.0224e-01,  4.0618e-02]],\n\n          [[ 1.0901e-01, -9.3928e-02, -1.1681e-01],\n           [-8.1560e-02, -7.4107e-02,  4.0871e-02],\n           [ 4.4561e-02,  9.5681e-02, -5.7343e-02]]]],\n\n\n\n        [[[[-7.2618e-02,  6.1594e-02, -3.8098e-02],\n           [ 6.4377e-02, -2.8795e-02,  7.7081e-02],\n           [-9.0111e-02, -6.5097e-02,  3.9921e-02]],\n\n          [[ 3.3126e-02, -2.0977e-02,  6.6547e-02],\n           [ 7.6077e-02, -7.5106e-02, -5.4827e-02],\n           [ 9.9182e-02, -4.0662e-02, -3.5665e-02]],\n\n          [[-9.6148e-02, -5.5033e-02,  3.3210e-02],\n           [-1.0570e-02, -7.5178e-02,  1.0856e-02],\n           [-7.6807e-02, -9.9127e-02, -5.4941e-02]]],\n\n\n         [[[-1.0085e-01, -7.6071e-02,  1.1286e-01],\n           [ 1.3130e-02,  2.4090e-02, -9.2998e-02],\n           [-8.4206e-02, -5.6065e-02,  1.6436e-02]],\n\n          [[-9.8026e-02, -5.0364e-02, -7.1024e-02],\n           [-7.2429e-03, -4.5733e-02, -9.8873e-03],\n           [-8.3531e-02, -8.9738e-02, -6.9529e-02]],\n\n          [[-3.8074e-02, -8.6762e-02,  9.2808e-02],\n           [-2.7609e-02,  9.1756e-02,  3.5962e-02],\n           [-1.0178e-01,  6.5070e-02, -3.2567e-02]]],\n\n\n         [[[-3.8808e-02, -8.8806e-02, -1.0565e-01],\n           [ 3.2836e-02, -2.4651e-02,  5.1178e-02],\n           [-9.0767e-02,  7.7858e-02, -7.9278e-02]],\n\n          [[-1.4906e-02,  2.6994e-02,  5.8390e-02],\n           [ 9.0299e-02,  1.0288e-01, -8.6661e-02],\n           [ 2.8034e-02, -4.9854e-02, -1.1540e-02]],\n\n          [[-7.9289e-02,  1.0546e-01, -7.8329e-02],\n           [ 6.1258e-02,  4.0500e-02,  3.9118e-02],\n           [-5.9226e-02,  9.8377e-02,  2.5376e-02]]]],\n\n\n\n        [[[[ 1.6499e-02, -9.8395e-02,  5.0206e-02],\n           [-1.5597e-02, -5.1222e-02,  9.6708e-02],\n           [ 2.3635e-02, -6.1583e-02, -5.4720e-02]],\n\n          [[-5.8382e-03,  5.9890e-02, -2.9757e-02],\n           [-6.4486e-02, -3.9635e-02, -8.4040e-02],\n           [ 3.7375e-02,  8.4922e-02, -1.0592e-01]],\n\n          [[ 2.6404e-02,  5.9287e-02,  2.2890e-02],\n           [-3.9564e-02,  5.9243e-02,  5.9923e-02],\n           [ 4.2429e-02, -1.7706e-02, -2.9360e-02]]],\n\n\n         [[[ 1.2534e-02, -2.3373e-02, -2.9780e-02],\n           [ 6.9887e-02,  9.18

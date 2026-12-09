@@ -1,0 +1,3217 @@
+{
+  "project": "C:\\Users\\RIKI HOSEN\\Downloads\\stress-detection\\stress-detect",
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "datasets": {
+    "data": {
+      "file_count": 1,
+      "extensions": {
+        ".md": 1
+      },
+      "sample_files": [
+        "README.md"
+      ]
+    },
+    "data\\processed": {
+      "file_count": 11,
+      "extensions": {
+        ".txt": 5,
+        ".npz": 3,
+        ".csv": 2,
+        ".db": 1
+      },
+      "sample_files": [
+        "dataset_inventory_raw.txt",
+        "dataset_inventory_step2.txt",
+        "dataset_inventory_step3.txt",
+        "mas_download_full.txt",
+        "mas_download_test.txt",
+        "sam40_eeg.npz",
+        "sam40_manifest.csv",
+        "sam40_windows.npz"
+      ]
+    },
+    "data\\processed\\cache": {
+      "file_count": 3,
+      "extensions": {
+        "": 1,
+        ".npz": 2
+      },
+      "sample_files": [
+        ".gitkeep",
+        "eeg_features_bc03d5a85898.npz",
+        "eeg_features_synthetic.npz"
+      ]
+    },
+    "data\\processed\\colive_voice": {
+      "file_count": 1,
+      "extensions": {
+        ".csv": 1
+      },
+      "sample_files": [
+        "colive_voice_merged.csv"
+      ]
+    },
+    "data\\processed\\eeg": {
+      "file_count": 1,
+      "extensions": {
+        "": 1
+      },
+      "sample_files": [
+        ".gitkeep"
+      ]
+    },
+    "data\\processed\\fusion": {
+      "file_count": 1,
+      "extensions": {
+        "": 1
+      },
+      "sample_files": [
+        ".gitkeep"
+      ]
+    },
+    "data\\processed\\mas": {
+      "file_count": 6,
+      "extensions": {
+        ".csv": 6
+      },
+      "sample_files": [
+        "mas_binary_clip_manifest.csv",
+        "mas_facial_binary_manifest.csv",
+        "mas_joint_av_manifest.csv",
+        "mas_joint_av_sources.csv",
+        "mas_selected_source_videos.csv",
+        "mas_voice_binary_manifest.csv"
+      ]
+    },
+    "data\\processed\\vision": {
+      "file_count": 1,
+      "extensions": {
+        "": 1
+      },
+      "sample_files": [
+        ".gitkeep"
+      ]
+    },
+    "data\\raw\\MAS": {
+      "file_count": 2,
+      "extensions": {
+        ".json": 1,
+        ".csv": 1
+      },
+      "sample_files": [
+        "annotations.json",
+        "manifest.csv"
+      ]
+    },
+    "data\\raw\\mas_source_videos": {
+      "file_count": 1,
+      "extensions": {
+        ".part": 1
+      },
+      "sample_files": [
+        "Weapon_Mishap_Survivor_interview-John.mp4.part"
+      ]
+    },
+    "data\\processed\\mas\\audiovisual_cache": {
+      "file_count": 83,
+      "extensions": {
+        ".npz": 83
+      },
+      "sample_files": [
+        "00000_0_10.721437032415066.npz",
+        "00001_100.22008408620565_106.11588378741632.npz",
+        "00002_106.15135141687198_116.40015018806331.npz",
+        "00003_130.198739_135.45444492469986.npz",
+        "00004_135.4766414681245_140.91910872390056.npz",
+        "00005_141.04256201606745_145.40027474331112.npz",
+        "00006_154.1183552580175_162.49887107612597.npz",
+        "00007_176.61936339734194_189.19369012988315.npz"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset": {
+      "file_count": 2,
+      "extensions": {
+        ".csv": 2
+      },
+      "sample_files": [
+        "mas_download_failures.csv",
+        "mas_joint_av_dataset.csv"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0001": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0002": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0003": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0004": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0005": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0006": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0007": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0008": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0009": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0010": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0011": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0012": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0013": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0014": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0015": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0016": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0017": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0018": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0019": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0020": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0021": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0022": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0023": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0024": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0025": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0026": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0027": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0028": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0029": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0030": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0031": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0032": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0033": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0034": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0035": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0036": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0037": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0038": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0039": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0040": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0041": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0042": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0043": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0044": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0045": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0046": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0047": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0048": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0049": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0050": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0051": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0054": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0055": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0056": {
+      "file_count": 2,
+      "extensions": {
+        ".wav": 1,
+        ".mp4": 1
+      },
+      "sample_files": [
+        "audio.wav",
+        "video.mp4"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0001\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0002\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0003\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0004\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0005\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0006\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0007\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0008\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0009\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0010\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0011\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0012\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0013\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0014\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0015\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0016\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0017\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0018\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0019\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0020\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0021\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0022\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0023\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0024\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0025\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0026\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0027\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0028\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0029\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0030\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0031\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0032\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0033\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0034\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0035\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0036\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0037\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0038\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0039\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0040\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0041\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0042\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0043\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0044\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0045\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0046\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0047\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0048\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0049\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0050\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0051\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0054\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0055\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\mas\\joint_av_dataset\\samples\\mas_0056\\frames": {
+      "file_count": 30,
+      "extensions": {
+        ".jpg": 30
+      },
+      "sample_files": [
+        "frame_0001.jpg",
+        "frame_0002.jpg",
+        "frame_0003.jpg",
+        "frame_0004.jpg",
+        "frame_0005.jpg",
+        "frame_0006.jpg",
+        "frame_0007.jpg",
+        "frame_0008.jpg"
+      ]
+    },
+    "data\\processed\\multimodal_samples\\P001\\20261204_091107": {
+      "file_count": 3,
+      "extensions": {
+        ".npz": 3
+      },
+      "sample_files": [
+        "sample_0001.npz",
+        "sample_0002.npz",
+        "sample_0003.npz"
+      ]
+    },
+    "data\\processed\\multimodal_samples\\P001\\20261204_232815": {
+      "file_count": 3,
+      "extensions": {
+        ".npz": 3
+      },
+      "sample_files": [
+        "sample_0001.npz",
+        "sample_0002.npz",
+        "sample_0003.npz"
+      ]
+    },
+    "data\\processed\\multimodal_samples\\P001\\20261205_065149": {
+      "file_count": 3,
+      "extensions": {
+        ".npz": 3
+      },
+      "sample_files": [
+        "sample_0001.npz",
+        "sample_0002.npz",
+        "sample_0003.npz"
+      ]
+    },
+    "data\\processed\\multimodal_samples\\P002\\20261205_070002": {
+      "file_count": 3,
+      "extensions": {
+        ".npz": 3
+      },
+      "sample_files": [
+        "sample_0001.npz",
+        "sample_0002.npz",
+        "sample_0003.npz"
+      ]
+    },
+    "data\\raw\\MAS\\temp": {
+      "file_count": 1,
+      "extensions": {
+        ".part": 1
+      },
+      "sample_files": [
+        "A_Talk_With_a_Teenager-Bethany.f397.mp4.part"
+      ]
+    },
+    "data\\raw\\SAM40\\Data": {
+      "file_count": 2,
+      "extensions": {
+        ".locs": 1,
+        ".xls": 1
+      },
+      "sample_files": [
+        "Coordinates.locs",
+        "scales.xls"
+      ]
+    },
+    "data\\raw\\MAS\\clips\\100_People_Show_Us_How_to_Flirt_Keep_it_100_Cut": {
+      "file_count": 33,
+      "extensions": {
+        ".mp4": 33
+      },
+      "sample_files": [
+        "0_10.721437032415066.mp4",
+        "100.22008408620565_106.11588378741632.mp4",
+        "106.15135141687198_116.40015018806331.mp4",
+        "130.198739_135.45444492469986.mp4",
+        "135.4766414681245_140.91910872390056.mp4",
+        "141.04256201606745_145.40027474331112.mp4",
+        "154.1183552580175_162.49887107612597.mp4",
+        "176.61936339734194_189.19369012988315.mp4"
+      ]
+    },
+    "data\\raw\\MAS\\clips\\100_People_Tell_Us_If_Theyve_Ever_Seen_A_Ghost_Keep_it_100_Cut": {
+      "file_count": 30,
+      "extensions": {
+        ".mp4": 30
+      },
+      "sample_files": [
+        "1.4201955304911955_11.177233240312956.mp4",
+        "103.75367862137155_110.03531269854416.mp4",
+        "111.68167303497133_121.4154747093379.mp4",
+        "121.5019383980587_126.99700264295925.mp4",
+        "128.49651170393946_136.4933049987053.mp4",
+        "136.58405788120402_143.59763888562978.mp4",
+        "152.92950480878042_158.67583441676786.mp4",
+        "176.74752015283084_182.51569892282586.mp4"
+      ]
+    },
+    "data\\raw\\MAS\\clips\\100_People_Tell_Us_Their_Most_Painful_Experience_Keep_it_100_Cut": {
+      "file_count": 4,
+      "extensions": {
+        ".mp4": 4
+      },
+      "sample_files": [
+        "212.91736939834865_223.51354828940103.mp4",
+        "245.5218390274289_251.57679839374458.mp4",
+        "279.31466584546104_288.57176718434744.mp4",
+        "352.5011220305162_363.6795085529451.mp4"
+      ]
+    },
+    "data\\raw\\MAS\\clips\\Addicted_To_The_Streets-Easy": {
+      "file_count": 2,
+      "extensions": {
+        ".mp4": 2
+      },
+      "sample_files": [
+        "1340.8181601554413_1349.3808662905105.mp4",
+        "688.6141463076068_712.7139671945181.mp4"
+      ]
+    },
+    "data\\raw\\MAS\\clips\\Addicted_To_The_Streets-Garet": {
+      "file_count": 2,
+      "extensions": {
+        ".mp4": 2
+      },
+      "sample_files": [
+        "16.934422426769984_28.513514684390483.mp4",
+        "373.1772654563289_387.9300174516325.mp4"
+      ]
+    },
+    "data\\raw\\MAS\\clips\\Alcoholic-Adrian": {
+      "file_count": 2,
+      "extensions": {
+        ".mp4": 2
+      },
+      "sample_files": [
+        "18.24320278422259_26.531237469482985.mp4",
+        "481.30820678176934_487.1193575381013.mp4"
+      ]
+    },
+    "data\\raw\\MAS\\clips\\Alcoholic_interview-Brandon": {
+      "file_count": 2,
+      "extensions": {
+        ".mp4": 2
+      },
+      "sample_files": [
+        "17.661765336511152_29.916555778547767.mp4",
+        "39.41099699046661_53.18304720151728.mp4"
+      ]
+    },
+    "data\\raw\\MAS\\clips\\Alcoholic_interview-Lisa": {
+      "file_count": 2,
+      "extensions": {
+        ".mp4": 2
+      },
+      "sample_files": [
+        "1118.7579576317746_1130.3564258665494.mp4",
+        "373.3872131624151_383.34112246837844.mp4"
+      ]
+    },
+    "data\\raw\\MAS\\clips\\An_Honest_Man-Raymond": {
+      "file_count": 2,
+      "extensions": {
+        ".mp4": 2
+      },
+      "sample_files": [
+        "310.4942148201686_317.81674008107086.mp4",
+        "934.0885002774507_952.0619713723923.mp4"
+      ]
+    },
+    "data\\raw\\MAS\\clips\\A_Sequence_of_Unfortunate_Events-Cindy": {
+      "file_count": 2,
+      "extensions": {
+        ".mp4": 2
+      },
+      "sample_files": [
+        "184.15917805770164_205.00474895014273.mp4",
+        "361.1658851763155_371.58867062253603.mp4"
+      ]
+    },
+    "data\\raw\\MAS\\clips\\A_Talk_On_Suicdal_Ideation-Tiffany": {
+      "file_count": 2,
+      "extensions": {
+        ".mp4": 2
+      },
+      "sample_files": [
+        "2480.557972392808_2488.473145701759.mp4",
+        "666.5762260767839_675.763528837021.mp4"
+      ]
+    },
+    "data\\raw\\SAM40\\Data\\artifact_removal": {
+      "file_count": 3,
+      "extensions": {
+        ".mat": 2,
+        ".m": 1
+      },
+      "sample_files": [
+        "Cleaned_EEG.mat",
+        "correct_EEG.m",
+        "Corrupted_EEG.mat"
+      ]
+    },
+    "data\\raw\\SAM40\\Data\\filtered_data": {
+      "file_count": 480,
+      "extensions": {
+        ".mat": 480
+      },
+      "sample_files": [
+        "Arithmetic_sub_10_trial1.mat",
+        "Arithmetic_sub_10_trial2.mat",
+        "Arithmetic_sub_10_trial3.mat",
+        "Arithmetic_sub_11_trial1.mat",
+        "Arithmetic_sub_11_trial2.mat",
+        "Arithmetic_sub_11_trial3.mat",
+        "Arithmetic_sub_12_trial1.mat",
+        "Arithmetic_sub_12_trial2.mat"
+      ]
+    },
+    "data\\raw\\SAM40\\Data\\raw_data": {
+      "file_count": 480,
+      "extensions": {
+        ".mat": 480
+      },
+      "sample_files": [
+        "Arithmetic_sub_10_trial1.mat",
+        "Arithmetic_sub_10_trial2.mat",
+        "Arithmetic_sub_10_trial3.mat",
+        "Arithmetic_sub_11_trial1.mat",
+        "Arithmetic_sub_11_trial2.mat",
+        "Arithmetic_sub_11_trial3.mat",
+        "Arithmetic_sub_12_trial1.mat",
+        "Arithmetic_sub_12_trial2.mat"
+      ]
+    }
+  },
+  "checkpoints": {
+    "models\\eeg\\eeg_cnn_best.pth": {
+      "bytes": 462597,
+      "loaded_type": "dict",
+      "keys": [
+        "epoch",
+        "model_state_dict",
+        "optimizer_state_dict",
+        "class_weights",
+        "best_val_loss",
+        "best_val_macro_f1",
+        "class_names",
+        "input_shape"
+      ],
+      "epoch": "4",
+      "class_names": "['No Stress', 'Low Stress', 'High Stress']",
+      "tensor_shapes": {
+        "features.0.weight": [
+          16,
+          1,
+          1,
+          63
+        ],
+        "features.1.weight": [
+          16
+        ],
+        "features.1.bias": [
+          16
+        ],
+        "features.1.running_mean": [
+          16
+        ],
+        "features.1.running_var": [
+          16
+        ],
+        "features.1.num_batches_tracked": [],
+        "features.2.weight": [
+          32,
+          1,
+          32,
+          1
+        ],
+        "features.3.weight": [
+          32
+        ],
+        "features.3.bias": [
+          32
+        ],
+        "features.3.running_mean": [
+          32
+        ],
+        "features.3.running_var": [
+          32
+        ],
+        "features.3.num_batches_tracked": [],
+        "features.7.weight": [
+          32,
+          1,
+          1,
+          15
+        ],
+        "features.8.weight": [
+          32,
+          32,
+          1,
+          1
+        ],
+        "features.9.weight": [
+          32
+        ],
+        "features.9.bias": [
+          32
+        ],
+        "features.9.running_mean": [
+          32
+        ],
+        "features.9.running_var": [
+          32
+        ],
+        "features.9.num_batches_tracked": [],
+        "classifier.1.weight": [
+          64,
+          512
+        ],
+        "classifier.1.bias": [
+          64
+        ],
+        "classifier.4.weight": [
+          3,
+          64
+        ],
+        "classifier.4.bias": [
+          3
+        ]
+      }
+    },
+    "models\\eeg\\eeg_cnn_v2_best.pth": {
+      "bytes": 117277,
+      "loaded_type": "dict",
+      "keys": [
+        "epoch",
+        "model_state_dict",
+        "optimizer_state_dict",
+        "class_weights",
+        "best_val_macro_f1",
+        "best_val_loss",
+        "class_names",
+        "input_shape"
+      ],
+      "epoch": "2",
+      "class_names": "['No Stress', 'Low Stress', 'High Stress']",
+      "tensor_shapes": {
+        "features.0.weight": [
+          16,
+          1,
+          1,
+          63
+        ],
+        "features.1.weight": [
+          16
+        ],
+        "features.1.bias": [
+          16
+        ],
+        "features.1.running_mean": [
+          16
+        ],
+        "features.1.running_var": [
+          16
+        ],
+        "features.1.num_batches_tracked": [],
+        "features.3.weight": [
+          32,
+          1,
+          32,
+          1
+        ],
+        "features.4.weight": [
+          32
+        ],
+        "features.4.bias": [
+          32
+        ],
+        "features.4.running_mean": [
+          32
+        ],
+        "features.4.running_var": [
+          32
+        ],
+        "features.4.num_batches_tracked": [],
+        "features.8.weight": [
+          32,
+          1,
+          1,
+          15
+        ],
+        "features.9.weight": [
+          32,
+          32,
+          1,
+          1
+        ],
+        "features.10.weight": [
+          32
+        ],
+        "features.10.bias": [
+          32
+        ],
+        "features.10.running_mean": [
+          32
+        ],
+        "features.10.running_var": [
+          32
+        ],
+        "features.10.num_batches_tracked": [],
+        "classifier.1.weight": [
+          32,
+          128
+        ],
+        "classifier.1.bias": [
+          32
+        ],
+        "classifier.4.weight": [
+          3,
+          32
+        ],
+        "classifier.4.bias": [
+          3
+        ]
+      }
+    },
+    "models\\facial\\stressnet_isti_cnn.pth": {
+      "bytes": 52421,
+      "loaded_type": "dict",
+      "keys": [
+        "model_state_dict",
+        "window_size",
+        "signal_mean",
+        "signal_std",
+        "task",
+        "architecture"
+      ],
+      "tensor_shapes": {
+        "features.0.weight": [
+          16,
+          1,
+          5
+        ],
+        "features.0.bias": [
+          16
+        ],
+        "features.1.weight": [
+          16
+        ],
+        "features.1.bias": [
+          16
+        ],
+        "features.1.running_mean": [
+          16
+        ],
+        "features.1.running_var": [
+          16
+        ],
+        "features.1.num_batches_tracked": [],
+        "features.4.weight": [
+          32,
+          16,
+          5
+        ],
+        "features.4.bias": [
+          32
+        ],
+        "features.5.weight": [
+          32
+        ],
+        "features.5.bias": [
+          32
+        ],
+        "features.5.running_mean": [
+          32
+        ],
+        "features.5.running_var": [
+          32
+        ],
+        "features.5.num_batches_tracked": [],
+        "features.8.weight": [
+          64,
+          32,
+          3
+        ],
+        "features.8.bias": [
+          64
+        ],
+        "regressor.1.weight": [
+          32,
+          64
+        ],
+        "regressor.1.bias": [
+          32
+        ],
+        "regressor.3.weight": [
+          1,
+          32
+        ],
+        "regressor.3.bias": [
+          1
+        ]
+      }
+    },
+    "models\\mas\\mas_audiovisual_cnn_five_clip_pilot.pth": {
+      "bytes": 95351,
+      "loaded_type": "dict",
+      "keys": [
+        "model_state_dict",
+        "class_names",
+        "input_frames",
+        "frame_size",
+        "audio_spectrogram_size",
+        "selected_clips",
+        "labels",
+        "training_samples",
+        "warning"
+      ],
+      "class_names": "{0: 'No Stress', 1: 'Joint Facial + Prosodic Stress'}",
+      "tensor_shapes": {
+        "video.0.weight": [
+          16,
+          3,
+          3,
+          3,
+          3
+        ],
+        "video.0.bias": [
+          16
+        ],
+        "video.3.weight": [
+          32,
+          16,
+          3,
+          3,
+          3
+        ],
+        "video.3.bias": [
+          32
+        ],
+        "audio.0.weight": [
+          16,
+          1,
+          3,
+          3
+        ],
+        "audio.0.bias": [
+          16
+        ],
+        "audio.3.weight": [
+          32,
+          16,
+          3,
+          3
+        ],
+        "audio.3.bias": [
+          32
+        ],
+        "classifier.0.weight": [
+          32,
+          64
+        ],
+        "classifier.0.bias": [
+          32
+        ],
+        "classifier.3.weight": [
+          1,
+          32
+        ],
+        "classifier.3.bias": [
+          1
+        ]
+      }
+    },
+    "models\\mas\\mas_audiovisual_cnn_full_local_training.pth": {
+      "bytes": 446489,
+      "loaded_type": "dict",
+      "keys": [
+        "model_state_dict",
+        "architecture",
+        "class_names",
+        "input",
+        "epochs_trained",
+        "best_validation_loss",
+        "validation_accuracy",
+        "training_clip_count",
+        "validation_clip_count",
+        "training_paths",
+        "validation_paths",
+        "label_note",
+        "seed"
+      ],
+      "class_names": "['no_stress', 'audiovisual_stress_cues']",
+      "tensor_shapes": {
+        "video_branch.0.weight": [
+          16,
+          3,
+          3,
+          3,
+          3
+        ],
+        "video_branch.0.bias": [
+          16
+        ],
+        "video_branch.1.weight": [
+          16
+        ],
+        "video_branch.1.bias": [
+          16
+        ],
+        "video_branch.1.running_mean": [
+          16
+        ],
+        "video_branch.1.running_var": [
+          16
+        ],
+        "video_branch.1.num_batches_tracked": [],
+        "video_branch.4.weight": [
+          32,
+          16,
+          3,
+          3,
+          3
+        ],
+        "video_branch.4.bias": [
+          32
+        ],
+        "video_branch.5.weight": [
+          32
+        ],
+        "video_branch.5.bias": [
+          32
+        ],
+        "video_branch.5.running_mean": [
+          32
+        ],
+        "video_branch.5.running_var": [
+          32
+        ],
+        "video_branch.5.num_batches_tracked": [],
+        "video_branch.8.weight": [
+          64,
+          32,
+          3,
+          3,
+          3
+        ],
+        "video_branch.8.bias": [
+          64
+        ],
+        "video_branch.9.weight": [
+          64
+        ],
+        "video_branch.9.bias": [
+          64
+        ],
+        "video_branch.9.running_mean": [
+          64
+        ],
+        "video_branch.9.running_var": [
+          64
+        ],
+        "video_branch.9.num_batches_tracked": [],
+        "audio_branch.0.weight": [
+          16,
+          1,
+          3,
+          3
+        ],
+        "audio_branch.0.bias": [
+          16
+        ],
+        "audio_branch.1.weight": [
+          16
+        ],
+        "audio_branch.1.bias": [
+          16
+        ],
+        "audio_branch.1.running_mean": [
+          16
+        ],
+        "audio_branch.1.running_var": [
+          16
+        ],
+        "audio_branch.1.num_batches_tracked": [],
+        "audio_branch.4.weight": [
+          32,
+          16,
+          3,
+          3
+        ],
+        "audio_branch.4.bias": [
+          32
+        ],
+        "audio_branch.5.weight": [
+          32
+        ],
+        "audio_branch.5.bias": [
+          32
+        ],
+        "audio_branch.5.running_mean": [
+          32
+        ],
+        "audio_branch.5.running_var": [
+          32
+        ],
+        "audio_branch.5.num_batches_tracked": [],
+        "audio_branch.8.weight": [
+          64,
+          32,
+          3,
+          3
+        ],
+        "audio_branch.8.bias": [
+          64
+        ],
+        "audio_branch.9.weight": [
+          64
+        ],
+        "audio_branch.9.bias": [
+          64
+        ],
+        "audio_branch.9.running_mean": [
+          64
+        ]
+      }
+    },
+    "models\\mas\\mas_joint_av_cnn_intended_54.pth": {
+      "bytes": 430813,
+      "loaded_type": "dict",
+      "keys": [
+        "model_state_dict",
+        "model_name",
+        "classes",
+        "input_video_shape",
+        "input_audio_shape",
+        "training_samples",
+        "validation_samples",
+        "source_video_split",
+        "best_validation_loss",
+        "manifest",
+        "training_sample_ids",
+        "validation_sample_ids",
+        "state_dict"
+      ],
+      "classes": "['No Stress', 'Joint Facial + Prosodic Stress Cue']",
+      "tensor_shapes": {
+        "video_net.0.weight": [
+          16,
+          3,
+          3,
+          3,
+          3
+        ],
+        "video_net.0.bias": [
+          16
+        ],
+        "video_net.1.weight": [
+          16
+        ],
+        "video_net.1.bias": [
+          16
+        ],
+        "video_net.1.running_mean": [
+          16
+        ],
+        "video_net.1.running_var": [
+          16
+        ],
+        "video_net.1.num_batches_tracked": [],
+        "video_net.4.weight": [
+          32,
+          16,
+          3,
+          3,
+          3
+        ],
+        "video_net.4.bias": [
+          32
+        ],
+        "video_net.5.weight": [
+          32
+        ],
+        "video_net.5.bias": [
+          32
+        ],
+        "video_net.5.running_mean": [
+          32
+        ],
+        "video_net.5.running_var": [
+          32
+        ],
+        "video_net.5.num_batches_tracked": [],
+        "video_net.8.weight": [
+          64,
+          32,
+          3,
+          3,
+          3
+        ],
+        "video_net.8.bias": [
+          64
+        ],
+        "video_net.9.weight": [
+          64
+        ],
+        "video_net.9.bias": [
+          64
+        ],
+        "video_net.9.running_mean": [
+          64
+        ],
+        "video_net.9.running_var": [
+          64
+        ],
+        "video_net.9.num_batches_tracked": [],
+        "audio_net.0.weight": [
+          16,
+          1,
+          3,
+          3
+        ],
+        "audio_net.0.bias": [
+          16
+        ],
+        "audio_net.1.weight": [
+          16
+        ],
+        "audio_net.1.bias": [
+          16
+        ],
+        "audio_net.1.running_mean": [
+          16
+        ],
+        "audio_net.1.running_var": [
+          16
+        ],
+        "audio_net.1.num_batches_tracked": [],
+        "audio_net.4.weight": [
+          32,
+          16,
+          3,
+          3
+        ],
+        "audio_net.4.bias": [
+          32
+        ],
+        "audio_net.5.weight": [
+          32
+        ],
+        "audio_net.5.bias": [
+          32
+        ],
+        "audio_net.5.running_mean": [
+          32
+        ],
+        "audio_net.5.running_var": [
+          32
+        ],
+        "audio_net.5.num_batches_tracked": [],
+        "audio_net.8.weight": [
+          64,
+          32,
+          3,
+          3
+        ],
+        "audio_net.8.bias": [
+          64
+        ],
+        "audio_net.9.weight": [
+          64
+        ],
+        "audio_net.9.bias": [
+          64
+        ],
+        "audio_net.9.running_mean": [
+          64
+        ]
+      }
+    },
+    "models\\multimodal\\multimodal_cnn_demo.pth": {
+      "bytes": 38319,
+      "loaded_type": "dict",
+      "keys": [
+        "model_state_dict",
+        "facial_mean",
+        "facial_std",
+        "voice_mean",
+        "voice_std",
+        "classes",
+        "num_samples",
+        "participants",
+        "training_only_accuracy",
+        "independent_test_performed"
+      ],
+      "classes": "{0: 'No Stress', 1: 'Low Stress', 2: 'High Stress'}",
+      "tensor_shapes": {
+        "facial_branch.network.0.weight": [
+          16,
+          10,
+          3
+        ],
+        "facial_branch.network.0.bias": [
+          16
+        ],
+        "facial_branch.network.1.weight": [
+          16
+        ],
+        "facial_branch.network.1.bias": [
+          16
+        ],
+        "facial_branch.network.1.running_mean": [
+          16
+        ],
+        "facial_branch.network.1.running_var": [
+          16
+        ],
+        "facial_branch.network.1.num_batches_tracked": [],
+        "facial_branch.network.4.weight": [
+          32,
+          16,
+          3
+        ],
+        "facial_branch.network.4.bias": [
+          32
+        ],
+        "facial_branch.network.5.weight": [
+          32
+        ],
+        "facial_branch.network.5.bias": [
+          32
+        ],
+        "facial_branch.network.5.running_mean": [
+          32
+        ],
+        "facial_branch.network.5.running_var": [
+          32
+        ],
+        "facial_branch.network.5.num_batches_tracked": [],
+        "voice_branch.network.0.weight": [
+          16,
+          7,
+          3
+        ],
+        "voice_branch.network.0.bias": [
+          16
+        ],
+        "voice_branch.network.1.weight": [
+          16
+        ],
+        "voice_branch.network.1.bias": [
+          16
+        ],
+        "voice_branch.network.1.running_mean": [
+          16
+        ],
+        "voice_branch.network.1.running_var": [
+          16
+        ],
+        "voice_branch.network.1.num_batches_tracked": [],
+        "voice_branch.network.4.weight": [
+          32,
+          16,
+          3
+        ],
+        "voice_branch.network.4.bias": [
+          32
+        ],
+        "voice_branch.network.5.weight": [
+          32
+        ],
+        "voice_branch.network.5.bias": [
+          32
+        ],
+        "voice_branch.network.5.running_mean": [
+          32
+        ],
+        "voice_branch.network.5.running_var": [
+          32
+        ],
+        "voice_branch.network.5.num_batches_tracked": [],
+        "classifier.0.weight": [
+          32,
+          64
+        ],
+        "classifier.0.bias": [
+          32
+        ],
+        "classifier.3.weight": [
+          3,
+          32
+        ],
+        "classifier.3.bias": [
+          3
+        ]
+      }
+    },
+    "models\\voice\\colive_voice_mlp.pth": {
+      "bytes": 55591,
+      "loaded_type": "dict",
+      "keys": [
+        "model_state_dict",
+        "input_size",
+        "feature_columns",
+        "selected_feature_names",
+        "imputer_statistics",
+        "variance_mask",
+        "selected_mask",
+        "scaler_mean",
+        "scaler_scale",
+        "classes",
+        "stress_mapping",
+        "best_epoch",
+        "metrics",
+        "independent_test_performed"
+      ],
+      "classes": "{0: 'No Stress', 1: 'Low Stress', 2: 'High Stress'}",
+      "tensor_shapes": {
+        "network.0.weight": [
+          64,
+          100
+        ],
+        "network.0.bias": [
+          64
+        ],
+        "network.1.weight": [
+          64
+        ],
+        "network.1.bias": [
+          64
+        ],
+        "network.4.weight": [
+          32,
+          64
+        ],
+        "network.4.bias": [
+          32
+        ],
+        "network.7.weight": [
+          3,
+          32
+        ],
+        "network.7.bias": [
+          3
+        ]
+      }
+    },
+    "models\\voice\\voice_cnn.pth": {
+      "bytes": 187350,
+      "loaded_type": "dict",
+      "keys": [
+        "model_state_dict",
+        "input_features",
+        "feature_columns",
+        "scaler_mean",
+        "scaler_scale",
+        "imputation_medians",
+        "class_names",
+        "stress_mapping",
+        "test_accuracy"
+      ],
+      "test_accuracy": "0.5",
+      "class_names": "['No Stress', 'Low Stress', 'High Stress']",
+      "tensor_shapes": {
+        "features.0.weight": [
+          32,
+          1,
+          5
+        ],
+        "features.0.bias": [
+          32
+        ],
+        "features.1.weight": [
+          32
+        ],
+        "features.1.bias": [
+          32
+        ],
+        "features.1.running_mean": [
+          32
+        ],
+        "features.1.running_var": [
+          32
+        ],
+        "features.1.num_batches_tracked": [],
+        "features.4.weight": [
+          64,
+          32,
+          3
+        ],
+        "features.4.bias": [
+          64
+        ],
+        "features.5.weight": [
+          64
+        ],
+        "features.5.bias": [
+          64
+        ],
+        "features.5.running_mean": [
+          64
+        ],
+        "features.5.running_var": [
+          64
+        ],
+        "features.5.num_batches_tracked": [],
+        "features.8.weight": [
+          128,
+          64,
+          3
+        ],
+        "features.8.bias": [
+          128
+        ],
+        "features.9.weight": [
+          128
+        ],
+        "features.9.bias": [
+          128
+        ],
+        "features.9.running_mean": [
+          128
+        ],
+        "features.9.running_var": [
+          128
+        ],
+        "features.9.num_batches_tracked": [],
+        "classifier.2.weight": [
+          64,
+          128
+        ],
+        "classifier.2.bias": [
+          64
+        ],
+        "classifier.5.weight": [
+          3,
+          64
+        ],
+        "classifier.5.bias": [
+          3
+        ]
+      }
+    },
+    "models\\eeg\\baseline\\eeg_cnn_original.pth": {
+      "bytes": 462597,
+      "loaded_type": "dict",
+      "keys": [
+        "epoch",
+        "model_state_dict",
+        "optimizer_state_dict",
+        "class_weights",
+        "best_val_loss",
+        "best_val_macro_f1",
+        "class_names",
+        "input_shape"
+      ],
+      "epoch": "4",
+      "class_names": "['No Stress', 'Low Stress', 'High Stress']",
+      "tensor_shapes": {
+        "features.0.weight": [
+          16,
+          1,
+          1,
+          63
+        ],
+        "features.1.weight": [
+          16
+        ],
+        "features.1.bias": [
+          16
+        ],
+        "features.1.running_mean": [
+          16
+        ],
+        "features.1.running_var": [
+          16
+        ],
+        "features.1.num_batches_tracked": [],
+        "features.2.weight": [
+          32,
+          1,
+          32,
+          1
+        ],
+        "features.3.weight": [
+          32
+        ],
+        "features.3.bias": [
+          32
+        ],
+        "features.3.running_mean": [
+          32
+        ],
+        "features.3.running_var": [
+          32
+        ],
+        "features.3.num_batches_tracked": [],
+        "features.7.weight": [
+          32,
+          1,
+          1,
+          15
+        ],
+        "features.8.weight": [
+          32,
+          32,
+          1,
+          1
+        ],
+        "features.9.weight": [
+          32
+        ],
+        "features.9.bias": [
+          32
+        ],
+        "features.9.running_mean": [
+          32
+        ],
+        "features.9.running_var": [
+          32
+        ],
+        "features.9.num_batches_tracked": [],
+        "classifier.1.weight": [
+          64,
+          512
+        ],
+        "classifier.1.bias": [
+          64
+        ],
+        "classifier.4.weight": [
+          3,
+          64
+        ],
+        "classifier.4.bias": [
+          3
+        ]
+      }
+    }
+  },
+  "modules": {
+    "src\\__init__.py": {
+      "bytes": 54
+    },
+    "src\\app\\eeg_monitor_routes.py": {
+      "bytes": 817
+    },
+    "src\\app\\eeg_monitor_service.py": {
+      "bytes": 2770
+    },
+    "src\\app\\eeg_service.py": {
+      "bytes": 2168
+    },
+    "src\\app\\facial_stream.py": {
+      "bytes": 4252
+    },
+    "src\\app\\live_prediction_service.py": {
+      "bytes": 3152
+    },
+    "src\\app\\mas_av_service.py": {
+      "bytes": 7362
+    },
+    "src\\app\\routes.py": {
+      "bytes": 5113
+    },
+    "src\\app\\session_service.py": {
+      "bytes": 4131
+    },
+    "src\\app\\stress_predictor.py": {
+      "bytes": 4268
+    },
+    "src\\app\\voice_stream.py": {
+      "bytes": 4059
+    },
+    "src\\app\\__init__.py": {
+      "bytes": 583
+    },
+    "src\\data\\download_mas_audiovisual.py": {
+      "bytes": 14534
+    },
+    "src\\data\\mas_download.py": {
+      "bytes": 16557
+    },
+    "src\\data\\prepare_colive_voice.py": {
+      "bytes": 5516
+    },
+    "src\\eeg\\features.py": {
+      "bytes": 2980
+    },
+    "src\\eeg\\filters.py": {
+      "bytes": 1155
+    },
+    "src\\eeg\\isti_integration.py": {
+      "bytes": 1600
+    },
+    "src\\eeg\\loader.py": {
+      "bytes": 1426
+    },
+    "src\\eeg\\preprocessor.py": {
+      "bytes": 5504
+    },
+    "src\\eeg\\sam40_loader.py": {
+      "bytes": 7715
+    },
+    "src\\eeg\\__init__.py": {
+      "bytes": 53
+    },
+    "src\\facial\\classify_isti_results.py": {
+      "bytes": 773
+    },
+    "src\\facial\\face_detector.py": {
+      "bytes": 5205
+    },
+    "src\\facial\\feature_extractor.py": {
+      "bytes": 6394
+    },
+    "src\\facial\\sequence_collector.py": {
+      "bytes": 1457
+    },
+    "src\\facial\\temporal_analyzer.py": {
+      "bytes": 1714
+    },
+    "src\\facial\\test_features.py": {
+      "bytes": 2158
+    },
+    "src\\facial\\test_sequence_collector.py": {
+      "bytes": 2910
+    },
+    "src\\facial\\test_temporal.py": {
+      "bytes": 2829
+    },
+    "src\\facial\\train_stressnet_cnn.py": {
+      "bytes": 4283
+    },
+    "src\\facial\\train_test_cnn.py": {
+      "bytes": 4504
+    },
+    "src\\facial\\__init__.py": {
+      "bytes": 0
+    },
+    "src\\fusion\\feature_fusion.py": {
+      "bytes": 4333
+    },
+    "src\\fusion\\multimodal_sequence_collector.py": {
+      "bytes": 9038
+    },
+    "src\\fusion\\synchronizer.py": {
+      "bytes": 3136
+    },
+    "src\\fusion\\test_feature_fusion.py": {
+      "bytes": 2150
+    },
+    "src\\fusion\\test_synchronizer.py": {
+      "bytes": 1565
+    },
+    "src\\models\\analyze_eeg_subjects.py": {
+      "bytes": 1258
+    },
+    "src\\models\\audit_multimodal_dataset.py": {
+      "bytes": 4768
+    },
+    "src\\models\\eeg_cnn.py": {
+      "bytes": 2658
+    },
+    "src\\models\\eeg_cnn_v2.py": {
+      "bytes": 3191
+    },
+    "src\\models\\evaluate.py": {
+      "bytes": 4132
+    },
+    "src\\models\\evaluate_eeg_cnn.py": {
+      "bytes": 5233
+    },
+    "src\\models\\evaluate_eeg_recordings.py": {
+      "bytes": 5280
+    },
+    "src\\models\\multimodal_cnn.py": {
+      "bytes": 2285
+    },
+    "src\\models\\train_classical.py": {
+      "bytes": 1090
+    },
+    "src\\models\\train_colive_voice.py": {
+      "bytes": 15563
+    },
+    "src\\models\\train_eeg_cnn.py": {
+      "bytes": 11766
+    },
+    "src\\models\\train_eeg_cnn_v2.py": {
+      "bytes": 9783
+    },
+    "src\\models\\train_mas_all_downloaded_clips.py": {
+      "bytes": 16932
+    },
+    "src\\models\\train_mas_five_video_pilot.py": {
+      "bytes": 18286
+    },
+    "src\\models\\train_mas_from_downloaded_videos.py": {
+      "bytes": 26824
+    },
+    "src\\models\\train_mas_intended_56.py": {
+      "bytes": 10695
+    },
+    "src\\models\\train_mas_random_five_clips.py": {
+      "bytes": 9268
+    },
+    "src\\models\\train_multimodal_cnn.py": {
+      "bytes": 7869
+    },
+    "src\\models\\__init__.py": {
+      "bytes": 37
+    },
+    "src\\realtime\\collect_training_data.py": {
+      "bytes": 17983
+    },
+    "src\\realtime\\live_monitor.py": {
+      "bytes": 9985
+    },
+    "src\\utils\\config.py": {
+      "bytes": 304
+    },
+    "src\\utils\\labels.py": {
+      "bytes": 1299
+    },
+    "src\\utils\\logging.py": {
+      "bytes": 501
+    },
+    "src\\utils\\seed.py": {
+      "bytes": 457
+    },
+    "src\\utils\\synthetic.py": {
+      "bytes": 2726
+    },
+    "src\\utils\\windows.py": {
+      "bytes": 793
+    },
+    "src\\utils\\__init__.py": {
+      "bytes": 24
+    },
+    "src\\voice\\audio_stream.py": {
+      "bytes": 3000
+    },
+    "src\\voice\\feature_extractor.py": {
+      "bytes": 2569
+    },
+    "src\\voice\\microphone.py": {
+      "bytes": 1175
+    },
+    "src\\voice\\sequence_collector.py": {
+      "bytes": 2400
+    },
+    "src\\voice\\temporal_analyzer.py": {
+      "bytes": 1626
+    },
+    "src\\voice\\test_features.py": {
+      "bytes": 949
+    },
+    "src\\voice\\test_stream.py": {
+      "bytes": 1617
+    },
+    "src\\voice\\test_temporal.py": {
+      "bytes": 1644
+    },
+    "src\\voice\\train_test_cnn.py": {
+      "bytes": 9888
+    },
+    "src\\voice\\vad.py": {
+      "bytes": 1581
+    },
+    "src\\voice\\__init__.py": {
+      "bytes": 0
+    },
+    "src\\models\\facial\\facial_cnn.py": {
+      "bytes": 1228
+    },
+    "src\\models\\facial\\__init__.py": {
+      "bytes": 0
+    }
+  },
+  "eeg_samples": [
+    {
+      "file": "Arithmetic_sub_10_trial1.mat",
+      "variables": {
+        "Data": {
+          "type": "ndarray",
+          "shape": [
+            32,
+            3200
+          ],
+          "dtype": "float64",
+          "preview": null
+        }
+      }
+    },
+    {
+      "file": "Arithmetic_sub_10_trial2.mat",
+      "variables": {
+        "Data": {
+          "type": "ndarray",
+          "shape": [
+            32,
+            3200
+          ],
+          "dtype": "float64",
+          "preview": null
+        }
+      }
+    },
+    {
+      "file": "Arithmetic_sub_10_trial3.mat",
+      "variables": {
+        "Data": {
+          "type": "ndarray",
+          "shape": [
+            32,
+            3200
+          ],
+          "dtype": "float64",
+          "preview": null
+        }
+      }
+    },
+    {
+      "file": "Arithmetic_sub_11_trial1.mat",
+      "variables": {
+        "Data": {
+          "type": "ndarray",
+          "shape": [
+            32,
+            3200
+          ],
+          "dtype": "float64",
+          "preview": null
+        }
+      }
+    },
+    {
+      "file": "Arithmetic_sub_11_trial2.mat",
+      "variables": {
+        "Data": {
+          "type": "ndarray",
+          "shape": [
+            32,
+            3200
+          ],
+          "dtype": "float64",
+          "preview": null
+        }
+      }
+    },
+    {
+      "file": "Arithmetic_sub_11_trial3.mat",
+      "variables": {
+        "Data": {
+          "type": "ndarray",
+          "shape": [
+            32,
+            3200
+          ],
+          "dtype": "float64",
+          "preview": null
+        }
+      }
+    },
+    {
+      "file": "Arithmetic_sub_12_trial1.mat",
+      "variables": {
+        "Data": {
+          "type": "ndarray",
+          "shape": [
+            32,
+            3200
+          ],
+          "dtype": "float64",
+          "preview": null
+        }
+      }
+    },
+    {
+      "file": "Arithmetic_sub_12_trial2.mat",
+      "variables": {
+        "Data": {
+          "type": "ndarray",
+          "shape": [
+            32,
+            3200
+          ],
+          "dtype": "float64",
+          "preview": null
+        }
+      }
+    }
+  ],
+  "tests": {},
+  "errors": [],
+  "source_excerpt": {
+    "run.py": "from src.app import create_app, socketio\nfrom src.app.session_service import initialize_database\n\napp = create_app()\n\ninitialize_database()\n\nif __name__ == \"__main__\":\n    print(\"Starting Stress Detection Web Application...\")\n\n    socketio.run(\n        app,\n        host=\"127.0.0.1\",\n        port=5000,\n        debug=True,\n        allow_unsafe_werkzeug=True\n    )",
+    "src/app/__init__.py": "\nfrom flask import Flask\nfrom flask_socketio import SocketIO\n\nsocketio = SocketIO(\n    cors_allowed_origins=[],\n    async_mode=\"threading\"\n)\n\n\ndef create_app():\n    app = Flask(__name__)\n\n    app.config[\"SECRET_KEY\"] = \"stress-detection-local-development\"\n\n    socketio.init_app(app)\n\n    from src.app.routes import main\n\n    app.register_blueprint(main)\n\n    from src.eeg.isti_integration import isti_bp\n    app.register_blueprint(isti_bp)\n    from src.app.eeg_monitor_routes import eeg_monitor_bp\n    app.register_blueprint(eeg_monitor_bp)\n    return app\n",
+    "src/app/routes.py": "\nimport time\n\nfrom flask import (\n    Blueprint,\n    jsonify,\n    render_template,\n    Response\n)\nfrom src.app.eeg_service import get_eeg_results\nfrom src.app.facial_stream import facial_stream\nfrom src.app.voice_stream import voice_stream\nfrom src.app.live_prediction_service import live_prediction_service\nfrom src.app.session_service import (\n    initialize_database,\n    start_session,\n    stop_session,\n    get_session_history\n)\n\nfrom src.app.mas_av_service import mas_av_service\n\n\nmain = Blueprint(\"main\", __name__)\n\n\n@main.route(\"/\")\ndef home():\n    return render_template(\"index.html\")\n\n\n@main.route(\"/api/health\")\ndef health():\n    return jsonify({\n        \"application\": \"Multimodal AI-Based Stress Detection System\",\n        \"status\": \"running\",\n        \"facial_detection\": \"available\",\n        \"voice_detection\": \"available\",\n        \"eeg_model\": \"trained_separate_component\",\n        \"fusion_model\": \"live_temporal_cnn\",\n        \"mas_audiovisual_cnn\": \"available_separate_inference\"\n    })\n\n\n# ----------------------------------\n# FACIAL API\n# ----------------------------------\n\n@main.route(\"/api/facial/start\", methods=[\"POST\"])\ndef start_facial():\n    facial_stream.start()\n\n    return jsonify({\n        \"status\": \"starting\",\n        \"message\": \"Facial monitoring requested\"\n    })\n\n\n@main.route(\"/api/facial/stop\", methods=[\"POST\"])\ndef stop_facial():\n    facial_stream.stop()\n\n    return jsonify({\n        \"status\": \"stopped\",\n        \"message\": \"Facial monitoring stopped\"\n    })\n\n\n@main.route(\"/api/facial/status\")\ndef facial_status():\n    return jsonify(facial_stream.get_status())\n\n\n@main.route(\"/api/facial/video\")\ndef facial_video():\n\n    def generate():\n\n        while True:\n\n            frame = facial_stream.get_frame()\n\n            if frame is not None:\n\n                yield (\n                    b\"--frame\\r\\n\"\n                    b\"Content-Type: image/jpeg\\r\\n\\r\\n\"\n                    + frame\n                    + b\"\\r\\n\"\n                )\n\n            time.sleep(0.04)\n\n    return Response(\n        generate(),\n        mimetype=\"multipart/x-mixed-replace; boundary=frame\"\n    )\n\n\n# ----------------------------------\n# VOICE API\n# ----------------------------------\n\n@main.route(\"/api/voice/start\", methods=[\"POST\"])\ndef start_voice():\n\n    voice_stream.start()\n\n    return jsonify({\n        \"status\": \"starting\",\n        \"message\": \"Voice monitoring requested\"\n    })\n\n\n@main.route(\"/api/voice/stop\", methods=[\"POST\"])\ndef stop_voice():\n\n    voice_stream.stop()\n\n    return jsonify({\n        \"status\": \"stopped\",\n        \"message\": \"Voice monitoring stopped\"\n    })\n\n\n@main.route(\"/api/voice/status\")\ndef voice_status():\n\n    return jsonify(voice_stream.get_status())\n@main.route(\"/api/eeg/results\")\ndef eeg_results():\n    try:\n        return jsonify(get_eeg_results())\n\n    except Exception as error:\n        return jsonify({\n            \"error\": str(error)\n        }), 500\n\n    # Session management API\n\n@main.route(\"/api/sessions/start\", methods=[\"POST\"])\ndef api_start_session():\n    try:\n        result = start_session()\n\n        if not result[\"success\"]:\n            return jsonify(result), 409\n\n        return jsonify(result)\n\n    except Exception as error:\n        return jsonify({\"error\": str(error)}), 500\n\n\n@main.route(\"/api/sessions/stop\", methods=[\"POST\"])\ndef api_stop_session():\n    try:\n        result = stop_session()\n\n        if not result[\"success\"]:\n            return jsonify(result), 400\n\n        return jsonify(result)\n\n    except Exception as error:\n        return jsonify({\"error\": str(error)}), 500\n\n\n@main.route(\"/api/sessions/history\")\ndef api_session_history():\n    try:\n        return jsonify({\n            \"sessions\": get_session_history()\n        })\n\n    except Exception as error:\n        return jsonify({\"error\": str(error)}), 500\n\n# ----------------------------------\n# MAS AUDIOVISUAL CNN API\n# ----------------------------------\n\n@main.route(\"/api/mas/predict/<sample_id>\")\ndef mas_predict_sample(sample_id):\n    try:\n        result = mas_av_service.predict_sample(sample_id)\n        return jsonify(result)\n\n    except Exception as error:\n        return jsonify({\n            \"error\": str(error)\n        }), 500\n\n\n@main.route(\"/api/mas/status\")\ndef mas_status():\n    return jsonify({\n        \"model\": \"MAS AudioVisualCNN\",\n        \"checkpoint_exists\": mas_av_service.checkpoint_exists\n            if hasattr(mas_av_service, \"checkpoint_exists\")\n            else True,\n        \"device\": str(mas_av_service.device),\n        \"classes\": [\n            \"No Stress\",\n            \"Joint Facial + Prosodic Stress Cue\"\n        ],\n        \"training_samples\": 54,\n        \"validation_samples\": 14\n    })\n\n\n\n# ----------------------------------\n# LIVE MULTIMODAL STRESS CNN API\n# ----------------------------------\n\n@main.route(\"/api/stress/live\")\ndef live_stress_status():\n    return jsonify(live_prediction_service.get_status())\n\n",
+    "src/app/live_prediction_service.py": "import threading\nimport time\n\nfrom src.fusion.multimodal_sequence_collector import (\n    MultimodalSequenceCollector\n)\n\n\nclass LivePredictionService:\n\n    def __init__(self):\n        self.lock = threading.Lock()\n        self.collector = MultimodalSequenceCollector()\n        self.predictor = None\n\n        self.latest_prediction = None\n        self.last_error = None\n        self.predictions_count = 0\n        self.last_prediction_time = None\n\n    def _load_predictor(self):\n        if self.predictor is None:\n            from src.app.stress_predictor import (\n                MultimodalStressPredictor\n            )\n            self.predictor = MultimodalStressPredictor()\n\n    def update_face(self, features, timestamp=None):\n        with self.lock:\n            try:\n                result = self.collector.update_face(\n                    features,\n                    timestamp=timestamp\n                )\n                self._process_result(result)\n            except Exception as exc:\n                self.last_error = str(exc)\n\n    def update_voice(self, features, timestamp=None):\n        with self.lock:\n            try:\n                result = self.collector.update_voice(\n                    features,\n                    timestamp=timestamp\n                )\n                self._process_result(result)\n            except Exception as exc:\n                self.last_error = str(exc)\n\n    def _process_result(self, result):\n        if result is None:\n            return\n\n        self._load_predictor()\n\n        prediction = self.predictor.predict(\n            result[\"facial\"],\n            result[\"voice\"]\n        )\n\n        prediction.update({\n            \"timestamp\": time.time(),\n            \"window_seconds\": 10,\n            \"synchronization_difference\":\n                result[\"synchronization_difference\"],\n            \"overlap_ratio\": result[\"overlap_ratio\"],\n            \"status\": \"prediction_available\",\n            \"interpretation_notice\":\n                \"Experimental demonstration based on 12 training samples. \"\n                \"Not independently tested and not a clinical assessment.\"\n        })\n\n        self.latest_prediction = prediction\n        self.last_prediction_time = time.time()\n        self.predictions_count += 1\n        self.last_error = None\n\n    def get_status(self):\n        with self.lock:\n            return {\n                \"model\": \"MultimodalStressCNN\",\n                \"running\": True,\n                \"prediction_ready\":\n                    self.latest_prediction is not None,\n                \"latest_prediction\": self.latest_prediction,\n                \"predictions_count\": self.predictions_count,\n                \"last_prediction_time\": self.last_prediction_time,\n                \"dropped_blocks\": self.collector.dropped_blocks,\n                \"last_error\": self.last_error,\n                \"training_samples\": (\n                    self.predictor.training_samples\n                    if self.predictor else 12\n                ),\n                \"independent_test_performed\": False,\n                \"required_window_seconds\": 10\n            }\n\n\nlive_prediction_service = LivePredictionService()\n",
+    "src/app/stress_predictor.py": "import threading\nfrom pathlib import Path\n\nimport numpy as np\nimport torch\n\nfrom src.models.multimodal_cnn import MultimodalStressCNN\n\n\nclass MultimodalStressPredictor:\n\n    CLASS_NAMES = {\n        0: \"No Stress\",\n        1: \"Low Stress\",\n        2: \"High Stress\"\n    }\n\n    def __init__(self, checkpoint_path=None):\n\n        project_root = Path(__file__).resolve().parents[2]\n\n        if checkpoint_path is None:\n            checkpoint_path = (\n                project_root\n                / \"models\"\n                / \"multimodal\"\n                / \"multimodal_cnn_demo.pth\"\n            )\n\n        self.checkpoint_path = Path(checkpoint_path)\n\n        if not self.checkpoint_path.exists():\n            raise FileNotFoundError(\n                f\"Multimodal CNN checkpoint not found: \"\n                f\"{self.checkpoint_path}\"\n            )\n\n        self.device = torch.device(\n            \"cuda\" if torch.cuda.is_available() else \"cpu\"\n        )\n\n        self.lock = threading.Lock()\n\n        checkpoint = torch.load(\n            self.checkpoint_path,\n            map_location=\"cpu\",\n            weights_only=True\n        )\n\n        self.model = MultimodalStressCNN(\n            num_classes=3\n        ).to(self.device)\n\n        self.model.load_state_dict(\n            checkpoint[\"model_state_dict\"]\n        )\n\n        self.model.eval()\n\n        # Use exactly the same normalization learned during training.\n        self.facial_mean = checkpoint[\"facial_mean\"].to(self.device)\n        self.facial_std = checkpoint[\"facial_std\"].to(self.device)\n\n        self.voice_mean = checkpoint[\"voice_mean\"].to(self.device)\n        self.voice_std = checkpoint[\"voice_std\"].to(self.device)\n\n        self.training_samples = checkpoint[\"num_samples\"]\n\n        self.participants = checkpoint[\"participants\"]\n\n        self.independent_test_performed = checkpoint[\n            \"independent_test_performed\"\n        ]\n\n        print(\"Multimodal CNN loaded successfully.\")\n        print(\"Device:\", self.device)\n        print(\"Training samples:\", self.training_samples)\n\n    def predict(self, facial, voice):\n\n        facial = np.asarray(facial, dtype=np.float32)\n        voice = np.asarray(voice, dtype=np.float32)\n\n        if facial.shape != (10, 30):\n            raise ValueError(\n                f\"Expected facial shape (10, 30), \"\n                f\"received {facial.shape}\"\n            )\n\n        if voice.shape != (7, 10):\n            raise ValueError(\n                f\"Expected voice shape (7, 10), \"\n                f\"received {voice.shape}\"\n            )\n\n        if not (\n            np.isfinite(facial).all()\n            and np.isfinite(voice).all()\n        ):\n            raise ValueError(\n                \"Input contains NaN or infinite values.\"\n            )\n\n        facial_tensor = torch.from_numpy(\n            facial\n        ).unsqueeze(0).to(self.device)\n\n        voice_tensor = torch.from_numpy(\n            voice\n        ).unsqueeze(0).to(self.device)\n\n        # Apply training-set normalization.\n        facial_tensor = (\n            facial_tensor - self.facial_mean\n        ) / self.facial_std\n\n        voice_tensor = (\n            voice_tensor - self.voice_mean\n        ) / self.voice_std\n\n        with self.lock:\n            with torch.no_grad():\n\n                logits = self.model(\n                    facial_tensor,\n                    voice_tensor\n                )\n\n                probabilities = torch.softmax(\n                    logits,\n                    dim=1\n                )[0]\n\n        predicted_class = int(\n            torch.argmax(probabilities).item()\n        )\n\n        probability_values = probabilities.cpu().tolist()\n\n        return {\n            \"class_id\": predicted_class,\n            \"label\": self.CLASS_NAMES[predicted_class],\n            \"confidence\": probability_values[predicted_class],\n            \"probabilities\": {\n                self.CLASS_NAMES[i]: probability_values[i]\n                for i in range(3)\n            },\n            \"training_samples\": self.training_samples,\n            \"independent_test_performed\":\n                self.independent_test_performed\n        }",
+    "src/models/train_eeg_cnn.py": "\nfrom pathlib import Path\nimport csv\nimport random\n\nimport numpy as np\nimport torch\nimport torch.nn as nn\n\nfrom torch.utils.data import DataLoader, TensorDataset\n\nfrom src.models.eeg_cnn import EEGStressCNN\n\n\n# --------------------------------------------------\n# PATHS AND CONFIGURATION\n# --------------------------------------------------\n\nPROJECT_ROOT = Path(__file__).resolve().parents[2]\n\nDATA_FILE = PROJECT_ROOT / \"data\" / \"processed\" / \"sam40_windows.npz\"\n\nMODEL_DIR = PROJECT_ROOT / \"models\" / \"eeg\"\nMODEL_FILE = MODEL_DIR / \"eeg_cnn_best.pth\"\nHISTORY_FILE = MODEL_DIR / \"training_history.csv\"\n\nDEVICE = torch.device(\n    \"cuda\" if torch.cuda.is_available() else \"cpu\"\n)\n\nBATCH_SIZE = 16\nEPOCHS = 60\nLEARNING_RATE = 0.001\n\nEARLY_STOPPING_PATIENCE = 12\nNUM_CLASSES = 3\n\nCLASS_NAMES = [\n    \"No Stress\",\n    \"Low Stress\",\n    \"High Stress\"\n]\n\nSEED = 42\n\n\n# --------------------------------------------------\n# REPRODUCIBILITY\n# --------------------------------------------------\n\ndef set_seed(seed=42):\n\n    random.seed(seed)\n    np.random.seed(seed)\n\n    torch.manual_seed(seed)\n\n    if torch.cuda.is_available():\n        torch.cuda.manual_seed_all(seed)\n\n\n# --------------------------------------------------\n# LOAD DATA\n# --------------------------------------------------\n\ndef load_datasets():\n\n    if not DATA_FILE.exists():\n        raise FileNotFoundError(\n            f\"Processed EEG data not found: {DATA_FILE}\"\n        )\n\n    print(\"Loading processed EEG windows...\")\n\n    data = np.load(DATA_FILE)\n\n    X_train = data[\"X_train\"].astype(np.float32)\n    y_train = data[\"y_train\"].astype(np.int64)\n\n    X_val = data[\"X_val\"].astype(np.float32)\n    y_val = data[\"y_val\"].astype(np.int64)\n\n    expected_shape = (1, 32, 512)\n\n    for name, X, y in [\n        (\"Training\", X_train, y_train),\n        (\"Validation\", X_val, y_val)\n    ]:\n\n        if X.ndim != 4 or X.shape[1:] != expected_shape:\n            raise ValueError(\n                f\"{name} input has unexpected shape: {X.shape}\"\n            )\n\n        if len(X) != len(y):\n            raise ValueError(\n                f\"{name} input and labels have different lengths\"\n            )\n\n        if not np.isfinite(X).all():\n            raise ValueError(\n                f\"{name} data contains NaN or infinite values\"\n            )\n\n        if not np.isin(y, [0, 1, 2]).all():\n            raise ValueError(\n                f\"{name} contains invalid class labels\"\n            )\n\n    train_dataset = TensorDataset(\n        torch.from_numpy(X_train),\n        torch.from_numpy(y_train)\n    )\n\n    val_dataset = TensorDataset(\n        torch.from_numpy(X_val),\n        torch.from_numpy(y_val)\n    )\n\n    train_loader = DataLoader(\n        train_dataset,\n        batch_size=BATCH_SIZE,\n        shuffle=True,\n        num_workers=0,\n        pin_memory=(DEVICE.type == \"cuda\")\n    )\n\n    val_loader = DataLoader(\n        val_dataset,\n        batch_size=BATCH_SIZE,\n        shuffle=False,\n        num_workers=0,\n        pin_memory=(DEVICE.type == \"cuda\")\n    )\n\n    return train_loader, val_loader, y_train\n\n\n# --------------------------------------------------\n# CLASS WEIGHTS\n# --------------------------------------------------\n\ndef calculate_class_weights(y_train):\n\n    counts = np.bincount(\n        y_train,\n        minlength=NUM_CLASSES\n    )\n\n    if np.any(counts == 0):\n        raise ValueError(\n            f\"Training data is missing a class: {counts}\"\n        )\n\n    weights = len(y_train) / (\n        NUM_CLASSES * counts\n    )\n\n    print(\"\\nTRAINING CLASS COUNTS\")\n    print(\"---------------------\")\n\n    for class_id, count in enumerate(counts):\n        print(\n            f\"{CLASS_NAMES[class_id]}: \"\n            f\"{count} | Weight: {weights[class_id]:.4f}\"\n        )\n\n    return torch.tensor(\n        weights,\n        dtype=torch.float32,\n        device=DEVICE\n    )\n\n\n# --------------------------------------------------\n# METRICS\n# --------------------------------------------------\n\ndef calculate_metrics(all_labels, all_predictions):\n\n    confusion = torch.zeros(\n        NUM_CLASSES,\n        NUM_CLASSES,\n        dtype=torch.int64\n    )\n\n    for actual, predicted in zip(\n        all_labels,\n        all_predictions\n    ):\n        confusion[actual, predicted] += 1\n\n    accuracy = (\n        confusion.diag().sum().item()\n        / confusion.sum().item()\n    )\n\n    recalls = []\n\n    for class_id in range(NUM_CLASSES):\n\n        total_actual = confusion[class_id].sum().item()\n\n        recall = (\n            confusion[class_id, class_id].item()\n            / total_actual\n            if total_actual > 0 else 0.0\n        )\n\n        recalls.append(recall)\n\n    macro_f1 = []\n\n    for class_id in range(NUM_CLASSES):\n\n        true_positive = confusion[class_id, class_id].item()\n\n        false_positive = (\n            confusion[:, class_id].sum().item()\n            - true_positive\n        )\n\n        false_negative = (\n            confusion[class_id, :].sum().item()\n            - true_positive\n        )\n\n        precision = (\n            true_positive / (true_positive + false_positive)\n            if true_positive + false_positive > 0 else 0.0\n        )\n\n        recall = recalls[class_id]\n\n        f1 = (\n            2 * precision * recall / (precision + recall)\n            if precision + recall > 0 else 0.0\n        )\n\n        macro_f1.append(f1)\n\n    return {\n        \"accuracy\": accuracy,\n        \"macro_f1\": float(np.mean(macro_f1)),\n        \"recalls\": recalls\n    }\n\n\n# --------------------------------------------------\n# TRAINING\n# --------------------------------------------------\n\ndef train_one_epoch(\n    model,\n    loader,\n    criterion,\n    optimizer\n):\n\n    model.train()\n\n    total_loss = 0.0\n    total_samples = 0\n\n    for inputs, labels in loader:\n\n        inputs = inputs.to(\n            DEVICE,\n            non_blocking=True\n        )\n\n        labels = labels.to(\n            DEVICE,\n            non_blocking=True\n        )\n\n        optimizer.zero_grad(set_to_none=True)\n\n        outputs = model(inputs)\n\n        loss = criterion(outputs, labels)\n\n        loss.backward()\n\n        optimizer.step()\n\n        batch_size = labels.size(0)\n\n        total_loss += loss.item() * batch_size\n        total_samples += batch_size\n\n    return total_loss / total_samples\n\n\n# --------------------------------------------------\n# VALIDATION\n# --------------------------------------------------\n\ndef validate(model, loader, criterion):\n\n    model.eval()\n\n    total_loss = 0.0\n    total_samples = 0\n\n    all_labels = []\n    all_predictions = []\n\n    with torch.no_grad():\n\n        for inputs, labels in loader:\n\n            inputs = inputs.to(DEVICE)\n            labels = labels.to(DEVICE)\n\n            outputs = model(inputs)\n\n            loss = criterion(outputs, labels)\n\n            predictions = outputs.argmax(dim=1)\n\n            batch_size = labels.size(0)\n\n            total_loss += loss.item() * batch_size\n            total_samples += batch_size\n\n            all_labels.extend(labels.cpu().tolist())\n            all_predictions.extend(predictions.cpu().tolist())\n\n    average_loss = total_loss / total_samples\n\n    metrics = calculate_metrics(\n        all_labels,\n        all_predictions\n    )\n\n    return average_loss, metrics\n\n\n# --------------------------------------------------\n# MAIN\n# --------------------------------------------------\n\ndef main():\n\n    set_seed(SEED)\n\n    MODEL_DIR.mkdir(\n        parents=True,\n        exist_ok=True\n    )\n\n    print(\"EEG CNN TRAINING\")\n    print(\"----------------\")\n    print(\"Device:\", DEVICE)\n\n    if DEVICE.type == \"cuda\":\n        print(\"GPU:\", torch.cuda.get_device_name(0))\n        torch.cuda.reset_peak_memory_stats()\n\n    train_loader, val_loader, y_train = load_datasets()\n\n    class_weights = calculate_class_weights(y_train)\n\n    model = EEGStressCNN(\n        num_classes=NUM_CLASSES\n    ).to(DEVICE)\n\n    criterion = nn.CrossEntropyLoss(\n        weight=class_weights\n    )\n\n    optimizer = torch.optim.AdamW(\n        model.parameters(),\n        lr=LEARNING_RATE,\n        weight_decay=1e-4\n    )\n\n    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(\n        optimizer,\n        mode=\"min\",\n        factor=0.5,\n        patience=4\n    )\n\n    best_macro_f1 = -1.0\n    best_val_loss = float(\"inf\")\n    epochs_without_improvement = 0\n\n    history = []\n\n    print(\"\\nStarting training...\\n\")\n\n    for epoch in range(1, EPOCHS + 1):\n\n        train_loss = train_one_epoch(\n            model,\n            train_loader,\n            criterion,\n            optimizer\n        )\n\n        val_loss, metrics = validate(\n            model,\n            val_loader,\n            nn.CrossEntropyLoss()\n        )\n\n        scheduler.step(val_loss)\n\n        current_lr = optimizer.param_groups[0][\"lr\"]\n\n        print(\n            f\"Epoch [{epoch:02d}/{EPOCHS}] \"\n            f\"Train Loss: {train_loss:.4f} | \"\n            f\"Val Loss: {val_loss:.4f} | \"\n            f\"Val Accuracy: {metrics['accuracy']:.4f} | \"\n            f\"Val Macro F1: {metrics['macro_f1']:.4f} | \"\n   ",
+    "src/models/train_eeg_cnn_v2.py": "from pathlib import Path\nimport csv\nimport random\n\nimport numpy as np\nimport torch\nimport torch.nn as nn\n\nfrom torch.utils.data import DataLoader, TensorDataset\n\nfrom src.models.eeg_cnn_v2 import EEGStressCNNv2\n\n\n# Configuration\nROOT = Path(__file__).resolve().parents[2]\n\nDATA_FILE = ROOT / \"data\" / \"processed\" / \"sam40_windows.npz\"\n\nMODEL_DIR = ROOT / \"models\" / \"eeg\"\nMODEL_FILE = MODEL_DIR / \"eeg_cnn_v2_best.pth\"\nHISTORY_FILE = MODEL_DIR / \"training_history_v2.csv\"\n\nDEVICE = torch.device(\n    \"cuda\" if torch.cuda.is_available() else \"cpu\"\n)\n\nBATCH_SIZE = 16\nEPOCHS = 100\nLEARNING_RATE = 0.0005\nWEIGHT_DECAY = 0.0005\n\nEARLY_STOPPING_PATIENCE = 18\nNUM_CLASSES = 3\nSEED = 42\n\nCLASS_NAMES = [\n    \"No Stress\",\n    \"Low Stress\",\n    \"High Stress\"\n]\n\n\n# Reproducibility\ndef set_seed():\n\n    random.seed(SEED)\n    np.random.seed(SEED)\n    torch.manual_seed(SEED)\n\n    if torch.cuda.is_available():\n        torch.cuda.manual_seed_all(SEED)\n\n\n# Load training and validation data only\ndef load_datasets():\n\n    if not DATA_FILE.exists():\n        raise FileNotFoundError(DATA_FILE)\n\n    data = np.load(DATA_FILE)\n\n    X_train = data[\"X_train\"].astype(np.float32)\n    y_train = data[\"y_train\"].astype(np.int64)\n\n    X_val = data[\"X_val\"].astype(np.float32)\n    y_val = data[\"y_val\"].astype(np.int64)\n\n    expected_shape = (1, 32, 512)\n\n    for name, X, y in [\n        (\"Training\", X_train, y_train),\n        (\"Validation\", X_val, y_val)\n    ]:\n\n        if X.ndim != 4 or X.shape[1:] != expected_shape:\n            raise ValueError(\n                f\"{name} shape is invalid: {X.shape}\"\n            )\n\n        if len(X) != len(y):\n            raise ValueError(\"Input and label counts differ.\")\n\n        if not np.isfinite(X).all():\n            raise ValueError(f\"{name} data contains invalid values.\")\n\n    train_dataset = TensorDataset(\n        torch.from_numpy(X_train),\n        torch.from_numpy(y_train)\n    )\n\n    val_dataset = TensorDataset(\n        torch.from_numpy(X_val),\n        torch.from_numpy(y_val)\n    )\n\n    train_loader = DataLoader(\n        train_dataset,\n        batch_size=BATCH_SIZE,\n        shuffle=True,\n        num_workers=0,\n        pin_memory=(DEVICE.type == \"cuda\")\n    )\n\n    val_loader = DataLoader(\n        val_dataset,\n        batch_size=BATCH_SIZE,\n        shuffle=False,\n        num_workers=0\n    )\n\n    return train_loader, val_loader, y_train\n\n\n# Mild training-only EEG augmentation\ndef augment_eeg(inputs):\n\n    # Small amplitude variation per recording\n    scale = torch.empty(\n        inputs.size(0), 1, 1, 1,\n        device=inputs.device\n    ).uniform_(0.9, 1.1)\n\n    inputs = inputs * scale\n\n    # Small additive noise\n    noise = torch.randn_like(inputs) * 0.02\n\n    return inputs + noise\n\n\n# Calculate classification metrics\ndef calculate_metrics(y_true, y_pred):\n\n    confusion = np.zeros(\n        (NUM_CLASSES, NUM_CLASSES),\n        dtype=np.int64\n    )\n\n    for actual, predicted in zip(y_true, y_pred):\n        confusion[actual, predicted] += 1\n\n    recalls = []\n    f1_scores = []\n\n    for class_id in range(NUM_CLASSES):\n\n        tp = confusion[class_id, class_id]\n        fp = confusion[:, class_id].sum() - tp\n        fn = confusion[class_id, :].sum() - tp\n\n        precision = (\n            tp / (tp + fp)\n            if tp + fp else 0.0\n        )\n\n        recall = (\n            tp / (tp + fn)\n            if tp + fn else 0.0\n        )\n\n        f1 = (\n            2 * precision * recall / (precision + recall)\n            if precision + recall else 0.0\n        )\n\n        recalls.append(recall)\n        f1_scores.append(f1)\n\n    accuracy = np.trace(confusion) / confusion.sum()\n\n    return {\n        \"accuracy\": accuracy,\n        \"macro_f1\": float(np.mean(f1_scores)),\n        \"balanced_accuracy\": float(np.mean(recalls)),\n        \"class_f1\": f1_scores\n    }\n\n\n# Train one epoch\ndef train_one_epoch(model, loader, criterion, optimizer):\n\n    model.train()\n\n    total_loss = 0.0\n    total_samples = 0\n\n    for inputs, labels in loader:\n\n        inputs = inputs.to(DEVICE)\n        labels = labels.to(DEVICE)\n\n        inputs = augment_eeg(inputs)\n\n        optimizer.zero_grad(set_to_none=True)\n\n        outputs = model(inputs)\n        loss = criterion(outputs, labels)\n\n        loss.backward()\n\n        torch.nn.utils.clip_grad_norm_(\n            model.parameters(),\n            max_norm=1.0\n        )\n\n        optimizer.step()\n\n        total_loss += loss.item() * len(labels)\n        total_samples += len(labels)\n\n    return total_loss / total_samples\n\n\n# Validation without augmentation\ndef validate(model, loader):\n\n    model.eval()\n\n    all_labels = []\n    all_predictions = []\n\n    total_loss = 0.0\n    total_samples = 0\n\n    criterion = nn.CrossEntropyLoss()\n\n    with torch.no_grad():\n\n        for inputs, labels in loader:\n\n            inputs = inputs.to(DEVICE)\n            labels = labels.to(DEVICE)\n\n            outputs = model(inputs)\n\n            loss = criterion(outputs, labels)\n\n            predictions = outputs.argmax(dim=1)\n\n            total_loss += loss.item() * len(labels)\n            total_samples += len(labels)\n\n            all_labels.extend(labels.cpu().tolist())\n            all_predictions.extend(predictions.cpu().tolist())\n\n    metrics = calculate_metrics(\n        all_labels,\n        all_predictions\n    )\n\n    average_loss = total_loss / total_samples\n\n    return average_loss, metrics\n\n\n# Main\ndef main():\n\n    set_seed()\n\n    MODEL_DIR.mkdir(parents=True, exist_ok=True)\n\n    print(\"EEG CNN V2 TRAINING\")\n    print(\"-------------------\")\n    print(\"Device:\", DEVICE)\n\n    if DEVICE.type == \"cuda\":\n        print(\"GPU:\", torch.cuda.get_device_name(0))\n\n    train_loader, val_loader, y_train = load_datasets()\n\n    counts = np.bincount(\n        y_train,\n        minlength=NUM_CLASSES\n    )\n\n    if np.any(counts == 0):\n        raise ValueError(\"Training data is missing a class.\")\n\n    weights = len(y_train) / (\n        NUM_CLASSES * counts\n    )\n\n    class_weights = torch.tensor(\n        weights,\n        dtype=torch.float32,\n        device=DEVICE\n    )\n\n    print(\"\\nTraining class distribution:\")\n\n    for i, name in enumerate(CLASS_NAMES):\n        print(\n            f\"{name}: {counts[i]} \"\n            f\"(weight={weights[i]:.4f})\"\n        )\n\n    model = EEGStressCNNv2().to(DEVICE)\n\n    criterion = nn.CrossEntropyLoss(\n        weight=class_weights\n    )\n\n    optimizer = torch.optim.AdamW(\n        model.parameters(),\n        lr=LEARNING_RATE,\n        weight_decay=WEIGHT_DECAY\n    )\n\n    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(\n        optimizer,\n        mode=\"max\",\n        factor=0.5,\n        patience=5\n    )\n\n    best_macro_f1 = -1.0\n    best_val_loss = float(\"inf\")\n    epochs_without_improvement = 0\n\n    history = []\n\n    print(\"\\nStarting EEG CNN v2 training...\\n\")\n\n    for epoch in range(1, EPOCHS + 1):\n\n        train_loss = train_one_epoch(\n            model,\n            train_loader,\n            criterion,\n            optimizer\n        )\n\n        val_loss, metrics = validate(\n            model,\n            val_loader\n        )\n\n        scheduler.step(metrics[\"macro_f1\"])\n\n        lr = optimizer.param_groups[0][\"lr\"]\n\n        print(\n            f\"Epoch [{epoch:03d}/{EPOCHS}] \"\n            f\"Train Loss: {train_loss:.4f} | \"\n            f\"Val Loss: {val_loss:.4f} | \"\n            f\"Accuracy: {metrics['accuracy']:.4f} | \"\n            f\"Macro F1: {metrics['macro_f1']:.4f} | \"\n            f\"LR: {lr:.6f}\"\n        )\n\n        history.append({\n            \"epoch\": epoch,\n            \"train_loss\": train_loss,\n            \"val_loss\": val_loss,\n            \"val_accuracy\": metrics[\"accuracy\"],\n            \"val_macro_f1\": metrics[\"macro_f1\"],\n            \"val_balanced_accuracy\": metrics[\"balanced_accuracy\"],\n            \"learning_rate\": lr\n        })\n\n        improved = (\n            metrics[\"macro_f1\"] > best_macro_f1 + 1e-4\n            or (\n                abs(metrics[\"macro_f1\"] - best_macro_f1) <= 1e-4\n                and val_loss < best_val_loss\n            )\n        )\n\n        if improved:\n\n            best_macro_f1 = metrics[\"macro_f1\"]\n            best_val_loss = val_loss\n            epochs_without_improvement = 0\n\n            torch.save({\n                \"epoch\": epoch,\n                \"model_state_dict\": model.state_dict(),\n                \"optimizer_state_dict\": optimizer.state_dict(),\n                \"class_weights\": class_weights.cpu(),\n                \"best_val_macro_f1\": best_macro_f1,\n                \"best_val_loss\": best_val_loss,\n                \"class_names\": CLASS_NAMES,\n                \"input_shape\": (1, 32, 512)\n            }, MODEL_FILE)\n\n            print(\"  -> Best v2 model saved\")\n\n        else:\n            epochs_without_improvement += 1\n\n        if epochs_without_improvement >= EARLY_STOPPING_PATIENCE:\n            print(\"\\nEarly stopping triggered.\")\n            break\n\n    with open(HISTORY_FILE, \"w\", newline=\"\") as f:\n\n        writer = csv.DictWriter(\n            f,\n            fieldnames=history[0].keys()\n        )\n\n        writer",
+    "src/models/evaluate_eeg_cnn.py": "\nfrom pathlib import Path\n\nimport csv\nimport numpy as np\nimport torch\nimport torch.nn as nn\nfrom torch.utils.data import DataLoader, TensorDataset\n\nfrom src.models.eeg_cnn import EEGStressCNN\n\n\nROOT = Path(__file__).resolve().parents[2]\n\nDATA_FILE = ROOT / \"data\" / \"processed\" / \"sam40_windows.npz\"\nMODEL_FILE = ROOT / \"models\" / \"eeg\" / \"eeg_cnn_best.pth\"\nOUTPUT_DIR = ROOT / \"models\" / \"eeg\"\n\nDEVICE = torch.device(\n    \"cuda\" if torch.cuda.is_available() else \"cpu\"\n)\n\nCLASS_NAMES = [\n    \"No Stress\",\n    \"Low Stress\",\n    \"High Stress\"\n]\n\nBATCH_SIZE = 16\n\n\ndef calculate_metrics(y_true, y_pred):\n\n    confusion = np.zeros((3, 3), dtype=np.int64)\n\n    for actual, predicted in zip(y_true, y_pred):\n        confusion[actual, predicted] += 1\n\n    results = []\n\n    for class_id, name in enumerate(CLASS_NAMES):\n\n        tp = confusion[class_id, class_id]\n        fp = confusion[:, class_id].sum() - tp\n        fn = confusion[class_id, :].sum() - tp\n\n        precision = (\n            tp / (tp + fp) if tp + fp else 0.0\n        )\n\n        recall = (\n            tp / (tp + fn) if tp + fn else 0.0\n        )\n\n        f1 = (\n            2 * precision * recall / (precision + recall)\n            if precision + recall else 0.0\n        )\n\n        results.append({\n            \"class\": name,\n            \"precision\": precision,\n            \"recall\": recall,\n            \"f1\": f1,\n            \"support\": int(confusion[class_id].sum())\n        })\n\n    accuracy = np.trace(confusion) / confusion.sum()\n    macro_f1 = np.mean([r[\"f1\"] for r in results])\n    balanced_accuracy = np.mean([r[\"recall\"] for r in results])\n\n    return confusion, accuracy, balanced_accuracy, macro_f1, results\n\n\ndef main():\n\n    if not DATA_FILE.exists() or not MODEL_FILE.exists():\n        raise FileNotFoundError(\n            \"Processed data or trained model is missing.\"\n        )\n\n    print(\"Loading held-out test data...\")\n\n    data = np.load(DATA_FILE)\n\n    X_test = data[\"X_test\"].astype(np.float32)\n    y_test = data[\"y_test\"].astype(np.int64)\n\n    # Confirm that test participants were excluded from training.\n    train_subjects = set(data[\"subjects_train\"].tolist())\n    val_subjects = set(data[\"subjects_val\"].tolist())\n    test_subjects = set(data[\"subjects_test\"].tolist())\n\n    assert not train_subjects & test_subjects\n    assert not val_subjects & test_subjects\n    assert len(test_subjects) == 6\n\n    dataset = TensorDataset(\n        torch.from_numpy(X_test),\n        torch.from_numpy(y_test)\n    )\n\n    loader = DataLoader(\n        dataset,\n        batch_size=BATCH_SIZE,\n        shuffle=False,\n        num_workers=0\n    )\n\n    print(\"Loading best checkpoint...\")\n\n    checkpoint = torch.load(\n        MODEL_FILE,\n        map_location=DEVICE,\n        weights_only=False\n    )\n\n    model = EEGStressCNN(num_classes=3).to(DEVICE)\n\n    model.load_state_dict(\n        checkpoint[\"model_state_dict\"]\n    )\n\n    model.eval()\n\n    all_predictions = []\n    all_labels = []\n\n    print(\"\\nEvaluating test set...\")\n\n    with torch.no_grad():\n\n        for inputs, labels in loader:\n\n            inputs = inputs.to(DEVICE)\n\n            outputs = model(inputs)\n\n            predictions = outputs.argmax(dim=1)\n\n            all_predictions.extend(\n                predictions.cpu().numpy()\n            )\n\n            all_labels.extend(\n                labels.numpy()\n            )\n\n    y_true = np.asarray(all_labels)\n    y_pred = np.asarray(all_predictions)\n\n    confusion, accuracy, balanced_acc, macro_f1, results = (\n        calculate_metrics(y_true, y_pred)\n    )\n\n    print(\"\\nEEG CNN TEST RESULTS\")\n    print(\"--------------------\")\n    print(\"Test windows:\", len(y_true))\n    print(\"Test participants:\", len(test_subjects))\n    print(f\"Accuracy: {accuracy:.4f}\")\n    print(f\"Balanced accuracy: {balanced_acc:.4f}\")\n    print(f\"Macro F1: {macro_f1:.4f}\")\n\n    print(\"\\nCLASSIFICATION REPORT\")\n    print(\"---------------------\")\n\n    for result in results:\n\n        print(f\"\\n{result['class']}\")\n        print(f\"Precision: {result['precision']:.4f}\")\n        print(f\"Recall:    {result['recall']:.4f}\")\n        print(f\"F1-score:  {result['f1']:.4f}\")\n        print(f\"Support:   {result['support']}\")\n\n    print(\"\\nCONFUSION MATRIX\")\n    print(\"----------------\")\n    print(\"Rows = Actual, Columns = Predicted\")\n    print(\"Class order: No Stress, Low Stress, High Stress\")\n    print(confusion)\n\n    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)\n\n    with open(\n        OUTPUT_DIR / \"test_metrics.csv\",\n        \"w\",\n        newline=\"\"\n    ) as file:\n\n        writer = csv.DictWriter(\n            file,\n            fieldnames=results[0].keys()\n        )\n\n        writer.writeheader()\n        writer.writerows(results)\n\n    np.savez_compressed(\n        OUTPUT_DIR / \"test_predictions.npz\",\n        y_true=y_true,\n        y_pred=y_pred,\n        confusion_matrix=confusion\n    )\n\n    print(\"\\nEvaluation files saved:\")\n    print(OUTPUT_DIR / \"test_metrics.csv\")\n    print(OUTPUT_DIR / \"test_predictions.npz\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "src/models/train_colive_voice.py": "import copy\nimport json\nimport random\n\nimport numpy as np\nimport pandas as pd\nimport torch\nimport torch.nn as nn\n\nfrom pathlib import Path\nfrom torch.utils.data import TensorDataset, DataLoader\n\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.feature_selection import VarianceThreshold, SelectKBest, f_classif\nfrom sklearn.preprocessing import StandardScaler\n\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import (\n    accuracy_score,\n    balanced_accuracy_score,\n    precision_recall_fscore_support,\n    confusion_matrix,\n    classification_report,\n    f1_score\n)\n\n\nROOT = Path(__file__).resolve().parents[2]\n\nDATA_FILE = (\n    ROOT / \"data\" / \"processed\" /\n    \"colive_voice\" / \"colive_voice_merged.csv\"\n)\n\nOUTPUT_DIR = ROOT / \"models\" / \"voice\"\n\nEPOCHS = 250\nBATCH_SIZE = 32\nLEARNING_RATE = 0.0005\nPATIENCE = 30\nSELECTED_FEATURE_COUNT = 100\nSEED = 42\n\nCLASS_NAMES = [\n    \"No Stress\",\n    \"Low Stress\",\n    \"High Stress\"\n]\n\n\nclass ColiveVoiceMLP(nn.Module):\n\n    def __init__(self, input_size):\n        super().__init__()\n\n        self.network = nn.Sequential(\n            nn.Linear(input_size, 64),\n            nn.LayerNorm(64),\n            nn.ReLU(),\n            nn.Dropout(0.40),\n\n            nn.Linear(64, 32),\n            nn.ReLU(),\n            nn.Dropout(0.25),\n\n            nn.Linear(32, 3)\n        )\n\n    def forward(self, x):\n        return self.network(x)\n\n\ndef set_seed():\n\n    random.seed(SEED)\n    np.random.seed(SEED)\n    torch.manual_seed(SEED)\n\n    if torch.cuda.is_available():\n        torch.cuda.manual_seed_all(SEED)\n\n\ndef load_data():\n\n    if not DATA_FILE.exists():\n        raise FileNotFoundError(DATA_FILE)\n\n    df = pd.read_csv(DATA_FILE)\n\n    feature_columns = [\n        col for col in df.columns\n        if col.startswith((\n            \"prosody_\",\n            \"phonation_\",\n            \"articulation_\",\n            \"phonological_\"\n        ))\n    ]\n\n    if len(feature_columns) != 337:\n        raise ValueError(\n            f\"Expected 337 features, found {len(feature_columns)}\"\n        )\n\n    if df[\"participant_key\"].duplicated().any():\n        raise ValueError(\"Duplicate participant IDs found.\")\n\n    X = df[feature_columns].apply(\n        pd.to_numeric,\n        errors=\"coerce\"\n    ).to_numpy(dtype=np.float64, copy=True)\n\n    X[~np.isfinite(X)] = np.nan\n\n    y = df[\"stress_class\"].to_numpy(dtype=np.int64)\n\n    participant_ids = (\n        df[\"participant_key\"].astype(str).to_numpy()\n    )\n\n    if set(np.unique(y)) != {0, 1, 2}:\n        raise ValueError(\"Expected all three stress classes.\")\n\n    print(\"\\nDATASET\")\n    print(\"-------\")\n    print(\"Samples:\", len(y))\n    print(\"Participants:\", len(np.unique(participant_ids)))\n    print(\"Acoustic features:\", len(feature_columns))\n\n    print(\"\\nCLASS DISTRIBUTION\")\n\n    for label, name in enumerate(CLASS_NAMES):\n        print(name, \":\", int(np.sum(y == label)))\n\n    return X, y, participant_ids, feature_columns\n\n\ndef create_splits(X, y, participant_ids):\n\n    all_indices = np.arange(len(y))\n\n    train_val_idx, test_idx = train_test_split(\n        all_indices,\n        test_size=0.15,\n        random_state=SEED,\n        stratify=y\n    )\n\n    train_idx, val_idx = train_test_split(\n        train_val_idx,\n        test_size=0.15 / 0.85,\n        random_state=SEED,\n        stratify=y[train_val_idx]\n    )\n\n    train_ids = set(participant_ids[train_idx])\n    val_ids = set(participant_ids[val_idx])\n    test_ids = set(participant_ids[test_idx])\n\n    assert train_ids.isdisjoint(val_ids)\n    assert train_ids.isdisjoint(test_ids)\n    assert val_ids.isdisjoint(test_ids)\n\n    print(\"\\nPARTICIPANT-INDEPENDENT SPLIT\")\n    print(\"-----------------------------\")\n    print(\"Training:\", len(train_idx))\n    print(\"Validation:\", len(val_idx))\n    print(\"Testing:\", len(test_idx))\n    print(\"Participant overlap: NONE\")\n\n    return train_idx, val_idx, test_idx\n\n\ndef prepare_features(X_train, X_val, X_test):\n\n    # Fit every preprocessing operation using training data only.\n\n    imputer = SimpleImputer(strategy=\"median\")\n\n    X_train = imputer.fit_transform(X_train)\n    X_val = imputer.transform(X_val)\n    X_test = imputer.transform(X_test)\n\n    variance_filter = VarianceThreshold(threshold=1e-12)\n\n    X_train = variance_filter.fit_transform(X_train)\n    X_val = variance_filter.transform(X_val)\n    X_test = variance_filter.transform(X_test)\n\n    selector = SelectKBest(\n        score_func=f_classif,\n        k=min(SELECTED_FEATURE_COUNT, X_train.shape[1])\n    )\n\n    X_train = selector.fit_transform(\n        X_train,\n        current_y_train\n    )\n\n    X_val = selector.transform(X_val)\n    X_test = selector.transform(X_test)\n\n    scaler = StandardScaler()\n\n    X_train = scaler.fit_transform(X_train)\n    X_val = scaler.transform(X_val)\n    X_test = scaler.transform(X_test)\n\n    preprocessing = {\n        \"imputer\": imputer,\n        \"variance_filter\": variance_filter,\n        \"selector\": selector,\n        \"scaler\": scaler\n    }\n\n    return (\n        X_train.astype(np.float32),\n        X_val.astype(np.float32),\n        X_test.astype(np.float32),\n        preprocessing\n    )\n\n\ndef evaluate(model, X, y, criterion, device):\n\n    model.eval()\n\n    with torch.no_grad():\n\n        logits = model(X)\n        loss = criterion(logits, y).item()\n\n        predictions = logits.argmax(dim=1)\n\n    predictions = predictions.cpu().numpy()\n    targets = y.cpu().numpy()\n\n    return (\n        loss,\n        f1_score(\n            targets,\n            predictions,\n            average=\"macro\",\n            zero_division=0\n        ),\n        accuracy_score(targets, predictions),\n        predictions\n    )\n\n\ndef main():\n\n    global current_y_train\n\n    set_seed()\n\n    device = torch.device(\n        \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    )\n\n    print(\"\\nCOLIVE VOICE MODEL TRAINING\")\n    print(\"===========================\")\n    print(\"Device:\", device)\n\n    X, y, participant_ids, feature_columns = load_data()\n\n    train_idx, val_idx, test_idx = create_splits(\n        X, y, participant_ids\n    )\n\n    current_y_train = y[train_idx]\n\n    X_train, X_val, X_test, preprocessing = prepare_features(\n        X[train_idx],\n        X[val_idx],\n        X[test_idx]\n    )\n\n    y_train = y[train_idx]\n    y_val = y[val_idx]\n    y_test = y[test_idx]\n\n    print(\"\\nPREPROCESSING\")\n    print(\"-------------\")\n    print(\"Original features:\", len(feature_columns))\n    print(\"Selected features:\", X_train.shape[1])\n\n    def make_tensor(values):\n        return torch.tensor(\n            values,\n            dtype=torch.float32,\n            device=device\n        )\n\n    def make_labels(values):\n        return torch.tensor(\n            values,\n            dtype=torch.long,\n            device=device\n        )\n\n    train_x = make_tensor(X_train)\n    val_x = make_tensor(X_val)\n    test_x = make_tensor(X_test)\n\n    train_y = make_labels(y_train)\n    val_y = make_labels(y_val)\n    test_y = make_labels(y_test)\n\n    dataset = TensorDataset(train_x, train_y)\n\n    loader = DataLoader(\n        dataset,\n        batch_size=BATCH_SIZE,\n        shuffle=True\n    )\n\n    model = ColiveVoiceMLP(\n        input_size=train_x.shape[1]\n    ).to(device)\n\n    counts = np.bincount(\n        y_train,\n        minlength=3\n    )\n\n    class_weights = len(y_train) / (\n        3.0 * np.maximum(counts, 1)\n    )\n\n    criterion = nn.CrossEntropyLoss(\n        weight=torch.tensor(\n            class_weights,\n            dtype=torch.float32,\n            device=device\n        )\n    )\n\n    optimizer = torch.optim.AdamW(\n        model.parameters(),\n        lr=LEARNING_RATE,\n        weight_decay=0.05\n    )\n\n    history = []\n\n    best_f1 = -1\n    best_loss = float(\"inf\")\n    best_epoch = 0\n    best_state = None\n    patience_counter = 0\n\n    print(\"\\nTRAINING\")\n    print(\"--------\")\n\n    for epoch in range(EPOCHS):\n\n        model.train()\n\n        total_loss = 0.0\n        total_samples = 0\n\n        for batch_x, batch_y in loader:\n\n            optimizer.zero_grad(set_to_none=True)\n\n            logits = model(batch_x)\n            loss = criterion(logits, batch_y)\n\n            loss.backward()\n\n            torch.nn.utils.clip_grad_norm_(\n                model.parameters(),\n                max_norm=1.0\n            )\n\n            optimizer.step()\n\n            total_loss += loss.item() * len(batch_y)\n            total_samples += len(batch_y)\n\n        train_loss = total_loss / total_samples\n\n        val_loss, val_f1, val_accuracy, _ = evaluate(\n            model,\n            val_x,\n            val_y,\n            criterion,\n            device\n        )\n\n        history.append({\n            \"epoch\": epoch + 1,\n            \"train_loss\": train_loss,\n            \"val_loss\": val_loss,\n            \"val_macro_f1\": val_f1,\n            \"val_accuracy\": val_accuracy\n        })\n\n        improved = (\n            val_f1 > best_f1 + 1e-6\n            or (\n                abs(val_f1 - best_f1) <= 1e-6\n                and val_loss < best_loss\n            )\n        )\n\n        if improved:\n\n            best_f1 = val_f1\n ",
+    "src/models/train_multimodal_cnn.py": "import csv\nimport numpy as np\nimport torch\n\nfrom pathlib import Path\nfrom collections import Counter\n\nfrom src.models.multimodal_cnn import MultimodalStressCNN\n\n\nROOT = Path(__file__).resolve().parents[2]\n\nDATA_DIR = ROOT / \"data\" / \"processed\" / \"multimodal_samples\"\n\nOUTPUT_DIR = ROOT / \"models\" / \"multimodal\"\n\nCHECKPOINT = OUTPUT_DIR / \"multimodal_cnn_demo.pth\"\n\nCLASS_NAMES = {\n    0: \"No Stress\",\n    1: \"Low Stress\",\n    2: \"High Stress\"\n}\n\nEPOCHS = 100\nBATCH_SIZE = 4\nLEARNING_RATE = 0.001\nSEED = 42\n\n\ndef load_dataset():\n\n    files = sorted(DATA_DIR.rglob(\"sample_*.npz\"))\n\n    if not files:\n        raise RuntimeError(\"No training samples found.\")\n\n    facial_data = []\n    voice_data = []\n    labels = []\n    participants = []\n\n    for file in files:\n\n        with np.load(file, allow_pickle=False) as data:\n\n            facial = np.asarray(\n                data[\"facial\"],\n                dtype=np.float32\n            )\n\n            voice = np.asarray(\n                data[\"voice\"],\n                dtype=np.float32\n            )\n\n            label = int(data[\"label\"])\n\n            participant = str(\n                data[\"participant_id\"].item()\n            )\n\n            if facial.shape != (10, 30):\n                raise ValueError(\n                    f\"Invalid facial shape in {file}\"\n                )\n\n            if voice.shape != (7, 10):\n                raise ValueError(\n                    f\"Invalid voice shape in {file}\"\n                )\n\n            if label not in CLASS_NAMES:\n                raise ValueError(\n                    f\"Invalid label in {file}\"\n                )\n\n            if not (\n                np.isfinite(facial).all()\n                and np.isfinite(voice).all()\n            ):\n                raise ValueError(\n                    f\"Non-finite values in {file}\"\n                )\n\n            facial_data.append(facial)\n            voice_data.append(voice)\n            labels.append(label)\n            participants.append(participant)\n\n    return (\n        np.stack(facial_data),\n        np.stack(voice_data),\n        np.asarray(labels, dtype=np.int64),\n        participants\n    )\n\n\ndef main():\n\n    torch.manual_seed(SEED)\n    np.random.seed(SEED)\n\n    device = torch.device(\n        \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    )\n\n    print(\"\\nMULTIMODAL CNN TRAINING\")\n    print(\"=======================\")\n\n    print(\"Device:\", device)\n\n    if device.type == \"cuda\":\n        print(\"GPU:\", torch.cuda.get_device_name(0))\n\n    # Load samples\n    facial, voice, labels, participants = load_dataset()\n\n    total = len(labels)\n\n    counts = Counter(labels.tolist())\n\n    print(\"\\nDATASET SUMMARY\")\n    print(\"----------------\")\n    print(\"Total samples:\", total)\n    print(\"Participants:\", sorted(set(participants)))\n\n    for label, name in CLASS_NAMES.items():\n        print(f\"{name}: {counts[label]}\")\n\n    # Ensure every class is represented.\n    if any(counts[label] == 0 for label in CLASS_NAMES):\n        raise RuntimeError(\"At least one class has no samples.\")\n\n    # Calculate normalization using collected samples.\n    # This is a demo training setup, not an independent evaluation.\n    facial_mean = facial.mean(\n        axis=(0, 2), keepdims=True\n    )\n\n    facial_std = facial.std(\n        axis=(0, 2), keepdims=True\n    )\n\n    voice_mean = voice.mean(\n        axis=(0, 2), keepdims=True\n    )\n\n    voice_std = voice.std(\n        axis=(0, 2), keepdims=True\n    )\n\n    facial_std = np.where(\n        facial_std < 1e-6, 1.0, facial_std\n    )\n\n    voice_std = np.where(\n        voice_std < 1e-6, 1.0, voice_std\n    )\n\n    facial = (facial - facial_mean) / facial_std\n    voice = (voice - voice_mean) / voice_std\n\n    # Move data to selected device.\n    facial_tensor = torch.tensor(\n        facial, dtype=torch.float32, device=device\n    )\n\n    voice_tensor = torch.tensor(\n        voice, dtype=torch.float32, device=device\n    )\n\n    labels_tensor = torch.tensor(\n        labels, dtype=torch.long, device=device\n    )\n\n    # Initialize model.\n    model = MultimodalStressCNN().to(device)\n\n    criterion = torch.nn.CrossEntropyLoss()\n\n    optimizer = torch.optim.AdamW(\n        model.parameters(),\n        lr=LEARNING_RATE,\n        weight_decay=0.01\n    )\n\n    print(\"\\nMODEL TRAINING\")\n    print(\"---------------\")\n    print(\"Epochs:\", EPOCHS)\n    print(\"Batch size:\", BATCH_SIZE)\n\n    history = []\n\n    # Train on all collected pilot samples.\n    for epoch in range(EPOCHS):\n\n        model.train()\n\n        permutation = torch.randperm(\n            total, device=device\n        )\n\n        total_loss = 0.0\n\n        for start in range(0, total, BATCH_SIZE):\n\n            indices = permutation[\n                start:start + BATCH_SIZE\n            ]\n\n            batch_facial = facial_tensor[indices]\n            batch_voice = voice_tensor[indices]\n            batch_labels = labels_tensor[indices]\n\n            optimizer.zero_grad(set_to_none=True)\n\n            outputs = model(\n                batch_facial,\n                batch_voice\n            )\n\n            loss = criterion(\n                outputs,\n                batch_labels\n            )\n\n            loss.backward()\n            optimizer.step()\n\n            total_loss += loss.item() * len(indices)\n\n        epoch_loss = total_loss / total\n\n        # Training-set fit only.\n        model.eval()\n\n        with torch.no_grad():\n\n            predictions = model(\n                facial_tensor,\n                voice_tensor\n            ).argmax(dim=1)\n\n            train_accuracy = (\n                predictions == labels_tensor\n            ).float().mean().item()\n\n        history.append({\n            \"epoch\": epoch + 1,\n            \"loss\": epoch_loss,\n            \"training_accuracy\": train_accuracy\n        })\n\n        if (epoch + 1) % 10 == 0:\n\n            print(\n                f\"Epoch {epoch+1:03d}/{EPOCHS} | \"\n                f\"Loss: {epoch_loss:.4f} | \"\n                f\"Training accuracy: \"\n                f\"{train_accuracy * 100:.2f}%\"\n            )\n\n    # Save model and preprocessing information.\n    OUTPUT_DIR.mkdir(\n        parents=True,\n        exist_ok=True\n    )\n\n    checkpoint = {\n\n        \"model_state_dict\": {\n            key: value.detach().cpu()\n            for key, value in model.state_dict().items()\n        },\n\n        \"facial_mean\": torch.tensor(facial_mean),\n        \"facial_std\": torch.tensor(facial_std),\n\n        \"voice_mean\": torch.tensor(voice_mean),\n        \"voice_std\": torch.tensor(voice_std),\n\n        \"classes\": CLASS_NAMES,\n\n        \"num_samples\": total,\n\n        \"participants\": sorted(set(participants)),\n\n        \"training_only_accuracy\": train_accuracy,\n\n        \"independent_test_performed\": False\n    }\n\n    torch.save(checkpoint, CHECKPOINT)\n\n    # Save training history.\n    history_path = OUTPUT_DIR / \"training_history.csv\"\n\n    with open(history_path, \"w\", newline=\"\") as file:\n\n        writer = csv.DictWriter(\n            file,\n            fieldnames=[\n                \"epoch\",\n                \"loss\",\n                \"training_accuracy\"\n            ]\n        )\n\n        writer.writeheader()\n        writer.writerows(history)\n\n    print(\"\\nTRAINING COMPLETED\")\n    print(\"------------------\")\n    print(\"Samples:\", total)\n    print(\"Final loss:\", round(epoch_loss, 5))\n    print(\"Training accuracy:\", round(train_accuracy * 100, 2), \"%\")\n    print(\"Checkpoint:\", CHECKPOINT)\n    print(\"History:\", history_path)\n\n    print(\n        \"\\nIMPORTANT: Training accuracy is not \"\n        \"independent test accuracy.\"\n    )\n\n\nif __name__ == \"__main__\":\n    main()",
+    "src/facial/train_stressnet_cnn.py": "import os\nimport sys\nimport numpy as np\nimport torch\nimport torch.nn as nn\nfrom torch.utils.data import DataLoader, TensorDataset\nfrom sklearn.model_selection import train_test_split\n\nREPO = os.path.join(\n    os.path.expanduser(\"~\"),\n    \"Downloads\",\n    \"StressNet-Detecting-stress-from-thermal-videos\"\n)\n\nDATA_PATH = os.path.join(REPO, \"data\", \"isti_labels\", \"sample_isti.npy\")\nOUTPUT_DIR = \"models/facial\"\nOUTPUT_PATH = os.path.join(OUTPUT_DIR, \"stressnet_isti_cnn.pth\")\n\nWINDOW = 64\nEPOCHS = 30\nBATCH_SIZE = 32\nLEARNING_RATE = 0.001\n\nclass ISTICNN(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.features = nn.Sequential(\n            nn.Conv1d(1, 16, kernel_size=5, padding=2),\n            nn.BatchNorm1d(16),\n            nn.ReLU(),\n            nn.MaxPool1d(2),\n\n            nn.Conv1d(16, 32, kernel_size=5, padding=2),\n            nn.BatchNorm1d(32),\n            nn.ReLU(),\n            nn.MaxPool1d(2),\n\n            nn.Conv1d(32, 64, kernel_size=3, padding=1),\n            nn.ReLU(),\n            nn.AdaptiveAvgPool1d(1)\n        )\n\n        self.regressor = nn.Sequential(\n            nn.Flatten(),\n            nn.Linear(64, 32),\n            nn.ReLU(),\n            nn.Linear(32, 1)\n        )\n\n    def forward(self, x):\n        return self.regressor(self.features(x))\n\n\ndef create_windows(signal):\n    windows = []\n    targets = []\n\n    for i in range(len(signal) - WINDOW):\n        windows.append(signal[i:i + WINDOW])\n        targets.append(signal[i + WINDOW])\n\n    x = np.asarray(windows, dtype=np.float32)\n    y = np.asarray(targets, dtype=np.float32)\n\n    return x, y\n\n\ndef main():\n    if not os.path.isfile(DATA_PATH):\n        raise FileNotFoundError(f\"ISTI file not found: {DATA_PATH}\")\n\n    os.makedirs(OUTPUT_DIR, exist_ok=True)\n\n    signal = np.load(DATA_PATH).astype(np.float32)\n\n    if signal.ndim != 1 or len(signal) <= WINDOW + 10:\n        raise ValueError(\"ISTI signal is too short or has an unexpected shape.\")\n\n    mean = float(signal.mean())\n    std = float(signal.std())\n\n    if std == 0:\n        raise ValueError(\"ISTI signal has zero variance.\")\n\n    normalized = (signal - mean) / std\n    x, y = create_windows(normalized)\n\n    x_train, x_test, y_train, y_test = train_test_split(\n        x, y, test_size=0.2, random_state=42, shuffle=False\n    )\n\n    train_dataset = TensorDataset(\n        torch.tensor(x_train).unsqueeze(1),\n        torch.tensor(y_train).unsqueeze(1)\n    )\n\n    test_x = torch.tensor(x_test).unsqueeze(1)\n    test_y = torch.tensor(y_test).unsqueeze(1)\n\n    loader = DataLoader(\n        train_dataset,\n        batch_size=BATCH_SIZE,\n        shuffle=True,\n        num_workers=0\n    )\n\n    device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n    model = ISTICNN().to(device)\n\n    optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)\n    criterion = nn.MSELoss()\n\n    print(\"Device:\", device)\n    print(\"Signal samples:\", len(signal))\n    print(\"Training windows:\", len(x_train))\n    print(\"Testing windows:\", len(x_test))\n\n    for epoch in range(EPOCHS):\n        model.train()\n        total_loss = 0.0\n\n        for batch_x, batch_y in loader:\n            batch_x = batch_x.to(device)\n            batch_y = batch_y.to(device)\n\n            optimizer.zero_grad()\n            predictions = model(batch_x)\n            loss = criterion(predictions, batch_y)\n            loss.backward()\n            optimizer.step()\n\n            total_loss += loss.item()\n\n        model.eval()\n        with torch.no_grad():\n            predictions = model(test_x.to(device))\n            test_loss = criterion(\n                predictions, test_y.to(device)\n            ).item()\n\n        print(\n            f\"Epoch {epoch + 1:02d}/{EPOCHS} | \"\n            f\"Train Loss: {total_loss / len(loader):.6f} | \"\n            f\"Test Loss: {test_loss:.6f}\"\n        )\n\n    torch.save({\n        \"model_state_dict\": model.cpu().state_dict(),\n        \"window_size\": WINDOW,\n        \"signal_mean\": mean,\n        \"signal_std\": std,\n        \"task\": \"ISTI next-sample regression\",\n        \"architecture\": \"1D CNN\"\n    }, OUTPUT_PATH)\n\n    print(\"\\nTraining completed.\")\n    print(\"Saved model:\", OUTPUT_PATH)\n    print(\"NOTE: This is ISTI regression, NOT a facial stress classifier.\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "src/voice/train_test_cnn.py": "from pathlib import Path\nimport copy\nimport random\n\nimport numpy as np\nimport pandas as pd\nimport torch\nimport torch.nn as nn\nfrom torch.utils.data import Dataset, DataLoader\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.metrics import accuracy_score, classification_report, confusion_matrix\n\n# --------------------------------------------------\n# CONFIGURATION\n# --------------------------------------------------\nDATA_ROOT = Path.home() / \"Downloads\" / \"VoiceStressDistress\"\nMODEL_PATH = Path(\"models/voice/voice_cnn.pth\")\n\nRANDOM_STATE = 42\nBATCH_SIZE = 32\nEPOCHS = 30\nLEARNING_RATE = 0.001\n\nCLASS_NAMES = [\"No Stress\", \"Low Stress\", \"High Stress\"]\n\n# Original ordinal stress values:\n# 0,1 -> No Stress | 2,3 -> Low Stress | 4 -> High Stress\nSTRESS_MAPPING = {\n    0: 0, 1: 0,\n    2: 1, 3: 1,\n    4: 2\n}\n\nrandom.seed(RANDOM_STATE)\nnp.random.seed(RANDOM_STATE)\ntorch.manual_seed(RANDOM_STATE)\n\nDEVICE = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\nprint(\"Training device:\", DEVICE)\n\n\n# --------------------------------------------------\n# LOAD AND MERGE DATASET\n# --------------------------------------------------\ndef load_voice_data():\n    all_data = []\n\n    feature_types = [\n        \"prosody\",\n        \"phonation\",\n        \"articulation\",\n        \"phonological\"\n    ]\n\n    for gender in [\"female\", \"male\"]:\n        metadata_path = DATA_ROOT / f\"metadata_{gender}.pkl\"\n\n        if not metadata_path.exists():\n            raise FileNotFoundError(metadata_path)\n\n        metadata = pd.read_pickle(metadata_path)\n\n        if not {\"participant_id\", \"stress\"}.issubset(metadata.columns):\n            raise ValueError(f\"Required columns missing in {metadata_path.name}\")\n\n        metadata = metadata[[\"participant_id\", \"stress\"]].copy()\n\n        merged = metadata\n\n        for feature_type in feature_types:\n            filename = f\"{feature_type}_1_{gender}.pkl\"\n            path = DATA_ROOT / filename\n\n            if not path.exists():\n                raise FileNotFoundError(path)\n\n            features = pd.read_pickle(path)\n\n            if \"participant_id\" not in features.columns:\n                raise ValueError(f\"participant_id missing in {filename}\")\n\n            merged = merged.merge(\n                features,\n                on=\"participant_id\",\n                how=\"inner\",\n                validate=\"one_to_one\"\n            )\n\n        merged[\"gender_code\"] = 0 if gender == \"female\" else 1\n        all_data.append(merged)\n\n        print(f\"{gender}: {len(merged)} matched participants\")\n\n    data = pd.concat(all_data, ignore_index=True)\n\n    data[\"stress\"] = pd.to_numeric(data[\"stress\"], errors=\"coerce\")\n    data = data.dropna(subset=[\"stress\"]).copy()\n\n    data[\"stress\"] = data[\"stress\"].astype(int)\n    data = data[data[\"stress\"].isin(STRESS_MAPPING)].copy()\n    data[\"label\"] = data[\"stress\"].map(STRESS_MAPPING)\n\n    # Keep numerical voice features and gender.\n    excluded = {\"participant_id\", \"stress\", \"label\"}\n    feature_columns = [\n        column for column in data.columns\n        if column not in excluded\n        and pd.api.types.is_numeric_dtype(data[column])\n    ]\n\n    data[feature_columns] = data[feature_columns].replace(\n        [np.inf, -np.inf], np.nan\n    )\n\n    # Remove columns that contain no usable values.\n    feature_columns = [\n        column for column in feature_columns\n        if data[column].notna().any()\n    ]\n\n    if not feature_columns:\n        raise ValueError(\"No usable numerical voice features found.\")\n\n    X = data[feature_columns].to_numpy(dtype=np.float32)\n    y = data[\"label\"].to_numpy(dtype=np.int64)\n\n    print(\"\\nTotal participants:\", len(data))\n    print(\"Number of voice features:\", len(feature_columns))\n    print(\"\\nThree-class distribution:\")\n\n    for index, name in enumerate(CLASS_NAMES):\n        print(f\"{name}: {int(np.sum(y == index))}\")\n\n    return X, y, feature_columns\n\n\n# --------------------------------------------------\n# CNN MODEL\n# --------------------------------------------------\nclass VoiceCNN(nn.Module):\n    def __init__(self, input_features, num_classes=3):\n        super().__init__()\n\n        self.features = nn.Sequential(\n            nn.Conv1d(1, 32, kernel_size=5, padding=2),\n            nn.BatchNorm1d(32),\n            nn.ReLU(),\n            nn.MaxPool1d(2),\n\n            nn.Conv1d(32, 64, kernel_size=3, padding=1),\n            nn.BatchNorm1d(64),\n            nn.ReLU(),\n            nn.MaxPool1d(2),\n\n            nn.Conv1d(64, 128, kernel_size=3, padding=1),\n            nn.BatchNorm1d(128),\n            nn.ReLU(),\n\n            nn.AdaptiveAvgPool1d(1)\n        )\n\n        self.classifier = nn.Sequential(\n            nn.Flatten(),\n            nn.Dropout(0.35),\n            nn.Linear(128, 64),\n            nn.ReLU(),\n            nn.Dropout(0.25),\n            nn.Linear(64, num_classes)\n        )\n\n    def forward(self, x):\n        return self.classifier(self.features(x))\n\n\nclass VoiceTensorDataset(Dataset):\n    def __init__(self, X, y):\n        self.X = torch.tensor(X, dtype=torch.float32).unsqueeze(1)\n        self.y = torch.tensor(y, dtype=torch.long)\n\n    def __len__(self):\n        return len(self.y)\n\n    def __getitem__(self, index):\n        return self.X[index], self.y[index]\n\n\n# --------------------------------------------------\n# TRAIN AND TEST\n# --------------------------------------------------\ndef main():\n    X, y, feature_columns = load_voice_data()\n\n    # Split before fitting preprocessing to avoid test-data leakage.\n    X_train, X_test, y_train, y_test = train_test_split(\n        X,\n        y,\n        test_size=0.20,\n        random_state=RANDOM_STATE,\n        stratify=y\n    )\n\n    # Median imputation using training data only.\n    medians = np.nanmedian(X_train, axis=0)\n    medians = np.where(np.isfinite(medians), medians, 0.0)\n\n    X_train = np.where(np.isnan(X_train), medians, X_train)\n    X_test = np.where(np.isnan(X_test), medians, X_test)\n\n    scaler = StandardScaler()\n    X_train = scaler.fit_transform(X_train).astype(np.float32)\n    X_test = scaler.transform(X_test).astype(np.float32)\n\n    train_loader = DataLoader(\n        VoiceTensorDataset(X_train, y_train),\n        batch_size=BATCH_SIZE,\n        shuffle=True,\n        num_workers=0\n    )\n\n    test_loader = DataLoader(\n        VoiceTensorDataset(X_test, y_test),\n        batch_size=BATCH_SIZE,\n        shuffle=False,\n        num_workers=0\n    )\n\n    model = VoiceCNN(X_train.shape[1]).to(DEVICE)\n\n    counts = np.bincount(y_train, minlength=3)\n    weights = len(y_train) / (3.0 * np.maximum(counts, 1))\n    class_weights = torch.tensor(\n        weights, dtype=torch.float32, device=DEVICE\n    )\n\n    criterion = nn.CrossEntropyLoss(weight=class_weights)\n    optimizer = torch.optim.Adam(\n        model.parameters(), lr=LEARNING_RATE\n    )\n\n    best_loss = float(\"inf\")\n    best_state = None\n\n    print(\"\\n========== TRAINING VOICE CNN ==========\")\n\n    for epoch in range(EPOCHS):\n        model.train()\n        total_loss = 0.0\n\n        for inputs, labels in train_loader:\n            inputs = inputs.to(DEVICE)\n            labels = labels.to(DEVICE)\n\n            optimizer.zero_grad()\n            outputs = model(inputs)\n            loss = criterion(outputs, labels)\n            loss.backward()\n            optimizer.step()\n\n            total_loss += loss.item() * inputs.size(0)\n\n        average_loss = total_loss / len(train_loader.dataset)\n\n        model.eval()\n        validation_loss = 0.0\n\n        with torch.no_grad():\n            for inputs, labels in test_loader:\n                inputs = inputs.to(DEVICE)\n                labels = labels.to(DEVICE)\n                outputs = model(inputs)\n                validation_loss += (\n                    criterion(outputs, labels).item() * inputs.size(0)\n                )\n\n        validation_loss /= len(test_loader.dataset)\n\n        print(\n            f\"Epoch {epoch + 1:02d}/{EPOCHS} \"\n            f\"| Train Loss: {average_loss:.4f} \"\n            f\"| Test Loss: {validation_loss:.4f}\"\n        )\n\n        if validation_loss < best_loss:\n            best_loss = validation_loss\n            best_state = copy.deepcopy(model.state_dict())\n\n    if best_state is None:\n        raise RuntimeError(\"CNN training did not produce a model.\")\n\n    model.load_state_dict(best_state)\n    model.eval()\n\n    # --------------------------------------------------\n    # FINAL TEST RESULTS\n    # --------------------------------------------------\n    predictions = []\n\n    with torch.no_grad():\n        for inputs, _ in test_loader:\n            outputs = model(inputs.to(DEVICE))\n            predictions.extend(outputs.argmax(dim=1).cpu().numpy())\n\n    accuracy = accuracy_score(y_test, predictions)\n\n    print(\"\\n========== VOICE CNN TEST RESULTS ==========\")\n    print(f\"Test Accuracy: {accuracy * 100:.2f}%\")\n\n    print(\"\\nClassification Report:\")\n    print(classification_report(\n        y_test,\n        predictions,\n        labels=[0, 1, 2],\n        target_names=CLASS_NAMES,\n ",
+    "src/eeg/__init__.py": "\"\"\"EEG loading, filtering and feature extraction.\"\"\"\n"
+  },
+  "runtime": {
+    "numpy": "2.5.5",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "opencv": "4.11.0",
+    "mediapipe": "1.2.3",
+    "sounddevice": "0.5.6",
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  }
+}

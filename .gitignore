@@ -1,114 +1,38 @@
-# Python environments
-.venv/
+﻿.venv/
 .venv-*/
-venv/
-env/
-
-# Python cache
 __pycache__/
 *.py[cod]
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# Secrets and local configuration
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-credentials*
-secrets*
-
-# Logs and temporary files
+data/
+results/
+logs/
 *.log
-*.part
-*.bak
+*.npy
+*.npz
+*.csv
+*.zip
+*.rar
+*.7z
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.keras
+*.onnx
+*.pkl
+*.joblib
+
+# Temporary backups and generated project listings
 backup_*/
-*_backup*/
-inventory_*.txt
-
-# Raw audiovisual datasets and recordings
-data/raw/MAS/
-data/raw/mas_source_videos/
-data/processed/mas/
-data/processed/multimodal_samples/
-data/processed/colive_voice/
-*.mp4
-*.wav
-*.avi
-*.mov
-
-# Processed participant and research data
-data/processed/cache/*.npz
-data/processed/stress_sessions.db
-data/processed/synthetic_multimodal.npz
-data/processed/dataset_inventory_*.txt
-data/processed/mas_download_*.txt
-
-# Participant-level and sample-level evaluation data
-models/eeg/participant_performance.csv
-models/eeg/recording_level_predictions.csv
-models/eeg/recording_level_results.npz
-models/eeg/test_predictions.npz
-models/voice/colive_voice_split_manifest.csv
-results/loso_split_manifest.csv
-
-# Local IDE files
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-# SAM40 raw EEG dataset - do not redistribute
-data/raw/SAM40/
-
-# Local project inventories
-project_file_inventory.csv
-project_files.txt
-data/processed/dataset_inventory_*.txt
-
-# Backup files
 *.bak
 *.bak-*
-*.backup
-*.backup-*
-
-# Participant-level evaluation records
-models/eeg/participant_performance.csv
-models/eeg/recording_level_predictions.csv
-models/eeg/recording_level_results.npz
-models/eeg/test_predictions.npz
-models/voice/colive_voice_split_manifest.csv
-results/loso_split_manifest.csv
-
-
-# Model weights trained using external datasets - redistribution not verified
-models/eeg/*.pth
-models/mas/*.pth
-models/voice/colive_voice_mlp.pth
-models/facial/stressnet_isti_cnn.pth
-
-
-# Exclude model checkpoints and downloaded model assets
-models/**/*.pth
-models/**/*.task
-
-
-# Model evaluation and training-history outputs
-models/**/*.csv
-models/**/*.json
-
-
-# Exclude processed datasets and dataset manifests
-data/processed/*.npz
-data/processed/*manifest*.csv
-
-# Exclude local inventory and backup files
-complete_project_inventory.csv
+*.bak.*
+*_before_github_backup
 complete_project_tree.txt
-.gitignore_before_github_backup
+project_files.txt
 
-# Exclude fold-level evaluation records
-results/eeg_loso_fold_metrics.csv
+# Backup folders
+backups/
+backup_*/
 
+# Temporary backup scripts
+*_backup_*.py

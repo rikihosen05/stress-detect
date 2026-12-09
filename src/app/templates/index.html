@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,6 +9,7 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/upgrade.css') }}">
 </head>
 
 <body>
@@ -29,12 +30,12 @@
 
         
 <nav>
-    <a href="#" class="nav-item active" data-view="overview">▦ Overview</a>
-    <a href="#" class="nav-item" data-view="live">◉ Live Stress Monitoring</a>
-    <a href="#" class="nav-item" data-view="facial">◉ Facial Analysis</a>
-    <a href="#" class="nav-item" data-view="voice">◖ Voice Analysis</a>
-    <a href="#" class="nav-item" data-view="eeg">⌁ EEG Analysis</a>
-    <a href="#" class="nav-item" data-view="mas">◈ MAS Audiovisual Demo</a>
+    <a href="#" class="nav-item active" data-view="overview">â–¦ Overview</a>
+    <a href="#" class="nav-item" data-view="live">â—‰ Live Stress Monitoring</a>
+    <a href="#" class="nav-item" data-view="facial">â—‰ Facial Analysis</a>
+    <a href="#" class="nav-item" data-view="voice">â—– Voice Analysis</a>
+    <a href="#" class="nav-item" data-view="eeg">âŒ EEG Analysis</a>
+    <a href="#" class="nav-item" data-view="mas">â—ˆ MAS Audiovisual Demo</a>
 </nav>
 
 
@@ -42,8 +43,8 @@
 
         
 <nav>
-    <a href="#" class="nav-item" data-view="history">◷ History</a>
-    <a href="#" class="nav-item" data-view="reports">▤ Reports</a>
+    <a href="#" class="nav-item" data-view="history">â—· History</a>
+    <a href="#" class="nav-item" data-view="reports">â–¤ Reports</a>
 </nav>
 
 
@@ -128,7 +129,7 @@
                 </div>
 
                 <div class="placeholder">
-                    <div class="placeholder-icon">◉</div>
+                    <div class="placeholder-icon">â—‰</div>
                     <h3>Camera Preview</h3>
                     <p>Facial monitoring will appear here.</p>
                 </div>
@@ -144,7 +145,7 @@
                 </div>
 
                 <div class="voice-placeholder">
-                    <div class="wave-icon">〰</div>
+                    <div class="wave-icon">ã€°</div>
                     <h3>Audio Analysis</h3>
                     <p>Voice monitoring will appear here.</p>
                 </div>
@@ -208,7 +209,7 @@
     <button id="stopMonitoringBtn"
             class="stop-monitoring-btn"
             type="button">
-        ■ STOP MONITORING
+        â–  STOP MONITORING
     </button>
 </div>
     </header>
@@ -1197,12 +1198,16 @@
 <div id="monitorCameraOverlay">
     <div class="camera-overlay-header">
         <span>Live Camera</span>
-        <span class="camera-live-indicator">● LIVE</span>
+        <span class="camera-live-indicator">â— LIVE</span>
     </div>
     <img id="monitorCameraVideo" alt="Live webcam feed">
 </div>
+<script src="{{ url_for('static', filename='js/sam40_eeg_demo.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sam40_live_compare.js') }}"></script>
+<script src="{{ url_for('static', filename='js/prediction_stabilizer.js') }}"></script>
 </body>
 </html>
+
 
 
 

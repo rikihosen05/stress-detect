@@ -1,0 +1,69 @@
+{
+    "dataset": "Colive Voice",
+    "samples": 679,
+    "participants": 679,
+    "train_samples": 475,
+    "validation_samples": 102,
+    "test_samples": 102,
+    "best_epoch": 18,
+    "test_accuracy": 0.47058823529411764,
+    "balanced_accuracy": 0.5081803542673108,
+    "macro_f1": 0.4708746553196888,
+    "test_loss": 0.9573423862457275,
+    "confusion_matrix": [
+        [
+            16,
+            5,
+            2
+        ],
+        [
+            13,
+            21,
+            20
+        ],
+        [
+            5,
+            9,
+            11
+        ]
+    ],
+    "class_names": [
+        "No Stress",
+        "Low Stress",
+        "High Stress"
+    ],
+    "classification_report": {
+        "No Stress": {
+            "precision": 0.47058823529411764,
+            "recall": 0.6956521739130435,
+            "f1-score": 0.5614035087719298,
+            "support": 23.0
+        },
+        "Low Stress": {
+            "precision": 0.6,
+            "recall": 0.3888888888888889,
+            "f1-score": 0.47191011235955055,
+            "support": 54.0
+        },
+        "High Stress": {
+            "precision": 0.3333333333333333,
+            "recall": 0.44,
+            "f1-score": 0.3793103448275862,
+            "support": 25.0
+        },
+        "accuracy": 0.47058823529411764,
+        "macro avg": {
+            "precision": 0.4679738562091503,
+            "recall": 0.5081803542673108,
+            "f1-score": 0.4708746553196888,
+            "support": 102.0
+        },
+        "weighted avg": {
+            "precision": 0.5054594386774317,
+            "recall": 0.47058823529411764,
+            "f1-score": 0.4693939744103899,
+            "support": 102.0
+        }
+    },
+    "split_type": "participant_independent"
+}

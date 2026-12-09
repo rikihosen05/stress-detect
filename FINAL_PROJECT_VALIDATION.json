@@ -1,0 +1,263 @@
+{
+  "models": {
+    "models\\eeg\\eeg_cnn_best.pth": {
+      "bytes": 462597,
+      "tensor_count": 23,
+      "parameter_count": 36886,
+      "classes": [
+        "No Stress",
+        "Low Stress",
+        "High Stress"
+      ],
+      "epoch": 4,
+      "validation_macro_f1": 0.5094404942173064,
+      "validation_accuracy": null,
+      "independent_test_performed": null,
+      "warning": null,
+      "label_note": null
+    },
+    "models\\eeg\\eeg_cnn_v2_best.pth": {
+      "bytes": 117277,
+      "tensor_count": 23,
+      "parameter_count": 8086,
+      "classes": [
+        "No Stress",
+        "Low Stress",
+        "High Stress"
+      ],
+      "epoch": 2,
+      "validation_macro_f1": 0.4553162613248305,
+      "validation_accuracy": null,
+      "independent_test_performed": null,
+      "warning": null,
+      "label_note": null
+    },
+    "models\\facial\\stressnet_isti_cnn.pth": {
+      "bytes": 52421,
+      "tensor_count": 20,
+      "parameter_count": 11203,
+      "classes": null,
+      "epoch": null,
+      "validation_macro_f1": null,
+      "validation_accuracy": null,
+      "independent_test_performed": null,
+      "warning": null,
+      "label_note": null
+    },
+    "models\\mas\\mas_audiovisual_cnn_five_clip_pilot.pth": {
+      "bytes": 95351,
+      "tensor_count": 12,
+      "parameter_count": 22081,
+      "classes": {
+        "0": "No Stress",
+        "1": "Joint Facial + Prosodic Stress"
+      },
+      "epoch": null,
+      "validation_macro_f1": null,
+      "validation_accuracy": null,
+      "independent_test_performed": null,
+      "warning": "Five-clip pilot only; training accuracy is not a generalization estimate.",
+      "label_note": null
+    },
+    "models\\mas\\mas_audiovisual_cnn_full_local_training.pth": {
+      "bytes": 446489,
+      "tensor_count": 46,
+      "parameter_count": 103047,
+      "classes": [
+        "no_stress",
+        "audiovisual_stress_cues"
+      ],
+      "epoch": null,
+      "validation_macro_f1": null,
+      "validation_accuracy": 38.888888888888886,
+      "independent_test_performed": null,
+      "warning": null,
+      "label_note": "MAS weak annotations for facial/prosodic/audio stress cues; not clinical stress diagnoses."
+    },
+    "models\\mas\\mas_joint_av_cnn_intended_54.pth": {
+      "bytes": 430813,
+      "tensor_count": 46,
+      "parameter_count": 103047,
+      "classes": [
+        "No Stress",
+        "Joint Facial + Prosodic Stress Cue"
+      ],
+      "epoch": null,
+      "validation_macro_f1": null,
+      "validation_accuracy": null,
+      "independent_test_performed": null,
+      "warning": null,
+      "label_note": null
+    },
+    "models\\multimodal\\multimodal_cnn_demo.pth": {
+      "bytes": 38319,
+      "tensor_count": 32,
+      "parameter_count": 6551,
+      "classes": {
+        "0": "No Stress",
+        "1": "Low Stress",
+        "2": "High Stress"
+      },
+      "epoch": null,
+      "validation_macro_f1": null,
+      "validation_accuracy": null,
+      "independent_test_performed": false,
+      "warning": null,
+      "label_note": null
+    },
+    "models\\voice\\colive_voice_mlp.pth": {
+      "bytes": 55591,
+      "tensor_count": 8,
+      "parameter_count": 8771,
+      "classes": {
+        "0": "No Stress",
+        "1": "Low Stress",
+        "2": "High Stress"
+      },
+      "epoch": null,
+      "validation_macro_f1": null,
+      "validation_accuracy": null,
+      "independent_test_performed": true,
+      "warning": null,
+      "label_note": null
+    },
+    "models\\voice\\voice_cnn.pth": {
+      "bytes": 187350,
+      "tensor_count": 25,
+      "parameter_count": 40454,
+      "classes": [
+        "No Stress",
+        "Low Stress",
+        "High Stress"
+      ],
+      "epoch": null,
+      "validation_macro_f1": null,
+      "validation_accuracy": null,
+      "independent_test_performed": null,
+      "warning": null,
+      "label_note": null
+    },
+    "models\\eeg\\baseline\\eeg_cnn_original.pth": {
+      "bytes": 462597,
+      "tensor_count": 23,
+      "parameter_count": 36886,
+      "classes": [
+        "No Stress",
+        "Low Stress",
+        "High Stress"
+      ],
+      "epoch": 4,
+      "validation_macro_f1": 0.5094404942173064,
+      "validation_accuracy": null,
+      "independent_test_performed": null,
+      "warning": null,
+      "label_note": null
+    }
+  },
+  "datasets": {
+    "raw_data": {
+      "recordings": 480,
+      "valid_recordings": 480,
+      "invalid_recordings": []
+    },
+    "filtered_data": {
+      "recordings": 480,
+      "valid_recordings": 0,
+      "invalid_recordings": [
+        {
+          "file": "Arithmetic_sub_10_trial1.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_10_trial2.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_10_trial3.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_11_trial1.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_11_trial2.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_11_trial3.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_12_trial1.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_12_trial2.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_12_trial3.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_13_trial1.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_13_trial2.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_13_trial3.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_14_trial1.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_14_trial2.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_14_trial3.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_15_trial1.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_15_trial2.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_15_trial3.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_16_trial1.mat",
+          "error": "'Data'"
+        },
+        {
+          "file": "Arithmetic_sub_16_trial2.mat",
+          "error": "'Data'"
+        }
+      ]
+    }
+  },
+  "checks": {
+    "face_landmarker": {
+      "exists": true,
+      "bytes": 3758596
+    },
+    "app_test_client_error": "Traceback (most recent call last):\n  File \"C:\\Users\\RIKI HOSEN\\Downloads\\stress-detection\\stress-detect\\tools\\final_project_validation.py\", line 65, in <module>\n    from src.app import create_app\nModuleNotFoundError: No module named 'src'\n",
+    "src.eeg": "FAIL: No module named 'src'",
+    "src.facial": "FAIL: No module named 'src'",
+    "src.voice": "FAIL: No module named 'src'",
+    "src.fusion": "FAIL: No module named 'src'",
+    "src.app": "FAIL: No module named 'src'"
+  },
+  "warnings": []
+}

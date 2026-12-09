@@ -8,8 +8,12 @@ socketio = SocketIO(
 )
 
 
+from src.eeg.api import eeg_api
+
+
 def create_app():
     app = Flask(__name__)
+    app.register_blueprint(eeg_api)
 
     app.config["SECRET_KEY"] = "stress-detection-local-development"
 

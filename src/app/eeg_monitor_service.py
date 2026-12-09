@@ -1,98 +1,79 @@
-
-from pathlib import Path
+﻿from pathlib import Path
 import numpy as np
-import torch
-from src.models.eeg_cnn import EEGStressCNN
+
+from src.eeg.feature_inference import get_feature_predictor
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA_FILE = ROOT / "data" / "processed" / "sam40_windows.npz"
-MODEL_FILE = ROOT / "models" / "eeg" / "eeg_cnn_best.pth"
+DATA_FILE = ROOT / "data" / "processed" / "sam40_windows_v2.npz"
 
 CLASS_NAMES = ["No Stress", "Low Stress", "High Stress"]
 
-_device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-_model = None
 _result = None
 
 
-def load_eeg_model():
-    global _model
-
-    if _model is not None:
-        return _model
-
-    if not MODEL_FILE.exists():
-        raise FileNotFoundError(f"EEG checkpoint not found: {MODEL_FILE}")
-
-    model = EEGStressCNN()
-
-    checkpoint = torch.load(
-        MODEL_FILE,
-        map_location=_device,
-        weights_only=False
-    )
-
-    if isinstance(checkpoint, dict) and "model_state_dict" in checkpoint:
-        checkpoint = checkpoint["model_state_dict"]
-    elif isinstance(checkpoint, dict) and "state_dict" in checkpoint:
-        checkpoint = checkpoint["state_dict"]
-
-    model.load_state_dict(checkpoint)
-    model.to(_device)
-    model.eval()
-
-    _model = model
-    return _model
-
-
 def run_eeg_inference():
+    """
+    Run the trained SAM40 feature-based SVM on a held-out EEG window.
+
+    This is prerecorded EEG dataset inference, not live EEG acquisition.
+    """
+
     global _result
 
     if not DATA_FILE.exists():
-        raise FileNotFoundError(f"SAM40 dataset not found: {DATA_FILE}")
+        raise FileNotFoundError(
+            f"SAM40 v2 dataset not found: {DATA_FILE}"
+        )
 
-    data = np.load(DATA_FILE)
+    with np.load(DATA_FILE, allow_pickle=True) as data:
+        if "X_test" not in data.files:
+            raise ValueError(
+                "SAM40 v2 dataset does not contain X_test."
+            )
 
-    x_key = next(
-        (k for k in ("X_test", "x_test", "X", "x", "windows") if k in data.files),
-        None
-    )
+        if len(data["X_test"]) == 0:
+            raise ValueError("SAM40 held-out test set is empty.")
 
-    if x_key is None:
-        raise ValueError("No recognized EEG input array in SAM40 dataset.")
+        sample = np.asarray(data["X_test"][0], dtype=np.float32)
 
-    X = np.asarray(data[x_key], dtype=np.float32)
+    if sample.shape == (512, 32):
+        sample = sample.T
 
-    if len(X.shape) < 3:
-        raise ValueError(f"Unexpected EEG data shape: {X.shape}")
+    if sample.shape != (32, 512):
+        raise ValueError(
+            f"Unexpected EEG sample shape: {sample.shape}; expected (32,512)."
+        )
 
-    # Use a held-out test sample when available.
-    sample = X[0:1]
+    predictor = get_feature_predictor()
+    prediction = predictor.predict(sample)
 
-    # Match the model's expected input layout.
-    if sample.ndim == 3 and sample.shape[1] != 32 and sample.shape[2] == 32:
-        sample = np.transpose(sample, (0, 2, 1))
-
-    tensor = torch.tensor(sample, dtype=torch.float32, device=_device)
-
-    model = load_eeg_model()
-
-    with torch.no_grad():
-        logits = model(tensor)
-        probabilities = torch.softmax(logits, dim=1)[0]
-        predicted = int(probabilities.argmax().item())
+    label = prediction["prediction"]
+    class_index = prediction["class_index"]
 
     _result = {
         "success": True,
-        "prediction": predicted,
-        "label": CLASS_NAMES[predicted],
-        "confidence": round(float(probabilities[predicted].item()) * 100, 2),
-        "probabilities": {
-            CLASS_NAMES[i]: round(float(probabilities[i].item()) * 100, 2)
-            for i in range(3)
-        },
-        "source": "Pre-recorded SAM40 EEG sample",
-        "live_eeg": False
+        "prediction": class_index,
+        "class_index": class_index,
+        "label": label,
+
+        # SVC was trained without probability=True.
+        # Do not present decision scores as calibrated probabilities.
+        "confidence": None,
+        "confidence_available": False,
+
+        "decision_scores": prediction.get("decision_scores"),
+
+        "model": "SAM40 EEG Feature SVM RBF",
+        "test_accuracy": prediction.get("test_accuracy"),
+        "test_balanced_accuracy": prediction.get(
+            "test_balanced_accuracy"
+        ),
+        "test_macro_f1": prediction.get("test_macro_f1"),
+
+        "source": "Held-out prerecorded SAM40 EEG sample",
+        "live_eeg": False,
+        "label_type": "task-derived proxy labels",
+        "clinical_diagnosis": False
     }
 
     return _result

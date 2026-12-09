@@ -1511,7 +1511,7 @@ async function runMonitoringEEG() {
     const confidence = document.getElementById("eegMonitoringConfidence");
     const agreement = document.getElementById("eegMonitoringAgreement");
 
-    if (prediction) prediction.textContent = "Running EEG CNN...";
+    if (prediction) prediction.textContent = "Running EEG SVM...";
     if (confidence) confidence.textContent = "Calculating prediction...";
 
     try {
@@ -1527,7 +1527,9 @@ async function runMonitoringEEG() {
 
         if (prediction) prediction.textContent = data.label;
         if (confidence) {
-            confidence.textContent = "Model confidence: " + data.confidence + "%";
+            confidence.textContent = data.confidence_available
+                ? "Model confidence: " + data.confidence + "%"
+                : "Confidence: not calibrated for this SVM";
         }
 
         if (agreement) {
